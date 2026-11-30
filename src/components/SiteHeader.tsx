@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useEffect, useState } from "react";
+import React, { useEffect, useState, useCallback } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import {
@@ -35,23 +35,31 @@ export function SiteHeader({ contact }: { contact: ContactInfo }) {
   const { openCart } = useUI();
   const [drawerOpen, setDrawerOpen] = useState(false);
 
-  useEffect(() => {
+  const closeDrawer = useCallback(() => {
+    document.body.style.overflow = "";
     setDrawerOpen(false);
-  }, [pathname]);
+  }, []);
 
   useEffect(() => {
-    if (!drawerOpen) return;
+    closeDrawer();
+  }, [pathname, closeDrawer]);
+
+  useEffect(() => {
+    if (!drawerOpen) {
+      document.body.style.overflow = "";
+      return;
+    }
     const prevOverflow = document.body.style.overflow;
     document.body.style.overflow = "hidden";
     const onKey = (e: KeyboardEvent) => {
-      if (e.key === "Escape") setDrawerOpen(false);
+      if (e.key === "Escape") closeDrawer();
     };
     window.addEventListener("keydown", onKey);
     return () => {
       document.body.style.overflow = prevOverflow;
       window.removeEventListener("keydown", onKey);
     };
-  }, [drawerOpen]);
+  }, [drawerOpen, closeDrawer]);
 
   return (
     <header className="sticky top-0 z-40 w-full shadow-md">
@@ -86,6 +94,7 @@ export function SiteHeader({ contact }: { contact: ContactInfo }) {
           <div className="flex items-center gap-3 shrink-0">
             <Link
               href="/order-tracking"
+              prefetch={true}
               className="inline-flex items-center gap-1 text-[#ECC572] hover:text-white transition-colors font-medium whitespace-nowrap"
             >
               <PackageSearch className="w-3.5 h-3.5" />
@@ -109,6 +118,7 @@ export function SiteHeader({ contact }: { contact: ContactInfo }) {
         <div className="max-w-7xl mx-auto px-2.5 sm:px-6 lg:px-8 h-15 sm:h-[72px] flex items-center justify-between gap-1.5 sm:gap-2">
           <Link
             href="/"
+            prefetch={true}
             className="shrink-0 min-w-0 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#6B0F1A] rounded-lg"
             aria-label="Navya Grand Home"
           >
@@ -129,10 +139,11 @@ export function SiteHeader({ contact }: { contact: ContactInfo }) {
                 <Link
                   key={item.href}
                   href={item.href}
+                  prefetch={true}
                   className={`px-2.5 py-2 rounded-lg text-[13.5px] font-medium transition-colors whitespace-nowrap ${
                     active
-                      ? "text-[#6B0F1A] bg-[#D4A143]/20 font-semibold"
-                      : "text-[#3B1814] hover:text-[#6B0F1A] hover:bg-[#D4A143]/10"
+                      ? "text-[#E52B00] bg-[#D4A143]/20 font-bold"
+                      : "text-[#3B1814] hover:text-[#E52B00] hover:bg-[#D4A143]/10"
                   }`}
                 >
                   {item.label}
@@ -151,7 +162,7 @@ export function SiteHeader({ contact }: { contact: ContactInfo }) {
             >
               <ShoppingBag className="w-4 h-4 sm:w-4.5 sm:h-4.5" />
               {hydrated && itemCount > 0 && (
-                <span className="absolute -top-1 -right-1 min-w-[18px] h-4.5 px-1 rounded-full bg-[#6B0F1A] text-[#ECC572] text-[10px] font-bold flex items-center justify-center border border-[#FDF7EC]">
+                <span className="absolute -top-1 -right-1 min-w-[18px] h-4.5 px-1 rounded-full bg-[#E52B00] text-white text-[10px] font-bold flex items-center justify-center border border-[#FDF7EC]">
                   {itemCount}
                 </span>
               )}
@@ -159,7 +170,8 @@ export function SiteHeader({ contact }: { contact: ContactInfo }) {
 
             <Link
               href="/order-now"
-              className="btn-maroon inline-flex items-center gap-1 px-2.5 sm:px-4 py-2 sm:py-2.5 rounded-full text-[11px] sm:text-sm font-semibold transition-transform active:scale-95 whitespace-nowrap"
+              prefetch={true}
+              className="btn-maroon inline-flex items-center gap-1 px-3 sm:px-4 py-2 sm:py-2.5 rounded-full text-[11px] sm:text-sm font-semibold transition-transform active:scale-95 whitespace-nowrap cursor-pointer"
             >
               <UtensilsCrossed className="hidden min-[360px]:inline w-3.5 h-3.5 text-[#ECC572] shrink-0" />
               <span>Order Now</span>
@@ -187,15 +199,15 @@ export function SiteHeader({ contact }: { contact: ContactInfo }) {
           aria-label="Mobile Navigation"
         >
           <div
-            className="fixed inset-0 bg-black/60 backdrop-blur-xs"
-            onClick={() => setDrawerOpen(false)}
+            className="fixed inset-0 bg-black/60 backdrop-blur-xs transition-opacity"
+            onClick={closeDrawer}
           />
           <aside className="fixed top-0 right-0 bottom-0 w-[min(86vw,340px)] bg-[#FDF7EC] border-l-2 border-[#D4A143]/50 shadow-2xl flex flex-col">
             <div className="px-4 py-3.5 bg-[#4B0710] text-[#F8EEDB] flex items-center justify-between border-b border-[#D4A143]/40">
               <NavyaLogo variant="light" compact />
               <button
                 type="button"
-                onClick={() => setDrawerOpen(false)}
+                onClick={closeDrawer}
                 aria-label="Close navigation menu"
                 className="w-10 h-10 rounded-full flex items-center justify-center bg-white/10 text-[#ECC572] hover:bg-white/20 cursor-pointer"
               >
@@ -213,8 +225,9 @@ export function SiteHeader({ contact }: { contact: ContactInfo }) {
                   <Link
                     key={item.href}
                     href={item.href}
-                    onClick={() => setDrawerOpen(false)}
-                    className={`flex items-center justify-between px-4 py-3 rounded-xl text-[15px] font-medium transition-colors ${
+                    prefetch={true}
+                    onClick={closeDrawer}
+                    className={`flex items-center justify-between px-4 py-3 rounded-xl text-[15px] font-medium transition-colors cursor-pointer ${
                       active
                         ? "bg-[#5E0B15] text-[#ECC572] font-semibold shadow-sm"
                         : "text-[#2B1410] hover:bg-[#F6EAD4]"
@@ -232,24 +245,27 @@ export function SiteHeader({ contact }: { contact: ContactInfo }) {
 
               <Link
                 href="/order-now"
-                onClick={() => setDrawerOpen(false)}
-                className="flex items-center justify-between px-4 py-3 rounded-xl text-[15px] font-semibold bg-[#D4A143]/25 text-[#5E0B15] hover:bg-[#D4A143]/35"
+                prefetch={true}
+                onClick={closeDrawer}
+                className="flex items-center justify-between px-4 py-3 rounded-xl text-[15px] font-semibold bg-[#D4A143]/25 text-[#5E0B15] hover:bg-[#D4A143]/35 cursor-pointer"
               >
                 <span>Order Food Online</span>
                 <UtensilsCrossed className="w-4 h-4" />
               </Link>
               <Link
                 href="/cart"
-                onClick={() => setDrawerOpen(false)}
-                className="flex items-center justify-between px-4 py-3 rounded-xl text-[15px] font-medium text-[#2B1410] hover:bg-[#F6EAD4]"
+                prefetch={true}
+                onClick={closeDrawer}
+                className="flex items-center justify-between px-4 py-3 rounded-xl text-[15px] font-medium text-[#2B1410] hover:bg-[#F6EAD4] cursor-pointer"
               >
                 <span>View Cart ({itemCount})</span>
                 <ShoppingBag className="w-4 h-4 text-[#6B0F1A]" />
               </Link>
               <Link
                 href="/order-tracking"
-                onClick={() => setDrawerOpen(false)}
-                className="flex items-center justify-between px-4 py-3 rounded-xl text-[15px] font-medium text-[#2B1410] hover:bg-[#F6EAD4]"
+                prefetch={true}
+                onClick={closeDrawer}
+                className="flex items-center justify-between px-4 py-3 rounded-xl text-[15px] font-medium text-[#2B1410] hover:bg-[#F6EAD4] cursor-pointer"
               >
                 <span>Track Your Order</span>
                 <PackageSearch className="w-4 h-4 text-[#6B0F1A]" />
@@ -270,13 +286,12 @@ export function SiteHeader({ contact }: { contact: ContactInfo }) {
                 >
                   {contact.primaryPhone}
                 </a>
+                <span>•</span>
                 <a
-                  href={`https://wa.me/${contact.whatsappNumber}`}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="underline text-emerald-300 hover:text-emerald-200"
+                  href={`tel:${contact.landline.replace(/\s+/g, "")}`}
+                  className="underline hover:text-[#ECC572]"
                 >
-                  WhatsApp Us
+                  {contact.landline}
                 </a>
               </div>
             </div>
@@ -286,4 +301,3 @@ export function SiteHeader({ contact }: { contact: ContactInfo }) {
     </header>
   );
 }
-

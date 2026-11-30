@@ -3,9 +3,10 @@
 :root {
   --font-display: "Playfair Display", Georgia, "Times New Roman", serif;
   --font-sans: "Plus Jakarta Sans", "Segoe UI", system-ui, -apple-system, sans-serif;
+  --ng-brand-red: #ff3300;
+  --ng-crimson: #e02a00;
   --ng-maroon: #5e0b15;
   --ng-maroon-dark: #3d050c;
-  --ng-crimson: #8b1524;
   --ng-cream: #fdf7ec;
   --ng-cream-warm: #f6ead4;
   --ng-gold: #d4a143;
@@ -17,19 +18,20 @@
 
 html {
   scroll-behavior: smooth;
+  scroll-padding-top: 5rem;
   overflow-x: clip;
   -webkit-tap-highlight-color: transparent;
 }
 
 body {
   color: var(--ng-ink);
-  background-color: var(--ng-cream);
+  background-color: #faf5ec;
   background-image: linear-gradient(
       to bottom,
-      rgba(253, 247, 236, 0.72),
-      rgba(253, 247, 236, 0.68)
+      rgba(253, 247, 236, 0.88),
+      rgba(253, 247, 236, 0.84)
     ),
-    url("/images/bg/royal-pattern-bg.png");
+    url("/images/bg/grand-bg.png");
   background-position: top center;
   background-repeat: repeat-y;
   background-size: 100% auto;
@@ -41,7 +43,13 @@ body {
 
 @media (max-width: 767px) {
   body {
-    background-size: 768px auto;
+    background-size: 100% auto;
+    background-image: linear-gradient(
+        to bottom,
+        rgba(253, 247, 236, 0.88),
+        rgba(253, 247, 236, 0.84)
+      ),
+      url("/images/bg/grand-bg.png");
   }
 }
 
@@ -139,34 +147,37 @@ body {
 .maroon-velvet {
   background: radial-gradient(
       circle at 20% 20%,
-      rgba(155, 27, 45, 0.65),
+      rgba(229, 43, 0, 0.55),
       transparent 55%
     ),
     radial-gradient(
       circle at 80% 80%,
-      rgba(212, 161, 67, 0.14),
+      rgba(212, 161, 67, 0.18),
       transparent 45%
     ),
-    linear-gradient(135deg, #4b0710 0%, #6d0e1b 50%, #43060d 100%);
+    linear-gradient(135deg, #4b0710 0%, #7d101c 50%, #3d050c 100%);
 }
 
 /* Gold shimmer button */
 .btn-gold {
   background: linear-gradient(135deg, #ecc572 0%, #d4a143 55%, #b88226 100%);
   color: #36090e;
-  box-shadow: 0 6px 20px rgba(180, 125, 34, 0.32);
+  box-shadow: 0 4px 14px rgba(180, 125, 34, 0.32);
 }
 .btn-gold:hover {
   background: linear-gradient(135deg, #f4d388 0%, #dfa94a 55%, #c58d2c 100%);
+  box-shadow: 0 6px 18px rgba(180, 125, 34, 0.42);
 }
 
+/* Radiant Brand Red / Crimson Button */
 .btn-maroon {
-  background: linear-gradient(135deg, #7c1220 0%, #580913 100%);
-  color: #fdf7ec;
-  box-shadow: 0 6px 18px rgba(94, 11, 21, 0.28);
+  background: linear-gradient(135deg, #e52b00 0%, #aa1322 55%, #5e0b15 100%);
+  color: #ffffff;
+  box-shadow: 0 4px 14px rgba(229, 43, 0, 0.28);
 }
 .btn-maroon:hover {
-  background: linear-gradient(135deg, #911728 0%, #6b0d19 100%);
+  background: linear-gradient(135deg, #ff3b0e 0%, #bd1829 55%, #730d1a 100%);
+  box-shadow: 0 6px 18px rgba(229, 43, 0, 0.36);
 }
 
 /* Custom scrollbar (subtle) */
