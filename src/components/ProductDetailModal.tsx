@@ -60,7 +60,7 @@ export function ProductDetailModal() {
         className="fixed inset-0 bg-black/65 backdrop-blur-xs"
         onClick={closeProductModal}
       />
-      <div className="relative z-10 w-full max-w-2xl max-h-[90dvh] overflow-y-auto bg-[#FDF7EC] rounded-3xl border-2 border-[#D4A143]/55 shadow-2xl">
+      <div className="relative z-10 w-full max-w-2xl max-h-[90dvh] overflow-y-auto bg-[#FFF8F5] rounded-3xl border-2 border-[#FF2B0B]/30 shadow-2xl">
         <button
           type="button"
           onClick={closeProductModal}
@@ -71,7 +71,7 @@ export function ProductDetailModal() {
         </button>
 
         <div className="grid grid-cols-1 md:grid-cols-2">
-          <div className="relative aspect-[4/3] md:aspect-auto md:min-h-[340px] bg-[#F6EAD4]">
+          <div className="relative aspect-[4/3] md:aspect-auto md:min-h-[340px] bg-[#FFEFEA]">
             <img
               src={selectedProduct.imageUrl}
               alt={selectedProduct.name}
@@ -84,8 +84,8 @@ export function ProductDetailModal() {
               <div className="flex items-center justify-between gap-2 pr-8">
                 <VegBadge vegType={selectedProduct.vegType} showLabel />
                 {selectedProduct.spiceLevel && (
-                  <span className="inline-flex items-center gap-1 text-xs font-medium text-[#8B1524] bg-[#F6EAD4] px-2.5 py-0.5 rounded-full">
-                    <Flame className="w-3.5 h-3.5 text-amber-600" />
+                  <span className="inline-flex items-center gap-1 text-xs font-semibold text-[#FF2B0B] bg-[#FFEFEA] px-2.5 py-0.5 rounded-full border border-[#FF2B0B]/20">
+                    <Flame className="w-3.5 h-3.5 text-[#FF4A00]" />
                     <span className="capitalize">
                       {selectedProduct.spiceLevel}
                     </span>
@@ -93,19 +93,19 @@ export function ProductDetailModal() {
                 )}
               </div>
 
-              <h2 className="font-display text-2xl font-bold text-[#3D050C]">
+              <h2 className="font-display text-2xl font-bold text-[#292929]">
                 {selectedProduct.name}
               </h2>
 
-              <p className="text-xl font-bold text-[#5E0B15]">₹{activePrice}</p>
+              <p className="text-xl font-bold text-[#FF2B0B]">₹{activePrice}</p>
 
-              <p className="text-sm text-[#664941] leading-relaxed">
+              <p className="text-sm text-[#666666] leading-relaxed">
                 {selectedProduct.description}
               </p>
 
               {selectedProduct.variants.length > 0 && (
                 <div className="space-y-1.5 pt-1">
-                  <label className="text-xs font-semibold uppercase tracking-wider text-[#5E0B15]">
+                  <label className="text-xs font-bold uppercase tracking-wider text-[#FF2B0B]">
                     Choose Portion Size
                   </label>
                   <div className="flex flex-wrap gap-2">
@@ -118,8 +118,8 @@ export function ProductDetailModal() {
                           onClick={() => setSelectedVariant(v.label)}
                           className={`px-3 py-1.5 rounded-xl text-xs font-semibold border transition-colors cursor-pointer ${
                             active
-                              ? "bg-[#5E0B15] text-[#ECC572] border-[#5E0B15]"
-                              : "bg-white text-[#3D050C] border-[#D4A143]/50 hover:bg-[#F6EAD4]"
+                              ? "bg-[#FF2B0B] text-white border-[#FF2B0B] shadow-xs"
+                              : "bg-white text-[#292929] border-[#FF2B0B]/30 hover:bg-[#FFEFEA]"
                           }`}
                         >
                           {v.label} – ₹{v.price}
@@ -133,7 +133,7 @@ export function ProductDetailModal() {
               <div className="space-y-1.5 pt-1">
                 <label
                   htmlFor="dish-instructions"
-                  className="text-xs font-semibold uppercase tracking-wider text-[#5E0B15]"
+                  className="text-xs font-bold uppercase tracking-wider text-[#FF2B0B]"
                 >
                   Cooking Instructions (Optional)
                 </label>
@@ -144,30 +144,30 @@ export function ProductDetailModal() {
                   value={instructions}
                   onChange={(e) => setInstructions(e.target.value)}
                   placeholder="e.g., Less spicy, extra raita, no onion"
-                  className="w-full px-3.5 py-2.5 rounded-xl bg-white border border-[#D4A143]/45 text-sm text-[#2B1410] focus:outline-none focus:ring-2 focus:ring-[#6B0F1A]"
+                  className="w-full px-3.5 py-2.5 rounded-xl bg-white border border-[#FF2B0B]/30 text-sm text-[#292929] focus:outline-none focus:ring-2 focus:ring-[#FF2B0B]"
                 />
               </div>
             </div>
 
             {selectedProduct.isAvailable ? (
               <div className="flex items-center gap-3 pt-2">
-                <div className="inline-flex items-center rounded-full border border-[#D4A143]/60 bg-white">
+                <div className="inline-flex items-center rounded-full border border-[#FF2B0B]/30 bg-white">
                   <button
                     type="button"
                     aria-label="Decrease quantity"
                     onClick={() => setQuantity((q) => Math.max(1, q - 1))}
-                    className="w-10 h-10 flex items-center justify-center text-[#5E0B15] hover:bg-[#F6EAD4] rounded-l-full cursor-pointer"
+                    className="w-10 h-10 flex items-center justify-center text-[#FF2B0B] hover:bg-[#FFEFEA] rounded-l-full cursor-pointer transition-colors"
                   >
                     <Minus className="w-4 h-4" />
                   </button>
-                  <span className="px-3 text-sm font-bold text-[#3D050C]">
+                  <span className="px-3 text-sm font-bold text-[#292929]">
                     {quantity}
                   </span>
                   <button
                     type="button"
                     aria-label="Increase quantity"
                     onClick={() => setQuantity((q) => Math.min(50, q + 1))}
-                    className="w-10 h-10 flex items-center justify-center text-[#5E0B15] hover:bg-[#F6EAD4] rounded-r-full cursor-pointer"
+                    className="w-10 h-10 flex items-center justify-center text-[#FF2B0B] hover:bg-[#FFEFEA] rounded-r-full cursor-pointer transition-colors"
                   >
                     <Plus className="w-4 h-4" />
                   </button>
@@ -176,9 +176,9 @@ export function ProductDetailModal() {
                 <button
                   type="button"
                   onClick={handleAdd}
-                  className="btn-maroon flex-1 py-2.5 px-5 rounded-full text-sm font-semibold inline-flex items-center justify-center gap-2 cursor-pointer"
+                  className="btn-primary flex-1 py-2.5 px-5 rounded-full text-sm font-bold inline-flex items-center justify-center gap-2 cursor-pointer shadow-md"
                 >
-                  <ShoppingBag className="w-4 h-4 text-[#ECC572]" />
+                  <ShoppingBag className="w-4 h-4 text-white" />
                   <span>Add • ₹{activePrice * quantity}</span>
                 </button>
               </div>
@@ -193,4 +193,3 @@ export function ProductDetailModal() {
     </div>
   );
 }
-

@@ -59,7 +59,6 @@ export function MenuCatalogClient({
 
   const handleCategoryChange = (slug: string) => {
     setSelectedCategory(slug);
-    // Instant scroll to the products section
     if (typeof window !== "undefined") {
       const el = document.getElementById("catalog-products");
       if (el) {
@@ -129,8 +128,8 @@ export function MenuCatalogClient({
           onClick={() => setViewMode("catalog")}
           className={`inline-flex items-center gap-2 px-5 py-2.5 rounded-full text-xs sm:text-sm font-bold transition-all cursor-pointer ${
             viewMode === "catalog"
-              ? "bg-[#5E0B15] text-[#ECC572] shadow-md border-2 border-[#D4A143]"
-              : "bg-white/90 text-[#3D050C] border border-[#D4A143]/40 hover:bg-[#FDF7EC]"
+              ? "bg-[#FF2B0B] text-white shadow-md border-2 border-[#FF2B0B]"
+              : "bg-white text-[#292929] border border-[#FF2B0B]/30 hover:bg-[#FFEFEA]"
           }`}
         >
           <LayoutGrid className="w-4 h-4" />
@@ -142,11 +141,11 @@ export function MenuCatalogClient({
           onClick={() => setViewMode("printed-sheets")}
           className={`inline-flex items-center gap-2 px-5 py-2.5 rounded-full text-xs sm:text-sm font-bold transition-all cursor-pointer ${
             viewMode === "printed-sheets"
-              ? "bg-[#5E0B15] text-[#ECC572] shadow-md border-2 border-[#D4A143]"
-              : "bg-white/90 text-[#3D050C] border border-[#D4A143]/40 hover:bg-[#FDF7EC]"
+              ? "bg-[#FF2B0B] text-white shadow-md border-2 border-[#FF2B0B]"
+              : "bg-white text-[#292929] border border-[#FF2B0B]/30 hover:bg-[#FFEFEA]"
           }`}
         >
-          <BookOpen className="w-4 h-4 text-[#D4A143]" />
+          <BookOpen className="w-4 h-4 text-[#FF2B0B]" />
           <span>Restaurant Printed Menu Cards</span>
         </button>
       </div>
@@ -155,13 +154,13 @@ export function MenuCatalogClient({
         /* Printed Menu Sheets Display (from original takeaway-menu.php) */
         <div className="space-y-8">
           <div className="text-center max-w-2xl mx-auto space-y-2">
-            <span className="text-xs uppercase font-bold tracking-widest text-[#8B1524]">
+            <span className="text-xs uppercase font-bold tracking-widest text-[#FF2B0B]">
               Authentic Restaurant Takeaway Menu
             </span>
-            <h2 className="heading-section font-display font-bold text-[#3D050C]">
+            <h2 className="heading-section font-display font-bold text-[#292929]">
               Original Navya Grand Menu Cards
             </h2>
-            <p className="text-sm text-[#664941]">
+            <p className="text-sm text-[#666666]">
               Browse the actual printed cards served at Navya Grand in Vidyanagar, Guntur. Click any card to zoom.
             </p>
           </div>
@@ -171,7 +170,7 @@ export function MenuCatalogClient({
               <div
                 key={sheet.id}
                 onClick={() => setLightboxSheet(sheet.image)}
-                className="bg-white rounded-3xl border-2 border-[#D4A143]/50 overflow-hidden shadow-md hover:shadow-xl transition-all cursor-pointer group flex flex-col"
+                className="bg-white rounded-3xl border-2 border-[#FF2B0B]/25 overflow-hidden shadow-xs hover:shadow-xl hover:border-[#FF2B0B] transition-all cursor-pointer group flex flex-col"
               >
                 <div className="relative aspect-[3/4] overflow-hidden bg-black/5">
                   <img
@@ -180,16 +179,16 @@ export function MenuCatalogClient({
                     className="w-full h-full object-contain p-2 transition-transform duration-300 group-hover:scale-105"
                   />
                   <div className="absolute inset-0 bg-black/0 group-hover:bg-black/25 transition-colors flex items-center justify-center">
-                    <span className="opacity-0 group-hover:opacity-100 transition-opacity px-4 py-2 rounded-full bg-[#5E0B15] text-[#ECC572] text-xs font-bold shadow-lg">
+                    <span className="opacity-0 group-hover:opacity-100 transition-opacity px-4 py-2 rounded-full bg-[#FF2B0B] text-white text-xs font-bold shadow-lg">
                       Click to View Full Resolution
                     </span>
                   </div>
                 </div>
-                <div className="p-4 border-t border-[#D4A143]/30 flex items-center justify-between">
-                  <h3 className="font-display font-bold text-[#3D050C]">
+                <div className="p-4 border-t border-[#FF2B0B]/20 flex items-center justify-between">
+                  <h3 className="font-display font-bold text-[#292929]">
                     {sheet.title}
                   </h3>
-                  <span className="text-xs font-semibold text-[#8B1524] inline-flex items-center gap-1">
+                  <span className="text-xs font-semibold text-[#FF2B0B] inline-flex items-center gap-1">
                     <FileText className="w-3.5 h-3.5" />
                     <span>View Card</span>
                   </span>
@@ -228,11 +227,11 @@ export function MenuCatalogClient({
         /* Interactive Catalog View with Fast Filtering */
         <div className="space-y-6">
           {/* Search + Filter Controls */}
-          <div className="bg-white/95 rounded-3xl border border-[#D4A143]/40 p-4 sm:p-6 shadow-sm space-y-4">
+          <div className="bg-white rounded-3xl border border-[#FF2B0B]/20 p-4 sm:p-6 shadow-xs space-y-4">
             <div className="grid grid-cols-1 md:grid-cols-12 gap-3 sm:gap-4 items-center">
               {/* Search input with debounced suggestions */}
               <div className="md:col-span-6 relative">
-                <Search className="w-4 h-4 text-[#8B1524] absolute left-3.5 top-1/2 -translate-y-1/2" />
+                <Search className="w-4 h-4 text-[#FF2B0B] absolute left-3.5 top-1/2 -translate-y-1/2" />
                 <input
                   type="text"
                   value={searchQuery}
@@ -242,21 +241,21 @@ export function MenuCatalogClient({
                   }}
                   onFocus={() => setShowSuggestions(true)}
                   placeholder="Search biryani, starters, curries, tandoori..."
-                  className="w-full pl-10 pr-10 py-2.5 rounded-xl bg-[#FDF7EC] border border-[#D4A143]/45 text-base sm:text-sm text-[#2B1410] placeholder-[#664941]/60 focus:outline-none focus:ring-2 focus:ring-[#6B0F1A]"
+                  className="w-full pl-10 pr-10 py-2.5 rounded-xl bg-[#FFF8F5] border border-[#FF2B0B]/30 text-base sm:text-sm text-[#292929] placeholder-[#666666]/60 focus:outline-none focus:ring-2 focus:ring-[#FF2B0B]"
                 />
                 {searchQuery && (
                   <button
                     type="button"
                     onClick={() => setSearchQuery("")}
                     aria-label="Clear search query"
-                    className="absolute right-3 top-1/2 -translate-y-1/2 text-[#664941] hover:text-[#2B1410] cursor-pointer"
+                    className="absolute right-3 top-1/2 -translate-y-1/2 text-[#666666] hover:text-[#292929] cursor-pointer"
                   >
                     <X className="w-4 h-4" />
                   </button>
                 )}
 
                 {showSuggestions && suggestions.length > 0 && (
-                  <div className="absolute left-0 right-0 top-full mt-1 z-30 bg-white rounded-xl border border-[#D4A143]/50 shadow-xl overflow-hidden">
+                  <div className="absolute left-0 right-0 top-full mt-1 z-30 bg-white rounded-xl border border-[#FF2B0B]/30 shadow-xl overflow-hidden">
                     {suggestions.map((s) => (
                       <button
                         key={s.id}
@@ -265,12 +264,12 @@ export function MenuCatalogClient({
                           setSearchQuery(s.name);
                           setShowSuggestions(false);
                         }}
-                        className="w-full px-3.5 py-2.5 text-left hover:bg-[#FDF7EC] flex items-center justify-between gap-2 text-sm cursor-pointer border-b last:border-b-0 border-[#D4A143]/15"
+                        className="w-full px-3.5 py-2.5 text-left hover:bg-[#FFF8F5] flex items-center justify-between gap-2 text-sm cursor-pointer border-b last:border-b-0 border-[#FF2B0B]/15"
                       >
-                        <span className="font-medium text-[#3D050C] truncate">
+                        <span className="font-medium text-[#292929] truncate">
                           {s.name}
                         </span>
-                        <span className="text-xs font-bold text-[#E52B00] shrink-0">
+                        <span className="text-xs font-bold text-[#FF2B0B] shrink-0">
                           ₹{s.price}
                         </span>
                       </button>
@@ -280,7 +279,7 @@ export function MenuCatalogClient({
               </div>
 
               {/* Veg / Non-Veg Toggle */}
-              <div className="md:col-span-3 flex items-center gap-1.5 bg-[#FDF7EC] p-1 rounded-xl border border-[#D4A143]/40">
+              <div className="md:col-span-3 flex items-center gap-1.5 bg-[#FFF8F5] p-1 rounded-xl border border-[#FF2B0B]/30">
                 {(
                   [
                     { key: "all", label: "All" },
@@ -294,8 +293,8 @@ export function MenuCatalogClient({
                     onClick={() => setVegFilter(opt.key)}
                     className={`flex-1 py-2 px-2 rounded-lg text-xs sm:text-sm font-semibold transition-colors cursor-pointer ${
                       vegFilter === opt.key
-                        ? "bg-[#5E0B15] text-[#ECC572] shadow-xs"
-                        : "text-[#3D050C] hover:bg-white/80"
+                        ? "bg-[#FF2B0B] text-white shadow-xs"
+                        : "text-[#292929] hover:bg-white"
                     }`}
                   >
                     {opt.label}
@@ -305,14 +304,14 @@ export function MenuCatalogClient({
 
               {/* Sort Select */}
               <div className="md:col-span-3 flex items-center gap-2">
-                <SlidersHorizontal className="w-4 h-4 text-[#8B1524] shrink-0" />
+                <SlidersHorizontal className="w-4 h-4 text-[#FF2B0B] shrink-0" />
                 <select
                   aria-label="Sort menu items"
                   value={sortBy}
                   onChange={(e) =>
                     setSortBy(e.target.value as typeof sortBy)
                   }
-                  className="w-full py-2.5 px-3 rounded-xl bg-[#FDF7EC] border border-[#D4A143]/45 text-base sm:text-sm text-[#2B1410] focus:outline-none focus:ring-2 focus:ring-[#6B0F1A]"
+                  className="w-full py-2.5 px-3 rounded-xl bg-[#FFF8F5] border border-[#FF2B0B]/30 text-base sm:text-sm text-[#292929] focus:outline-none focus:ring-2 focus:ring-[#FF2B0B]"
                 >
                   <option value="default">Sort: Featured</option>
                   <option value="price-asc">Price: Low to High</option>
@@ -329,8 +328,8 @@ export function MenuCatalogClient({
                 onClick={() => handleCategoryChange("all")}
                 className={`px-3.5 py-2 rounded-full text-xs sm:text-sm font-semibold whitespace-nowrap border transition-colors cursor-pointer ${
                   selectedCategory === "all"
-                    ? "bg-[#5E0B15] text-[#ECC572] border-[#5E0B15] shadow-xs"
-                    : "bg-[#FDF7EC] text-[#3D050C] border-[#D4A143]/45 hover:bg-[#F6EAD4]"
+                    ? "bg-[#FF2B0B] text-white border-[#FF2B0B] shadow-xs"
+                    : "bg-[#FFF8F5] text-[#292929] border-[#FF2B0B]/30 hover:bg-[#FFEFEA]"
                 }`}
               >
                 All Categories ({products.length})
@@ -344,8 +343,8 @@ export function MenuCatalogClient({
                     onClick={() => handleCategoryChange(cat.slug)}
                     className={`px-3.5 py-2 rounded-full text-xs sm:text-sm font-semibold whitespace-nowrap border transition-colors cursor-pointer ${
                       active
-                        ? "bg-[#5E0B15] text-[#ECC572] border-[#5E0B15] shadow-xs"
-                        : "bg-[#FDF7EC] text-[#3D050C] border-[#D4A143]/45 hover:bg-[#F6EAD4]"
+                        ? "bg-[#FF2B0B] text-white border-[#FF2B0B] shadow-xs"
+                        : "bg-[#FFF8F5] text-[#292929] border-[#FF2B0B]/30 hover:bg-[#FFEFEA]"
                     }`}
                   >
                     {cat.name}
@@ -354,7 +353,7 @@ export function MenuCatalogClient({
               })}
             </div>
 
-            <div className="flex items-center justify-between text-xs text-[#664941]">
+            <div className="flex items-center justify-between text-xs text-[#666666]">
               <span>
                 Showing <strong>{filteredProducts.length}</strong>{" "}
                 {filteredProducts.length === 1 ? "dish" : "dishes"}
@@ -364,7 +363,7 @@ export function MenuCatalogClient({
                 <button
                   type="button"
                   onClick={clearFilters}
-                  className="text-[#8B1524] font-semibold hover:underline cursor-pointer"
+                  className="text-[#FF2B0B] font-semibold hover:underline cursor-pointer"
                 >
                   Clear All Filters
                 </button>
@@ -375,19 +374,19 @@ export function MenuCatalogClient({
           {/* Product Grid */}
           <div id="catalog-products" className="scroll-mt-28">
             {filteredProducts.length === 0 ? (
-              <div className="bg-white/95 rounded-3xl border border-[#D4A143]/40 p-10 text-center space-y-3">
-                <UtensilsCrossed className="w-12 h-12 text-[#8B1524] mx-auto opacity-75" />
-                <h3 className="font-display text-2xl font-bold text-[#3D050C]">
+              <div className="bg-white rounded-3xl border border-[#FF2B0B]/20 p-10 text-center space-y-3 shadow-xs">
+                <UtensilsCrossed className="w-12 h-12 text-[#FF2B0B] mx-auto opacity-75" />
+                <h3 className="font-display text-2xl font-bold text-[#292929]">
                   No dishes match your filters
                 </h3>
-                <p className="text-sm text-[#664941] max-w-md mx-auto">
+                <p className="text-sm text-[#666666] max-w-md mx-auto">
                   Try clearing your search or switching category / veg filters to
                   explore our full Navya Grand menu.
                 </p>
                 <button
                   type="button"
                   onClick={clearFilters}
-                  className="btn-maroon px-6 py-2.5 rounded-full text-sm font-semibold cursor-pointer"
+                  className="btn-primary px-6 py-2.5 rounded-full text-sm font-semibold cursor-pointer shadow-md"
                 >
                   Reset Filters
                 </button>
@@ -406,16 +405,16 @@ export function MenuCatalogClient({
       {/* Sticky Order Summary Bar when Cart has items */}
       {hydrated && itemCount > 0 && (
         <div className="fixed bottom-3 left-3 right-16 sm:left-1/2 sm:-translate-x-1/2 sm:right-auto sm:w-full sm:max-w-lg z-30">
-          <div className="bg-[#4B0710] text-white rounded-2xl border border-[#D4A143] shadow-2xl px-4 py-3 flex items-center justify-between gap-3">
+          <div className="bg-[#FF2B0B] text-white rounded-2xl border border-white/30 shadow-2xl px-4 py-3 flex items-center justify-between gap-3">
             <div className="flex items-center gap-2.5">
-              <span className="w-8 h-8 rounded-full bg-[#E52B00] text-white font-bold text-xs flex items-center justify-center">
+              <span className="w-8 h-8 rounded-full bg-white text-[#FF2B0B] font-bold text-xs flex items-center justify-center shadow-xs">
                 {itemCount}
               </span>
               <div className="text-xs">
-                <p className="font-medium text-[#F8EEDB]">
+                <p className="font-semibold text-white">
                   {itemCount} {itemCount === 1 ? "item" : "items"} added
                 </p>
-                <p className="font-bold text-[#ECC572] text-sm">
+                <p className="font-bold text-white text-sm">
                   Subtotal: ₹{subtotal}
                 </p>
               </div>
@@ -423,10 +422,11 @@ export function MenuCatalogClient({
 
             <Link
               href="/checkout"
-              className="btn-gold px-4 py-2 rounded-full text-xs font-bold inline-flex items-center gap-1 shadow-sm"
+              prefetch={true}
+              className="btn-secondary px-4 py-2 rounded-full text-xs font-bold inline-flex items-center gap-1 shadow-md hover:bg-white hover:text-[#FF2B0B]"
             >
               <span>Checkout</span>
-              <ArrowRight className="w-3.5 h-3.5" />
+              <ArrowRight className="w-3.5 h-3.5 text-[#FF2B0B]" />
             </Link>
           </div>
         </div>

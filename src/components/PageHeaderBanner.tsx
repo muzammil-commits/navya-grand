@@ -21,13 +21,13 @@ export function PageHeaderBanner({
   breadcrumbs,
 }: PageHeaderBannerProps) {
   return (
-    <section className="maroon-velvet text-[#FDF7EC] relative overflow-hidden">
+    <section className="bg-gradient-to-r from-[#FF2B0B] via-[#F51F0A] to-[#C91D0B] text-white relative overflow-hidden shadow-md">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-12 relative z-10">
         <nav
           aria-label="Breadcrumb"
-          className="flex items-center flex-wrap gap-1.5 text-xs sm:text-sm text-[#ECC572]/90 mb-3"
+          className="flex items-center flex-wrap gap-1.5 text-xs sm:text-sm text-white/80 mb-3"
         >
-          <Link href="/" className="hover:text-white transition-colors">
+          <Link href="/" className="hover:text-white hover:underline transition-colors font-medium">
             Home
           </Link>
           {breadcrumbs.map((crumb, idx) => (
@@ -36,34 +36,34 @@ export function PageHeaderBanner({
               {crumb.href ? (
                 <Link
                   href={crumb.href}
-                  className="hover:text-white transition-colors"
+                  className="hover:text-white hover:underline transition-colors font-medium"
                 >
                   {crumb.label}
                 </Link>
               ) : (
-                <span className="text-white font-medium">{crumb.label}</span>
+                <span className="text-white font-bold">{crumb.label}</span>
               )}
             </React.Fragment>
           ))}
         </nav>
 
         {eyebrow && (
-          <p className="text-xs sm:text-sm uppercase tracking-[0.22em] text-[#ECC572] font-semibold mb-1.5">
+          <p className="text-xs sm:text-sm uppercase tracking-[0.2em] text-white font-bold mb-1.5 opacity-90">
             {eyebrow}
           </p>
         )}
-        <h1 className="heading-section font-display font-bold text-white">
+        <h1 className="heading-section font-display font-bold text-white drop-shadow-xs">
           {title}
         </h1>
         {description && (
-          <p className="mt-2.5 max-w-2xl text-sm sm:text-base text-[#F8EEDB]/90 leading-relaxed">
+          <p className="mt-2.5 max-w-2xl text-sm sm:text-base text-white/95 leading-relaxed font-normal">
             {description}
           </p>
         )}
       </div>
 
-      {/* Subtle golden wave bottom */}
-      <div className="w-full overflow-hidden leading-none">
+      {/* Clean wave bottom transition to page background (#FFF8F5) */}
+      <div className="w-full overflow-hidden leading-none -mb-px">
         <svg
           viewBox="0 0 1440 36"
           className="w-full h-5 sm:h-7 block"
@@ -71,18 +71,11 @@ export function PageHeaderBanner({
           aria-hidden="true"
         >
           <path
-            d="M0,18 C480,42 960,0 1440,22 L1440,36 L0,36 Z"
-            fill="#D4A143"
-            fillOpacity="0.65"
-          />
-          <path
-            d="M0,24 C480,44 960,6 1440,28 L1440,36 L0,36 Z"
-            fill="#FDF7EC"
-            fillOpacity="0.92"
+            d="M0,20 C480,44 960,2 1440,24 L1440,36 L0,36 Z"
+            fill="#FFF8F5"
           />
         </svg>
       </div>
     </section>
   );
 }
-

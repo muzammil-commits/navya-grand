@@ -70,21 +70,21 @@ export default function HygieneStandardsPage() {
 
       <div className="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8 py-8 sm:py-12 space-y-10">
         {/* Exact Hygiene Standards Official Image Showcase as Requested */}
-        <section className="bg-white/95 rounded-3xl border-2 border-[#D4A143]/60 p-4 sm:p-8 shadow-xl">
+        <section className="bg-white rounded-3xl border border-[#FF2B0B]/25 p-4 sm:p-8 shadow-xl">
           <div className="text-center max-w-2xl mx-auto mb-6 space-y-2">
-            <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#5E0B15]/10 text-[#5E0B15] text-xs font-bold border border-[#D4A143]/40">
-              <Award className="w-4 h-4 text-[#D4A143]" />
+            <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#FF2B0B]/10 text-[#FF2B0B] text-xs font-bold border border-[#FF2B0B]/20">
+              <Award className="w-4 h-4 text-[#FF2B0B]" />
               <span>Official Hygiene &amp; Safety Protocol</span>
             </div>
-            <h2 className="heading-section font-display font-bold text-[#3D050C]">
+            <h2 className="heading-section font-display font-bold text-[#292929]">
               Kitchen Hygiene &amp; Sanitization Standards
             </h2>
-            <p className="text-sm text-[#664941]">
+            <p className="text-sm text-[#666666]">
               Our certified standards and safety guidelines maintained across all food preparation, storage, and dining areas.
             </p>
           </div>
 
-          <div className="relative rounded-2xl overflow-hidden border border-[#D4A143]/40 shadow-lg bg-neutral-50 max-w-3xl mx-auto">
+          <div className="relative rounded-2xl overflow-hidden border border-[#FF2B0B]/20 shadow-lg bg-neutral-50 max-w-3xl mx-auto">
             <img
               src="/images/hygiene/hygiene-standards.png"
               alt="Navya Grand Official Hygiene Standards"
@@ -100,15 +100,15 @@ export default function HygieneStandardsPage() {
             return (
               <article
                 key={item.title}
-                className="bg-white/95 rounded-2xl border border-[#D4A143]/40 p-6 shadow-xs space-y-3"
+                className="bg-white rounded-2xl border border-[#FF2B0B]/20 p-6 shadow-xs space-y-3"
               >
-                <div className="w-12 h-12 rounded-full bg-[#5E0B15] text-[#ECC572] flex items-center justify-center shadow-md">
+                <div className="w-12 h-12 rounded-full bg-[#FF2B0B] text-white flex items-center justify-center shadow-md">
                   <Icon className="w-6 h-6" />
                 </div>
-                <h3 className="font-display text-xl font-bold text-[#3D050C]">
+                <h3 className="font-display text-xl font-bold text-[#292929]">
                   {item.title}
                 </h3>
-                <p className="text-sm text-[#664941] leading-relaxed">
+                <p className="text-sm text-[#666666] leading-relaxed">
                   {item.description}
                 </p>
               </article>
@@ -117,26 +117,26 @@ export default function HygieneStandardsPage() {
         </div>
 
         {/* Confidence CTA */}
-        <div className="bg-white/95 rounded-3xl border border-[#D4A143]/45 p-6 sm:p-8 flex flex-col sm:flex-row items-center justify-between gap-4">
+        <div className="bg-white rounded-3xl border border-[#FF2B0B]/25 p-6 sm:p-8 flex flex-col sm:flex-row items-center justify-between gap-4">
           <div>
-            <h2 className="font-display text-2xl font-bold text-[#3D050C]">
+            <h2 className="font-display text-2xl font-bold text-[#292929]">
               Ready to Dine or Order with Confidence?
             </h2>
-            <p className="text-sm text-[#664941] mt-1">
+            <p className="text-sm text-[#666666] mt-1">
               Explore our menu for online delivery or reserve a table for your family in Vidyanagar, Guntur.
             </p>
           </div>
           <div className="flex flex-wrap gap-3 shrink-0">
             <Link
               href="/order-now"
-              className="btn-maroon px-6 py-2.5 rounded-full text-sm font-semibold inline-flex items-center gap-2"
+              className="btn-primary px-6 py-2.5 rounded-full text-sm font-semibold inline-flex items-center gap-2 text-white"
             >
               <span>Order Now</span>
-              <ArrowRight className="w-4 h-4 text-[#ECC572]" />
+              <ArrowRight className="w-4 h-4 text-white" />
             </Link>
             <Link
               href="/book-a-table"
-              className="btn-gold px-6 py-2.5 rounded-full text-sm font-bold"
+              className="btn-secondary px-6 py-2.5 rounded-full text-sm font-bold"
             >
               Book a Table
             </Link>
