@@ -21,27 +21,27 @@ import { BanquetEnquiryForm } from "./ReservationForms";
 
 const BANQUET_SLIDES = [
   {
-    image: "/images/banquet/slider-1.jpg",
+    image: "/images/spaces/banquet-hall.jpg",
     title: "Grand Celebrations & Receptions",
     subtitle: "A scintillating ambient crafted for your special day",
   },
   {
-    image: "/images/banquet/slider-2.jpg",
+    image: "/images/spaces/wedding-arrangements.jpg",
     title: "Air-Conditioned Function Halls",
     subtitle: "300 Capacity & 100 Capacity Halls in Vidyanagar, Guntur",
   },
   {
-    image: "/images/banquet/slider-3.jpg",
+    image: "/images/spaces/banquet-seating-wide.jpg",
     title: "Deluxe Stage & Ambient Lighting",
     subtitle: "Ideal for Weddings, Engagements, Anniversaries & Birthdays",
   },
   {
-    image: "/images/banquet/slider-4.jpg",
-    title: "Corporate Conferences & Seminars",
-    subtitle: "Workshops, training sessions, and executive corporate meets",
+    image: "/images/spaces/mini-banquet-hall.jpg",
+    title: "Mini Banquet & Conference Hall",
+    subtitle: "Workshops, training sessions, birthdays & intimate gatherings",
   },
   {
-    image: "/images/banquet/slider-5.jpg",
+    image: "/images/spaces/banquet-buffet.jpg",
     title: "Exquisite Multi-Cuisine Catering",
     subtitle: "Authentic Andhra, North Indian, and Tandoori banquet spreads",
   },

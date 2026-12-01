@@ -75,14 +75,14 @@ export default function AboutPage() {
             </div>
             <div className="rounded-2xl overflow-hidden border border-[#FF2B0B]/20 aspect-[4/3]">
               <img
-                src="/images/spaces/fine-dining.png"
+                src="/images/spaces/.jpg"
                 alt="Fine Dining Table Experience"
                 className="w-full h-full object-cover"
               />
             </div>
             <div className="rounded-2xl overflow-hidden border border-[#FF2B0B]/20 aspect-[4/3]">
               <img
-                src="/images/spaces/private-dining.png"
+                src="/images/spaces/.jpg"
                 alt="Private Dining Gathering Space"
                 className="w-full h-full object-cover"
               />

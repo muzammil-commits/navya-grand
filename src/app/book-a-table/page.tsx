@@ -37,7 +37,7 @@ export default function BookATablePage() {
           <aside className="lg:col-span-5 space-y-5">
             <div className="rounded-3xl overflow-hidden border border-[#FF2B0B]/25 shadow-md aspect-[16/10]">
               <img
-                src="/images/spaces/fine-dining.png"
+                src="/images/spaces/.jpg"
                 alt="Navya Grand Fine Dining Table Setting"
                 className="w-full h-full object-cover"
               />
