@@ -18,15 +18,23 @@ import {
   Star,
   CalendarCheck,
   Plus,
+  CheckCircle2,
+  Sparkles,
+  Droplets,
+  ThermometerSnowflake,
+  PackageCheck,
+  Leaf,
 } from "lucide-react";
 import { useUI } from "@/context/UIContext";
 import { useCart } from "@/context/CartContext";
+import { VegBadge } from "./VegBadge";
 import type { Category, Product, ServiceItem, SiteContent } from "@/lib/types";
 
 interface HomeClientProps {
   siteContent: SiteContent;
   signatureProducts: Product[];
   categories: Category[];
+  vegThaliProduct?: Product | null;
 }
 
 function ServiceIcon({ name }: { name: ServiceItem["iconName"] }) {
@@ -93,6 +101,7 @@ const SPECIALS_MAP = [
 export function HomeClient({
   siteContent,
   signatureProducts,
+  vegThaliProduct,
 }: HomeClientProps) {
   const {
     openBookingModal,
@@ -537,6 +546,123 @@ export function HomeClient({
         </div>
       </section>
 
+      {/* 5B. VEG THALI & ARITAKU BHOJANAM SPOTLIGHT */}
+      <section className="py-8 sm:py-12">
+        <div className="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8">
+          <div className="bg-white rounded-3xl border border-[#FF2B0B]/25 shadow-lg overflow-hidden grid grid-cols-1 lg:grid-cols-12 items-center">
+            <div className="lg:col-span-6 p-5 sm:p-8 lg:p-10 space-y-4 order-2 lg:order-1">
+              <div className="flex flex-wrap items-center gap-2.5">
+                <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-emerald-50 border border-emerald-200 text-emerald-800 text-xs font-bold">
+                  <VegBadge vegType="veg" showLabel />
+                </span>
+                <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#FFF8F5] border border-[#FF2B0B]/25 text-[#FF2B0B] text-xs font-bold">
+                  <Leaf className="w-3.5 h-3.5" />
+                  <span>Aritaku Bhojanam • Banana Leaf Meals</span>
+                </span>
+              </div>
+
+              <div className="space-y-1">
+                <h2 className="heading-section font-display font-bold text-[#292929]">
+                  Grand Andhra Veg Thali &amp;{" "}
+                  <span className="text-[#FF2B0B]">Aritaku Bhojanam</span>
+                </h2>
+                <p className="text-xs sm:text-sm font-semibold text-[#666666]">
+                  Traditional Banana Leaf Feast • Served Fresh Daily in Vidyanagar, Guntur
+                </p>
+              </div>
+
+              <p className="text-sm sm:text-base text-[#292929] leading-relaxed">
+                {vegThaliProduct?.description ||
+                  "Wholesome traditional Andhra Bhojanam featuring steamed rice, pappu, sambar, rasam, two seasonal curries, fry, gongura pachadi, curd, papad, and sweet."}
+              </p>
+
+              <div className="grid grid-cols-2 sm:grid-cols-3 gap-2 pt-1">
+                {[
+                  "Steamed Rice & Ghee",
+                  "Pappu, Sambar & Rasam",
+                  "2 Seasonal Curries & Fry",
+                  "Gongura Pachadi",
+                  "Fresh Curd & Papad",
+                  "Traditional Sweet",
+                ].map((item) => (
+                  <div
+                    key={item}
+                    className="flex items-center gap-1.5 text-xs sm:text-sm text-[#292929] bg-[#FFF8F5] border border-[#FF2B0B]/15 rounded-xl px-2.5 py-2"
+                  >
+                    <CheckCircle2 className="w-3.5 h-3.5 text-[#FF2B0B] shrink-0" />
+                    <span className="font-medium truncate">{item}</span>
+                  </div>
+                ))}
+              </div>
+
+              <div className="pt-2 flex flex-wrap items-center gap-3">
+                <div className="px-4 py-2 rounded-full bg-[#FFF8F5] border border-[#FF2B0B]/25">
+                  <span className="text-xs text-[#666666] mr-1.5">Veg Thali</span>
+                  <span className="font-display text-xl font-bold text-[#FF2B0B]">
+                    ₹{vegThaliProduct?.price ?? 260}
+                  </span>
+                </div>
+
+                {vegThaliProduct ? (
+                  <>
+                    <button
+                      type="button"
+                      onClick={() => {
+                        addItem(vegThaliProduct, {
+                          quantity: 1,
+                          unitPrice: vegThaliProduct.price,
+                        });
+                        showToast({
+                          title: "Added to Cart",
+                          description: `${vegThaliProduct.name} (Aritaku Bhojanam) added.`,
+                        });
+                      }}
+                      className="btn-primary inline-flex items-center gap-2 px-6 py-2.5 rounded-full text-sm font-bold text-white cursor-pointer"
+                    >
+                      <Plus className="w-4 h-4" />
+                      <span>Order Veg Thali</span>
+                    </button>
+                    <button
+                      type="button"
+                      onClick={() => openProductModal(vegThaliProduct)}
+                      className="btn-secondary inline-flex items-center gap-2 px-5 py-2.5 rounded-full text-sm font-bold cursor-pointer"
+                    >
+                      <span>View Details</span>
+                      <ArrowRight className="w-4 h-4" />
+                    </button>
+                  </>
+                ) : (
+                  <Link
+                    href="/menu?category=andhra-specials"
+                    prefetch={true}
+                    className="btn-primary inline-flex items-center gap-2 px-6 py-2.5 rounded-full text-sm font-bold text-white"
+                  >
+                    <span>Order Veg Thali</span>
+                    <ArrowRight className="w-4 h-4" />
+                  </Link>
+                )}
+              </div>
+            </div>
+
+            <div className="lg:col-span-6 h-64 sm:h-80 lg:h-full min-h-[280px] relative order-1 lg:order-2 bg-[#FFF8F5]">
+              <img
+                src={vegThaliProduct?.imageUrl || "/images/dishes/andhra-thali.png"}
+                alt="Grand Andhra Veg Thali and Aritaku Bhojanam served on banana leaf"
+                className="w-full h-full object-cover"
+              />
+              <div className="absolute bottom-3 left-3 right-3 sm:left-4 sm:right-auto bg-white/95 backdrop-blur-xs border border-[#FF2B0B]/25 rounded-2xl px-3.5 py-2 shadow-md">
+                <p className="text-[11px] uppercase tracking-wider font-bold text-[#FF2B0B]">
+                  Authentic Banana Leaf Serving
+                </p>
+                <p className="text-xs font-semibold text-[#292929]">
+                  అరిటాకు భోజనం • Pure Veg Andhra Thali
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
       {/* 6. BANQUET HALL PROMOTION */}
       <section className="py-6 sm:py-10">
         <div className="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8">
@@ -576,6 +702,104 @@ export function HomeClient({
                   className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full border border-white/60 text-white hover:bg-white/10 text-sm font-semibold transition-colors"
                 >
                   <span>Explore Banquet Hall</span>
+                </Link>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* 6B. HYGIENE & KITCHEN SAFETY STANDARDS HIGHLIGHT */}
+      <section className="py-8 sm:py-12">
+        <div className="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8">
+          <div className="bg-white rounded-3xl border border-[#FF2B0B]/25 shadow-lg p-5 sm:p-8 lg:p-10 grid grid-cols-1 lg:grid-cols-12 gap-7 items-center">
+            <div className="lg:col-span-5">
+              <div className="rounded-2xl overflow-hidden border border-[#FF2B0B]/25 bg-[#FFF8F5] shadow-sm">
+                <img
+                  src="/images/hygiene/hygiene-standards.png"
+                  alt="Navya Grand Official Kitchen Hygiene and Food Safety Standards"
+                  className="w-full h-auto max-h-[380px] object-contain mx-auto"
+                />
+              </div>
+            </div>
+
+            <div className="lg:col-span-7 space-y-4">
+              <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#FFF8F5] border border-[#FF2B0B]/25 text-[#FF2B0B] text-xs font-bold">
+                <ShieldCheck className="w-4 h-4" />
+                <span>Certified Kitchen Hygiene &amp; Food Safety</span>
+              </div>
+
+              <h2 className="heading-section font-display font-bold text-[#292929]">
+                Uncompromised{" "}
+                <span className="text-[#FF2B0B]">Hygiene Standards</span>
+              </h2>
+
+              <p className="text-sm sm:text-base text-[#666666] leading-relaxed">
+                Every dish at Navya Grand is prepared in a sanitized,
+                temperature-controlled kitchen using RO-purified water, freshly
+                ground spices, and tamper-evident food-grade packaging.
+              </p>
+
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-1">
+                {[
+                  {
+                    icon: Sparkles,
+                    title: "Daily Kitchen Sanitization",
+                    desc: "Stainless-steel counters & vessels sanitized before every shift.",
+                  },
+                  {
+                    icon: Droplets,
+                    title: "RO-Purified Cooking Water",
+                    desc: "Multi-stage RO water used for cooking, washing & beverages.",
+                  },
+                  {
+                    icon: ThermometerSnowflake,
+                    title: "Temperature-Controlled Storage",
+                    desc: "Dedicated chillers preserve natural freshness of ingredients.",
+                  },
+                  {
+                    icon: PackageCheck,
+                    title: "Tamper-Evident Packaging",
+                    desc: "Clean, spill-resistant, food-grade containers sealed at dispatch.",
+                  },
+                ].map((pillar) => {
+                  const Icon = pillar.icon;
+                  return (
+                    <div
+                      key={pillar.title}
+                      className="flex items-start gap-3 p-3 rounded-2xl bg-[#FFF8F5] border border-[#FF2B0B]/15"
+                    >
+                      <span className="w-9 h-9 rounded-full bg-[#FF2B0B] text-white flex items-center justify-center shrink-0">
+                        <Icon className="w-4 h-4" />
+                      </span>
+                      <div>
+                        <h3 className="text-xs sm:text-sm font-bold text-[#292929]">
+                          {pillar.title}
+                        </h3>
+                        <p className="text-xs text-[#666666] mt-0.5 leading-snug">
+                          {pillar.desc}
+                        </p>
+                      </div>
+                    </div>
+                  );
+                })}
+              </div>
+
+              <div className="pt-2 flex flex-wrap gap-3">
+                <Link
+                  href="/hygiene-standards"
+                  prefetch={true}
+                  className="btn-primary inline-flex items-center gap-2 px-6 py-2.5 rounded-full text-sm font-bold text-white"
+                >
+                  <span>View Full Hygiene Standards</span>
+                  <ArrowRight className="w-4 h-4" />
+                </Link>
+                <Link
+                  href="/order-now"
+                  prefetch={true}
+                  className="btn-secondary inline-flex items-center gap-2 px-5 py-2.5 rounded-full text-sm font-bold"
+                >
+                  <span>Order with Confidence</span>
                 </Link>
               </div>
             </div>
