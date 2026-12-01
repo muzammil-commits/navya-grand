@@ -669,7 +669,7 @@ export function HomeClient({
           <div className="bg-gradient-to-r from-[#FF2B0B] via-[#F51F0A] to-[#C91D0B] rounded-3xl border-2 border-white/30 overflow-hidden shadow-xl grid grid-cols-1 lg:grid-cols-12 items-center text-white">
             <div className="lg:col-span-6 h-56 sm:h-72 lg:h-full min-h-[260px]">
               <img
-                src="/images/spaces/.jpg"
+                src="/images/spaces/banquet-hall.jpg"
                 alt="Navya Grand Banquet Hall for Weddings and Celebrations"
                 className="w-full h-full object-cover"
               />

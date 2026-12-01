@@ -149,6 +149,60 @@ const GALLERY_ITEMS: GalleryItem[] = [
     category: "Hygiene & Prep",
     imageUrl: "/images/hygiene/food-preparation.png",
   },
+  {
+    id: "g24",
+    title: "Sanitized Kitchen Serving Crockery",
+    category: "Hygiene & Prep",
+    imageUrl: "/images/hygiene/kitchen-crockery.jpg",
+  },
+  {
+    id: "g25",
+    title: "Navya Grand Building Front – Bolla's Mansion",
+    category: "Restaurant Dining",
+    imageUrl: "/images/spaces/navya-building-front.jpg",
+  },
+  {
+    id: "g26",
+    title: "Traditional Floral & Banana Leaf Welcome Arch",
+    category: "Restaurant Dining",
+    imageUrl: "/images/spaces/navya-floral-entrance.jpg",
+  },
+  {
+    id: "g27",
+    title: "Bright Family AC Dining Hall",
+    category: "Restaurant Dining",
+    imageUrl: "/images/spaces/dining-bright-hall.jpg",
+  },
+  {
+    id: "g28",
+    title: "Guests Enjoying Family Dining",
+    category: "Restaurant Dining",
+    imageUrl: "/images/spaces/dining-guests-live.jpg",
+  },
+  {
+    id: "g29",
+    title: "Table Setting with Fresh Flowers",
+    category: "Restaurant Dining",
+    imageUrl: "/images/spaces/table-floral-setting.jpg",
+  },
+  {
+    id: "g30",
+    title: "Navya Grand Branded Menu Folders",
+    category: "Restaurant Dining",
+    imageUrl: "/images/spaces/navya-menu-folders.jpg",
+  },
+  {
+    id: "g31",
+    title: "Banquet Hall Round-Table Dining Setup",
+    category: "Banquet & Events",
+    imageUrl: "/images/spaces/banquet-round-tables.jpg",
+  },
+  {
+    id: "g32",
+    title: "Birthday & Celebration Stage Decor",
+    category: "Banquet & Events",
+    imageUrl: "/images/spaces/banquet-birthday-stage.jpg",
+  },
 ];
 
 const CATEGORIES = [

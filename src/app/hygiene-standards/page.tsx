@@ -84,12 +84,26 @@ export default function HygieneStandardsPage() {
             </p>
           </div>
 
-          <div className="relative rounded-2xl overflow-hidden border border-[#FF2B0B]/20 shadow-lg bg-neutral-50 max-w-3xl mx-auto">
-            <img
-              src="/images/hygiene/hygiene-standards.png"
-              alt="Navya Grand Official Hygiene Standards"
-              className="w-full h-auto object-contain max-h-[850px] mx-auto"
-            />
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-center max-w-5xl mx-auto">
+            <div className="lg:col-span-7 relative rounded-2xl overflow-hidden border border-[#FF2B0B]/20 shadow-lg bg-neutral-50">
+              <img
+                src="/images/hygiene/hygiene-standards.png"
+                alt="Navya Grand Official Hygiene Standards"
+                className="w-full h-auto object-contain max-h-[850px] mx-auto"
+              />
+            </div>
+            <div className="lg:col-span-5 space-y-3">
+              <div className="rounded-2xl overflow-hidden border border-[#FF2B0B]/20 shadow-md bg-neutral-50 aspect-[4/3]">
+                <img
+                  src="/images/hygiene/kitchen-crockery.jpg"
+                  alt="Sanitized Biryani Handis and Serving Crockery at Navya Grand"
+                  className="w-full h-full object-cover"
+                />
+              </div>
+              <p className="text-xs text-[#666666] text-center font-medium">
+                Sanitized serving crockery, handi pots &amp; stainless-steel kitchenware ready for every service.
+              </p>
+            </div>
           </div>
         </section>
 

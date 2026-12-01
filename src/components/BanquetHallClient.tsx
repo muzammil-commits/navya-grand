@@ -36,6 +36,16 @@ const BANQUET_SLIDES = [
     subtitle: "Ideal for Weddings, Engagements, Anniversaries & Birthdays",
   },
   {
+    image: "/images/spaces/banquet-round-tables.jpg",
+    title: "Round-Table Banquet Dining",
+    subtitle: "Flexible circular & theatre seating with dedicated hospitality",
+  },
+  {
+    image: "/images/spaces/banquet-birthday-stage.jpg",
+    title: "Birthday & Celebration Stage Decor",
+    subtitle: "Custom themed stage setups for birthdays, anniversaries & naming ceremonies",
+  },
+  {
     image: "/images/spaces/mini-banquet-hall.jpg",
     title: "Mini Banquet & Conference Hall",
     subtitle: "Workshops, training sessions, birthdays & intimate gatherings",
