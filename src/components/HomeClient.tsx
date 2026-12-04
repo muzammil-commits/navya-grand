@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useEffect, useState } from "react";
+import React, { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import {
   ChevronLeft,
@@ -178,6 +178,45 @@ export function HomeClient({
   const activeProtocol = HYGIENE_PROTOCOLS[activeHygieneIdx];
   const ActiveProtocolIcon = activeProtocol.icon;
 
+  // Sticky Scroll-Driven Signature Dishes Showcase state
+  const sigDishes = signatureProducts.slice(0, 4);
+  const sigSectionRef = useRef<HTMLElement | null>(null);
+  const [sigProgress, setSigProgress] = useState(0);
+  const [activeSigIdx, setActiveSigIdx] = useState(0);
+
+  useEffect(() => {
+    let rafId = 0;
+    const updateScrollProgress = () => {
+      const el = sigSectionRef.current;
+      if (!el) return;
+      const rect = el.getBoundingClientRect();
+      const scrollable = Math.max(1, el.offsetHeight - window.innerHeight);
+      const raw = Math.min(1, Math.max(0, -rect.top / scrollable));
+      setSigProgress(raw);
+      if (sigDishes.length > 0) {
+        const idx = Math.min(
+          sigDishes.length - 1,
+          Math.floor(raw * sigDishes.length * 0.999)
+        );
+        setActiveSigIdx(idx);
+      }
+    };
+    const onScroll = () => {
+      cancelAnimationFrame(rafId);
+      rafId = requestAnimationFrame(updateScrollProgress);
+    };
+    updateScrollProgress();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    window.addEventListener("resize", onScroll, { passive: true });
+    return () => {
+      cancelAnimationFrame(rafId);
+      window.removeEventListener("scroll", onScroll);
+      window.removeEventListener("resize", onScroll);
+    };
+  }, [sigDishes.length]);
+
+  const activeSigDish = sigDishes[activeSigIdx] || sigDishes[0];
+
   const slides = siteContent.heroSlides;
   const testimonials = siteContent.testimonials;
 
@@ -220,7 +259,7 @@ export function HomeClient({
   };
 
   return (
-    <div className="w-full">
+    <div className="w-full overflow-x-clip">
       {/* 1. HERO SLIDER */}
       <section
         className="relative w-full overflow-hidden bg-[#3D050C] min-h-[500px] sm:min-h-[540px] md:min-h-[520px] lg:min-h-[580px] flex items-center"
@@ -458,39 +497,55 @@ export function HomeClient({
         </div>
       </section>
 
-      {/* 4. SIGNATURE FLAVOURS – ORANGE-RED WAVE SECTION */}
-      <section className="relative my-6 sm:my-10">
-        {/* Top Wave */}
-        <div className="w-full overflow-hidden leading-none -mb-px">
-          <svg
-            viewBox="0 0 1440 50"
-            className="w-full h-6 sm:h-10 block"
-            preserveAspectRatio="none"
-            aria-hidden="true"
-          >
-            <path
-              d="M0,30 C420,0 1020,55 1440,16 L1440,50 L0,50 Z"
-              fill="#5E0B15"
-            />
-          </svg>
-        </div>
+      {/* 4. SIGNATURE DISHES – STICKY SCROLL-DRIVEN SHOWCASE (DESKTOP & MOBILE) */}
+      <section
+        ref={sigSectionRef}
+        aria-label="Signature dishes"
+        className="relative my-6 sm:my-10 border-y border-[#D4A43A]/30 bg-gradient-to-br from-[#5E0B15] via-[#4A2C1D] to-[#3A2113] text-[#FFF9F0]"
+        style={{ height: `${Math.max(2, sigDishes.length) * 80}svh` }}
+      >
+        <div className="sticky top-0 min-h-[100svh] w-full overflow-clip flex items-center py-8 sm:py-12 lg:py-16">
+          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full grid grid-cols-1 lg:grid-cols-12 gap-5 sm:gap-8 items-center">
+            {/* Left Copy & Scroll Progress */}
+            <div className="lg:col-span-4 space-y-2.5 sm:space-y-4 text-center lg:text-left">
+              <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/10 border border-[#D4A43A]/40 text-[11px] uppercase tracking-[0.22em] text-[#ECC572] font-bold">
+                <span>Signature Flavours</span>
+                <span className="text-white/70">•</span>
+                <span>0{activeSigIdx + 1} / 0{sigDishes.length || 1}</span>
+              </div>
 
-        <div className="maroon-velvet text-white py-10 sm:py-14 shadow-lg">
-          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
-            {/* Left Copy */}
-            <div className="lg:col-span-4 space-y-4 text-center lg:text-left">
-              <p className="text-xs uppercase tracking-[0.24em] text-white/90 font-bold">
-                Signature Flavours
-              </p>
-              <h2 className="heading-section font-display font-bold text-white">
+              <h2 className="heading-section font-display font-bold text-[#FFF9F0]">
                 A Taste of Tradition
               </h2>
-              <p className="text-sm sm:text-base text-white/90 leading-relaxed max-w-md mx-auto lg:mx-0">
-                Authentic Andhra flavours, slow-cooked dum biryanis, and
-                hand-ground Guntur spices crafted with care and served with
-                pride.
-              </p>
-              <div className="pt-1">
+
+              {activeSigDish ? (
+                <div className="space-y-1 transition-all duration-300">
+                  <p className="font-display text-lg sm:text-xl font-bold text-[#ECC572]">
+                    {activeSigDish.name} • ₹{activeSigDish.price}
+                  </p>
+                  <p className="text-xs sm:text-sm text-[#FFF9F0]/85 leading-relaxed max-w-md mx-auto lg:mx-0 line-clamp-2 sm:line-clamp-3">
+                    {activeSigDish.description}
+                  </p>
+                </div>
+              ) : (
+                <p className="text-sm sm:text-base text-[#FFF9F0]/90 leading-relaxed max-w-md mx-auto lg:mx-0">
+                  Authentic Andhra flavours, slow-cooked dum biryanis, and
+                  hand-ground Guntur spices crafted with care and served with
+                  pride.
+                </p>
+              )}
+
+              {/* Scroll Progress Bar */}
+              <div className="max-w-xs mx-auto lg:mx-0 pt-1">
+                <div className="h-1.5 w-full rounded-full bg-white/15 overflow-hidden">
+                  <div
+                    className="h-full rounded-full bg-gradient-to-r from-[#D4A43A] to-[#ECC572] transition-all duration-150"
+                    style={{ width: `${Math.max(12, sigProgress * 100)}%` }}
+                  />
+                </div>
+              </div>
+
+              <div className="pt-1 hidden sm:block">
                 <Link
                   href="/menu"
                   prefetch={true}
@@ -502,72 +557,105 @@ export function HomeClient({
               </div>
             </div>
 
-            {/* Center Biryani Feature */}
+            {/* Center Rotating Platter Feature */}
             <div className="lg:col-span-4 flex justify-center">
-              <div className="relative w-64 h-64 sm:w-80 sm:h-80 rounded-full p-2 bg-gradient-to-br from-white via-[#FDF7EC] to-white/70 shadow-[0_12px_40px_rgba(0,0,0,0.35)]">
-                <img
-                  src="/images/dishes/chicken-biryani.png"
-                  alt="Navya Grand Signature Copper Pot Chicken Biryani"
-                  className="w-full h-full object-cover rounded-full"
-                />
+              <div className="relative w-44 h-44 sm:w-68 sm:h-68 lg:w-80 lg:h-80 flex items-center justify-center">
+                {/* Rotating Gold Outer Halo */}
+                <div
+                  className="absolute inset-0 rounded-full p-2 bg-gradient-to-br from-[#ECC572] via-[#FFF9F0] to-[#D4A43A] shadow-[0_14px_45px_rgba(0,0,0,0.45)] transition-transform duration-150 ease-out"
+                  style={{
+                    transform: `rotate(${(sigProgress * 180).toFixed(1)}deg)`,
+                  }}
+                >
+                  <div className="w-full h-full rounded-full border-2 border-dashed border-[#4A2C1D]/30" />
+                </div>
+
+                {/* Dish Image Crossfade & Gentle Spin */}
+                <div className="relative w-[calc(100%-16px)] h-[calc(100%-16px)] rounded-full overflow-hidden bg-[#3A2113]">
+                  {sigDishes.map((dish, idx) => (
+                    <img
+                      key={dish.id}
+                      src={dish.imageUrl}
+                      alt={dish.name}
+                      style={{
+                        transform: `rotate(${(sigProgress * 36 - idx * 6).toFixed(1)}deg) scale(${
+                          idx === activeSigIdx ? 1.04 : 0.94
+                        })`,
+                      }}
+                      className={`absolute inset-0 w-full h-full object-cover rounded-full transition-all duration-500 ease-out ${
+                        idx === activeSigIdx
+                          ? "opacity-100 z-10"
+                          : "opacity-0 z-0 pointer-events-none"
+                      }`}
+                    />
+                  ))}
+                </div>
               </div>
             </div>
 
             {/* Right Featured Dishes List */}
-            <div className="lg:col-span-4 space-y-3">
-              {signatureProducts.slice(0, 4).map((dish) => (
-                <div
-                  key={dish.id}
-                  onClick={() => openProductModal(dish)}
-                  className="flex items-center justify-between gap-3 p-2.5 pr-3 rounded-full bg-white/15 hover:bg-white/25 border border-white/30 backdrop-blur-xs transition-colors cursor-pointer"
-                >
-                  <div className="flex items-center gap-3 min-w-0">
-                    <img
-                      src={dish.imageUrl}
-                      alt={dish.name}
-                      className="w-12 h-12 rounded-full object-cover border border-white shrink-0"
-                    />
-                    <div className="min-w-0">
-                      <h3 className="font-semibold text-sm sm:text-base text-white truncate">
-                        {dish.name}
-                      </h3>
-                      <p className="text-xs font-bold text-white/90">
-                        ₹{dish.price}
-                      </p>
-                    </div>
-                  </div>
-
-                  <button
-                    type="button"
-                    onClick={(e) => handleQuickAddSignature(e, dish)}
-                    aria-label={`Add ${dish.name} to cart`}
-                    className="w-9 h-9 rounded-full bg-white hover:bg-[#FDF7EC] text-[#5E0B15] flex items-center justify-center shrink-0 transition-colors cursor-pointer shadow-xs"
+            <div className="lg:col-span-4 space-y-2 sm:space-y-3">
+              {sigDishes.map((dish, idx) => {
+                const isActive = idx === activeSigIdx;
+                return (
+                  <div
+                    key={dish.id}
+                    onClick={() => {
+                      setActiveSigIdx(idx);
+                      openProductModal(dish);
+                    }}
+                    className={`flex items-center justify-between gap-2.5 sm:gap-3 p-2 sm:p-2.5 pr-2.5 sm:pr-3 rounded-full border backdrop-blur-xs transition-all duration-300 cursor-pointer ${
+                      isActive
+                        ? "bg-white/25 border-[#ECC572] shadow-lg scale-[1.02]"
+                        : "bg-white/10 hover:bg-white/20 border-white/25 opacity-85 hover:opacity-100"
+                    }`}
                   >
-                    <Plus className="w-4 h-4 text-[#5E0B15]" />
-                  </button>
-                </div>
-              ))}
+                    <div className="flex items-center gap-2.5 sm:gap-3 min-w-0">
+                      <img
+                        src={dish.imageUrl}
+                        alt={dish.name}
+                        className={`w-10 h-10 sm:w-12 sm:h-12 rounded-full object-cover border shrink-0 transition-transform duration-300 ${
+                          isActive ? "border-[#ECC572] scale-105" : "border-white/70"
+                        }`}
+                      />
+                      <div className="min-w-0">
+                        <h3 className="font-semibold text-xs sm:text-base text-white truncate">
+                          {dish.name}
+                        </h3>
+                        <p className="text-[11px] sm:text-xs font-bold text-[#ECC572]">
+                          ₹{dish.price}
+                        </p>
+                      </div>
+                    </div>
+
+                    <button
+                      type="button"
+                      onClick={(e) => handleQuickAddSignature(e, dish)}
+                      aria-label={`Add ${dish.name} to cart`}
+                      className={`w-8 h-8 sm:w-9 sm:h-9 rounded-full flex items-center justify-center shrink-0 transition-colors cursor-pointer shadow-xs ${
+                        isActive
+                          ? "bg-[#ECC572] hover:bg-white text-[#3A2113]"
+                          : "bg-white hover:bg-[#FDF7EC] text-[#5E0B15]"
+                      }`}
+                    >
+                      <Plus className="w-4 h-4" />
+                    </button>
+                  </div>
+                );
+              })}
+
+              <div className="pt-1 text-center sm:hidden">
+                <Link
+                  href="/menu"
+                  prefetch={true}
+                  className="btn-gold inline-flex items-center gap-2 px-5 py-2 rounded-full text-xs font-bold shadow-md"
+                >
+                  <span>Explore Our Menu</span>
+                  <ArrowRight className="w-3.5 h-3.5 text-[#5E0B15]" />
+                </Link>
+              </div>
             </div>
           </div>
-        </div>
-
-        {/* Bottom Wave Transition to Page */}
-        <div className="w-full overflow-hidden leading-none -mt-px">
-          <svg
-            viewBox="0 0 1440 50"
-            className="w-full h-6 sm:h-10 block"
-            preserveAspectRatio="none"
-            aria-hidden="true"
-          >
-            <path
-              d="M0,0 L1440,0 L1440,24 C1020,54 420,4 0,34 Z"
-              fill="#4B0710"
-            />
-            <path
-              d="M0,34 C420,4 1020,54 1440,24 L1440,31 C1020,60 420,12 0,41 Z"
-              fill="#FDF7EC"
-            />
-          </svg>
         </div>
       </section>
 
