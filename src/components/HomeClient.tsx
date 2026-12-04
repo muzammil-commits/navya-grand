@@ -98,6 +98,18 @@ const SPECIALS_MAP = [
   },
 ];
 
+const TELUGU_DISH_NAMES: Record<string, string> = {
+  "chicken-dum-biryani": "చికెన్ దమ్ బిర్యానీ",
+  "chicken-biryani": "చికెన్ దమ్ బిర్యానీ",
+  "mutton-dum-biryani": "మటన్ దమ్ బిర్యానీ",
+  "mutton-biryani": "మటన్ దమ్ బిర్యానీ",
+  "veg-dum-biryani": "వెజ్ దమ్ బిర్యానీ",
+  "veg-biryani": "వెజ్ దమ్ బిర్యానీ",
+  "andhra-chicken-fry": "ఆంధ్రా కోడి వేపుడు",
+  "andhra-kodi-vepudu": "ఆంధ్రా కోడి వేపుడు",
+  "grand-andhra-veg-thali": "ఆంధ్రా అరిటాకు భోజనం",
+};
+
 const HYGIENE_PROTOCOLS = [
   {
     id: "sanitization",
@@ -497,89 +509,183 @@ export function HomeClient({
         </div>
       </section>
 
-      {/* 4. SIGNATURE DISHES – STICKY SCROLL-DRIVEN SHOWCASE (DESKTOP & MOBILE) */}
+      {/* 4. SIGNATURE FLAVOURS – EXACT EDITORIAL SPLIT-CURVE STICKY SHOWCASE */}
       <section
         ref={sigSectionRef}
         aria-label="Signature dishes"
-        className="relative my-6 sm:my-10 border-y border-[#D4A43A]/30 bg-gradient-to-br from-[#5E0B15] via-[#4A2C1D] to-[#3A2113] text-[#FFF9F0]"
+        className="relative my-6 sm:my-10 border-y border-[#D4A43A]/30 bg-[#4A2C1D] text-[#FFF9F0]"
         style={{ height: `${Math.max(2, sigDishes.length) * 80}svh` }}
       >
-        <div className="sticky top-0 min-h-[100svh] w-full overflow-clip flex items-center py-8 sm:py-12 lg:py-16">
-          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full grid grid-cols-1 lg:grid-cols-12 gap-5 sm:gap-8 items-center">
-            {/* Left Copy & Scroll Progress */}
-            <div className="lg:col-span-4 space-y-2.5 sm:space-y-4 text-center lg:text-left">
-              <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/10 border border-[#D4A43A]/40 text-[11px] uppercase tracking-[0.22em] text-[#ECC572] font-bold">
-                <span>Signature Flavours</span>
-                <span className="text-white/70">•</span>
-                <span>0{activeSigIdx + 1} / 0{sigDishes.length || 1}</span>
-              </div>
+        <div className="sticky top-0 min-h-[100svh] w-full overflow-clip flex items-center py-8 sm:py-12">
+          {/* Curved Crimson-Maroon Right Panel + Mandala Line Art */}
+          <div
+            aria-hidden="true"
+            className="pointer-events-none absolute inset-0 overflow-hidden"
+          >
+            {/* Desktop Curved Maroon Right Wing */}
+            <svg
+              viewBox="0 0 1440 800"
+              preserveAspectRatio="none"
+              className="hidden lg:block absolute inset-0 w-full h-full"
+            >
+              <path
+                d="M1040,0 C930,220 940,580 1075,800 L1440,800 L1440,0 Z"
+                fill="#7D1D1D"
+              />
+            </svg>
+            {/* Mobile Curved Maroon Bottom Wing */}
+            <svg
+              viewBox="0 0 400 800"
+              preserveAspectRatio="none"
+              className="lg:hidden absolute inset-0 w-full h-full"
+            >
+              <path
+                d="M0,560 C120,515 280,515 400,560 L400,800 L0,800 Z"
+                fill="#7D1D1D"
+              />
+            </svg>
+            {/* Subtle Geometric Mandala Rings on Right */}
+            <svg
+              viewBox="0 0 500 500"
+              className="absolute right-[-80px] top-1/2 -translate-y-1/2 w-[380px] h-[380px] sm:w-[520px] sm:h-[520px] opacity-20 text-[#ECC572]"
+              fill="none"
+            >
+              {[0, 30, 60, 90, 120, 150].map((deg) => (
+                <ellipse
+                  key={deg}
+                  cx="250"
+                  cy="250"
+                  rx="220"
+                  ry="95"
+                  stroke="currentColor"
+                  strokeWidth="1.2"
+                  transform={`rotate(${deg} 250 250)`}
+                />
+              ))}
+              <circle cx="250" cy="250" r="230" stroke="currentColor" strokeWidth="1" />
+            </svg>
+          </div>
 
-              <h2 className="heading-section font-display font-bold text-[#FFF9F0]">
-                A Taste of Tradition
-              </h2>
-
-              {activeSigDish ? (
-                <div className="space-y-1 transition-all duration-300">
-                  <p className="font-display text-lg sm:text-xl font-bold text-[#ECC572]">
-                    {activeSigDish.name} • ₹{activeSigDish.price}
-                  </p>
-                  <p className="text-xs sm:text-sm text-[#FFF9F0]/85 leading-relaxed max-w-md mx-auto lg:mx-0 line-clamp-2 sm:line-clamp-3">
-                    {activeSigDish.description}
-                  </p>
+          <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-10 w-full">
+            <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 items-center">
+              {/* Left Editorial Dish Details */}
+              <div className="lg:col-span-6 space-y-3 sm:space-y-4 text-left">
+                <div className="flex items-center gap-3 text-[11px] sm:text-xs uppercase tracking-[0.22em] text-[#D4A43A] font-semibold">
+                  <span>Signature Flavours</span>
+                  <span className="w-8 h-px bg-[#D4A43A]/60" />
+                  <span className="tracking-normal normal-case font-medium text-[#ECC572]">
+                    మా ప్రత్యేకతలు
+                  </span>
                 </div>
-              ) : (
-                <p className="text-sm sm:text-base text-[#FFF9F0]/90 leading-relaxed max-w-md mx-auto lg:mx-0">
-                  Authentic Andhra flavours, slow-cooked dum biryanis, and
-                  hand-ground Guntur spices crafted with care and served with
-                  pride.
-                </p>
-              )}
 
-              {/* Scroll Progress Bar */}
-              <div className="max-w-xs mx-auto lg:mx-0 pt-1">
-                <div className="h-1.5 w-full rounded-full bg-white/15 overflow-hidden">
-                  <div
-                    className="h-full rounded-full bg-gradient-to-r from-[#D4A43A] to-[#ECC572] transition-all duration-150"
-                    style={{ width: `${Math.max(12, sigProgress * 100)}%` }}
-                  />
+                <h2 className="font-display text-2xl sm:text-3xl font-bold text-[#FFF9F0] leading-tight">
+                  A Taste of{" "}
+                  <span className="italic text-[#D4A43A] font-semibold">
+                    Tradition
+                  </span>
+                </h2>
+
+                {activeSigDish && (
+                  <>
+                    {/* Veg / Non-Veg + Category Pill */}
+                    <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/10 border border-white/15 text-[11px] font-bold uppercase tracking-wider text-[#FFF9F0]/90">
+                      <span
+                        className={`w-2 h-2 rounded-full ${
+                          activeSigDish.vegType === "veg"
+                            ? "bg-emerald-400"
+                            : "bg-red-500"
+                        }`}
+                      />
+                      <span>
+                        {activeSigDish.vegType === "veg"
+                          ? "PURE VEG • SIGNATURE SPECIALS"
+                          : "NON-VEG • SIGNATURE SPECIALS"}
+                      </span>
+                    </div>
+
+                    {/* Large Serif Dish Name */}
+                    <div>
+                      <h3 className="font-display text-3xl sm:text-5xl lg:text-6xl font-bold text-[#FFF9F0] leading-[1.06]">
+                        {activeSigDish.name}
+                      </h3>
+                      <p className="text-sm sm:text-base text-[#D4A43A] font-medium mt-1">
+                        {TELUGU_DISH_NAMES[activeSigDish.slug] ||
+                          "నవ్య గ్రాండ్ ప్రత్యేక వంటకం"}
+                      </p>
+                    </div>
+
+                    {/* Dish Description */}
+                    <p className="text-xs sm:text-base text-[#FFF9F0]/80 leading-relaxed max-w-md line-clamp-2 sm:line-clamp-3">
+                      {activeSigDish.description}
+                    </p>
+
+                    {/* Price + ADD TO PLATE Button */}
+                    <div className="flex flex-wrap items-center gap-4 pt-1">
+                      <span className="font-display text-3xl sm:text-4xl font-bold text-[#FFF9F0]">
+                        ₹{activeSigDish.price}
+                      </span>
+                      <button
+                        type="button"
+                        onClick={(e) => handleQuickAddSignature(e, activeSigDish)}
+                        className="inline-flex items-center gap-2 px-5 sm:px-6 py-2.5 sm:py-3 rounded-full bg-[#D4A43A] hover:bg-[#ECC572] text-[#3A2113] text-xs sm:text-sm font-extrabold uppercase tracking-wider shadow-lg transition-colors cursor-pointer"
+                      >
+                        <Plus className="w-4 h-4 stroke-[2.5]" />
+                        <span>Add to Plate</span>
+                      </button>
+                    </div>
+                  </>
+                )}
+
+                {/* 4 Circular Thumbnails Selector */}
+                <div className="pt-2 sm:pt-4 flex items-center gap-3 sm:gap-4">
+                  {sigDishes.map((dish, idx) => {
+                    const isActive = idx === activeSigIdx;
+                    return (
+                      <button
+                        key={dish.id}
+                        type="button"
+                        onClick={() => setActiveSigIdx(idx)}
+                        aria-label={`Select ${dish.name}`}
+                        className="group flex flex-col items-center cursor-pointer focus:outline-none"
+                      >
+                        <div
+                          className={`w-11 h-11 sm:w-13 sm:h-13 rounded-full overflow-hidden border-2 transition-all duration-300 ${
+                            isActive
+                              ? "border-[#D4A43A] scale-110 shadow-md"
+                              : "border-white/25 opacity-70 hover:opacity-100"
+                          }`}
+                        >
+                          <img
+                            src={dish.imageUrl}
+                            alt={dish.name}
+                            className="w-full h-full object-cover"
+                          />
+                        </div>
+                        <span
+                          className={`h-0.5 rounded-full mt-1.5 transition-all duration-300 ${
+                            isActive ? "w-8 bg-[#D4A43A]" : "w-0 bg-transparent"
+                          }`}
+                        />
+                      </button>
+                    );
+                  })}
                 </div>
               </div>
 
-              <div className="pt-1 hidden sm:block">
-                <Link
-                  href="/menu"
-                  prefetch={true}
-                  className="btn-gold inline-flex items-center gap-2 px-6 py-3 rounded-full text-sm font-bold shadow-md hover:bg-white hover:text-[#5E0B15]"
-                >
-                  <span>Explore Our Menu</span>
-                  <ArrowRight className="w-4 h-4 text-[#5E0B15]" />
-                </Link>
-              </div>
-            </div>
-
-            {/* Center Rotating Platter Feature */}
-            <div className="lg:col-span-4 flex justify-center">
-              <div className="relative w-44 h-44 sm:w-68 sm:h-68 lg:w-80 lg:h-80 flex items-center justify-center">
-                {/* Rotating Gold Outer Halo */}
+              {/* Right Rotating Dish Platter on the Curved Seam */}
+              <div className="lg:col-span-6 flex flex-col items-center justify-center relative">
                 <div
-                  className="absolute inset-0 rounded-full p-2 bg-gradient-to-br from-[#ECC572] via-[#FFF9F0] to-[#D4A43A] shadow-[0_14px_45px_rgba(0,0,0,0.45)] transition-transform duration-150 ease-out"
-                  style={{
-                    transform: `rotate(${(sigProgress * 180).toFixed(1)}deg)`,
-                  }}
+                  onClick={() => activeSigDish && openProductModal(activeSigDish)}
+                  className="relative w-52 h-52 sm:w-76 sm:h-76 lg:w-[400px] lg:h-[400px] rounded-full cursor-pointer shadow-[0_24px_60px_rgba(0,0,0,0.55)] border-4 border-[#FFF9F0]/20 bg-[#3A2113] overflow-hidden"
                 >
-                  <div className="w-full h-full rounded-full border-2 border-dashed border-[#4A2C1D]/30" />
-                </div>
-
-                {/* Dish Image Crossfade & Gentle Spin */}
-                <div className="relative w-[calc(100%-16px)] h-[calc(100%-16px)] rounded-full overflow-hidden bg-[#3A2113]">
                   {sigDishes.map((dish, idx) => (
                     <img
                       key={dish.id}
                       src={dish.imageUrl}
                       alt={dish.name}
                       style={{
-                        transform: `rotate(${(sigProgress * 36 - idx * 6).toFixed(1)}deg) scale(${
-                          idx === activeSigIdx ? 1.04 : 0.94
+                        transform: `rotate(${(sigProgress * 45 - idx * 8).toFixed(1)}deg) scale(${
+                          idx === activeSigIdx ? 1.03 : 0.94
                         })`,
                       }}
                       className={`absolute inset-0 w-full h-full object-cover rounded-full transition-all duration-500 ease-out ${
@@ -590,69 +696,18 @@ export function HomeClient({
                     />
                   ))}
                 </div>
-              </div>
-            </div>
 
-            {/* Right Featured Dishes List */}
-            <div className="lg:col-span-4 space-y-2 sm:space-y-3">
-              {sigDishes.map((dish, idx) => {
-                const isActive = idx === activeSigIdx;
-                return (
-                  <div
-                    key={dish.id}
-                    onClick={() => {
-                      setActiveSigIdx(idx);
-                      openProductModal(dish);
-                    }}
-                    className={`flex items-center justify-between gap-2.5 sm:gap-3 p-2 sm:p-2.5 pr-2.5 sm:pr-3 rounded-full border backdrop-blur-xs transition-all duration-300 cursor-pointer ${
-                      isActive
-                        ? "bg-white/25 border-[#ECC572] shadow-lg scale-[1.02]"
-                        : "bg-white/10 hover:bg-white/20 border-white/25 opacity-85 hover:opacity-100"
-                    }`}
+                {/* Bottom-Right View Full Menu Link */}
+                <div className="mt-4 lg:mt-0 lg:absolute lg:-bottom-10 lg:right-0">
+                  <Link
+                    href="/menu"
+                    prefetch={true}
+                    className="inline-flex items-center gap-2 text-xs uppercase tracking-[0.2em] font-bold text-[#FFF9F0]/90 hover:text-[#ECC572] transition-colors"
                   >
-                    <div className="flex items-center gap-2.5 sm:gap-3 min-w-0">
-                      <img
-                        src={dish.imageUrl}
-                        alt={dish.name}
-                        className={`w-10 h-10 sm:w-12 sm:h-12 rounded-full object-cover border shrink-0 transition-transform duration-300 ${
-                          isActive ? "border-[#ECC572] scale-105" : "border-white/70"
-                        }`}
-                      />
-                      <div className="min-w-0">
-                        <h3 className="font-semibold text-xs sm:text-base text-white truncate">
-                          {dish.name}
-                        </h3>
-                        <p className="text-[11px] sm:text-xs font-bold text-[#ECC572]">
-                          ₹{dish.price}
-                        </p>
-                      </div>
-                    </div>
-
-                    <button
-                      type="button"
-                      onClick={(e) => handleQuickAddSignature(e, dish)}
-                      aria-label={`Add ${dish.name} to cart`}
-                      className={`w-8 h-8 sm:w-9 sm:h-9 rounded-full flex items-center justify-center shrink-0 transition-colors cursor-pointer shadow-xs ${
-                        isActive
-                          ? "bg-[#ECC572] hover:bg-white text-[#3A2113]"
-                          : "bg-white hover:bg-[#FDF7EC] text-[#5E0B15]"
-                      }`}
-                    >
-                      <Plus className="w-4 h-4" />
-                    </button>
-                  </div>
-                );
-              })}
-
-              <div className="pt-1 text-center sm:hidden">
-                <Link
-                  href="/menu"
-                  prefetch={true}
-                  className="btn-gold inline-flex items-center gap-2 px-5 py-2 rounded-full text-xs font-bold shadow-md"
-                >
-                  <span>Explore Our Menu</span>
-                  <ArrowRight className="w-3.5 h-3.5 text-[#5E0B15]" />
-                </Link>
+                    <span>View Full Menu</span>
+                    <ArrowRight className="w-4 h-4" />
+                  </Link>
+                </div>
               </div>
             </div>
           </div>
