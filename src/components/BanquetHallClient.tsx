@@ -168,64 +168,75 @@ export function BanquetHallClient() {
 
   return (
     <div className="space-y-12 sm:space-y-16">
-      {/* 1. HERO SECTION: DYNAMIC AUTO-SLIDING GRAND CAROUSEL */}
+      {/* 1. HERO SECTION: DYNAMIC AUTO-SLIDING CAROUSEL (ZERO DARK OVERLAYS) */}
       <section
-        className="relative w-full overflow-hidden bg-[#3D050C] rounded-3xl border-2 border-[#5E0B15]/40 shadow-2xl min-h-[420px] sm:min-h-[500px] lg:min-h-[560px] flex items-center"
+        className="relative group overflow-hidden rounded-2xl border-2 border-[#E6D8C3] bg-white shadow-xl"
         onMouseEnter={() => setIsPaused(true)}
         onMouseLeave={() => setIsPaused(false)}
         aria-label="Banquet Hall Dynamic Showcase"
       >
-        {/* Background Slides with smooth fade - Images Only */}
-        {BANQUET_SLIDES.map((slide, idx) => (
-          <div
-            key={slide.image}
-            className={`absolute inset-0 transition-opacity duration-1000 ease-in-out ${
-              idx === currentSlide ? "opacity-100 z-10" : "opacity-0 z-0 pointer-events-none"
-            }`}
-          >
-            <img
-              src={slide.image}
-              alt={slide.title}
-              className="w-full h-full object-cover object-center"
-            />
-          </div>
-        ))}
-
-        {/* Carousel Navigation Arrows */}
-        <button
-          type="button"
-          onClick={prevSlide}
-          aria-label="Previous Slide"
-          className="absolute left-3 sm:left-6 z-30 p-2 sm:p-3 rounded-full bg-black/50 hover:bg-[#5E0B15] text-white border border-white/40 backdrop-blur-xs transition-all cursor-pointer"
+        {/* Slides Track — 100% Natural Brightness & Sharpness */}
+        <div
+          className="flex transition-transform duration-500 ease-out"
+          style={{ transform: `translateX(-${currentSlide * 100}%)` }}
         >
-          <ChevronLeft className="w-5 h-5" />
-        </button>
-
-        <button
-          type="button"
-          onClick={nextSlide}
-          aria-label="Next Slide"
-          className="absolute right-3 sm:right-6 z-30 p-2 sm:p-3 rounded-full bg-black/50 hover:bg-[#5E0B15] text-white border border-white/40 backdrop-blur-xs transition-all cursor-pointer"
-        >
-          <ChevronRight className="w-5 h-5" />
-        </button>
-
-        {/* Slide Indicator Dots */}
-        <div className="absolute bottom-4 left-0 right-0 z-30 flex items-center justify-center gap-2">
-          {BANQUET_SLIDES.map((_, idx) => (
-            <button
-              key={idx}
-              type="button"
-              onClick={() => setCurrentSlide(idx)}
-              aria-label={`Go to slide ${idx + 1}`}
-              className={`transition-all rounded-full cursor-pointer ${
-                idx === currentSlide
-                  ? "w-8 h-2.5 bg-[#5E0B15] shadow-sm"
-                  : "w-2.5 h-2.5 bg-white/50 hover:bg-white/80"
-              }`}
-            />
+          {BANQUET_SLIDES.map((slide, idx) => (
+            <div
+              key={slide.image}
+              className="w-full shrink-0 aspect-[16/9] sm:aspect-[16/8.5] bg-[#FAF6F0]"
+            >
+              <img
+                src={slide.image}
+                alt={slide.title}
+                loading={idx === 0 ? "eager" : "lazy"}
+                className="w-full h-full object-cover object-center brightness-100 contrast-100 opacity-100 select-none"
+              />
+            </div>
           ))}
         </div>
+
+        {/* Left Arrow — Crisp Ivory & Maroon Button */}
+        {BANQUET_SLIDES.length > 1 && (
+          <button
+            type="button"
+            onClick={prevSlide}
+            aria-label="Previous banquet photo"
+            className="absolute left-4 top-1/2 -translate-y-1/2 z-10 w-11 h-11 rounded-full bg-white/95 hover:bg-white text-[#7A1C1C] border border-[#E6D8C3] shadow-md flex items-center justify-center transition-all hover:scale-105 focus:outline-none cursor-pointer"
+          >
+            <ChevronLeft className="w-6 h-6 stroke-[2.5]" />
+          </button>
+        )}
+
+        {/* Right Arrow — Crisp Ivory & Maroon Button */}
+        {BANQUET_SLIDES.length > 1 && (
+          <button
+            type="button"
+            onClick={nextSlide}
+            aria-label="Next banquet photo"
+            className="absolute right-4 top-1/2 -translate-y-1/2 z-10 w-11 h-11 rounded-full bg-white/95 hover:bg-white text-[#7A1C1C] border border-[#E6D8C3] shadow-md flex items-center justify-center transition-all hover:scale-105 focus:outline-none cursor-pointer"
+          >
+            <ChevronRight className="w-6 h-6 stroke-[2.5]" />
+          </button>
+        )}
+
+        {/* Clean Pagination Pills at Bottom */}
+        {BANQUET_SLIDES.length > 1 && (
+          <div className="absolute bottom-4 left-1/2 -translate-x-1/2 z-10 flex items-center gap-2 px-3.5 py-2 rounded-full bg-white/90 backdrop-blur-sm border border-[#E6D8C3] shadow-sm">
+            {BANQUET_SLIDES.map((_, idx) => (
+              <button
+                key={idx}
+                type="button"
+                onClick={() => setCurrentSlide(idx)}
+                aria-label={`Go to slide ${idx + 1}`}
+                className={`h-2.5 rounded-full transition-all duration-300 cursor-pointer ${
+                  currentSlide === idx
+                    ? "w-7 bg-[#7A1C1C]"
+                    : "w-2.5 bg-[#D6C3A5] hover:bg-[#B89B72]"
+                }`}
+              />
+            ))}
+          </div>
+        )}
       </section>
 
       {/* 2. EXACT ORIGINAL CONTENT COPY-PASTE FROM OLD SITE */}
