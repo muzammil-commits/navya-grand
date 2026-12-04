@@ -295,9 +295,9 @@ export function AdminDashboardClient({
   return (
     <div className="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8 py-6 sm:py-10 space-y-6">
       {/* Top Bar */}
-      <div className="bg-[#FF2B0B] text-white rounded-3xl p-5 sm:p-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4 border border-[#FF2B0B]/50 shadow-md">
+      <div className="bg-[#4B0710] text-white rounded-3xl p-5 sm:p-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4 border border-[#D4A143]/50 shadow-md">
         <div>
-          <p className="text-xs uppercase tracking-[0.2em] text-[#FFFFFF]">
+          <p className="text-xs uppercase tracking-[0.2em] text-[#ECC572]">
             Navya Grand Operations
           </p>
           <h1 className="font-display text-2xl sm:text-3xl font-bold">
@@ -307,7 +307,7 @@ export function AdminDashboardClient({
         <button
           type="button"
           onClick={handleLogout}
-          className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-white/10 hover:bg-white/20 text-sm font-semibold text-[#FFFFFF] self-start sm:self-auto cursor-pointer"
+          className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-white/10 hover:bg-white/20 text-sm font-semibold text-[#ECC572] self-start sm:self-auto cursor-pointer"
         >
           <LogOut className="w-4 h-4" />
           <span>Sign Out</span>
@@ -349,8 +349,8 @@ export function AdminDashboardClient({
               onClick={() => setActiveTab(tab.key)}
               className={`inline-flex items-center gap-2 px-4 py-2.5 rounded-full text-xs sm:text-sm font-semibold whitespace-nowrap border transition-colors cursor-pointer ${
                 activeTab === tab.key
-                  ? "bg-[#FF2B0B] text-[#FFFFFF] border-[#FF2B0B]"
-                  : "bg-white text-[#292929] border-[#FF2B0B]/40 hover:bg-[#FFF8F5]"
+                  ? "bg-[#5E0B15] text-[#ECC572] border-[#5E0B15]"
+                  : "bg-white text-[#3D050C] border-[#D4A143]/40 hover:bg-[#F6EAD4]"
               }`}
             >
               <Icon className="w-4 h-4" />
@@ -389,20 +389,20 @@ export function AdminDashboardClient({
                 ].map((kpi) => (
                   <div
                     key={kpi.label}
-                    className="bg-white/95 rounded-2xl border border-[#FF2B0B]/40 p-4 sm:p-5 shadow-xs"
+                    className="bg-white/95 rounded-2xl border border-[#D4A143]/40 p-4 sm:p-5 shadow-xs"
                   >
                     <p className="text-xs font-semibold uppercase tracking-wider text-[#664941]">
                       {kpi.label}
                     </p>
-                    <p className="font-display text-2xl sm:text-3xl font-bold text-[#FF2B0B] mt-1">
+                    <p className="font-display text-2xl sm:text-3xl font-bold text-[#5E0B15] mt-1">
                       {kpi.value}
                     </p>
                   </div>
                 ))}
               </div>
 
-              <div className="bg-white/95 rounded-3xl border border-[#FF2B0B]/40 p-5 sm:p-6">
-                <h2 className="font-display text-xl font-bold text-[#292929] mb-4">
+              <div className="bg-white/95 rounded-3xl border border-[#D4A143]/40 p-5 sm:p-6">
+                <h2 className="font-display text-xl font-bold text-[#3D050C] mb-4">
                   Recent Orders
                 </h2>
                 {recentOrders.length === 0 ? (
@@ -413,7 +413,7 @@ export function AdminDashboardClient({
                   <div className="overflow-x-auto">
                     <table className="w-full text-sm text-left">
                       <thead>
-                        <tr className="border-b border-[#FF2B0B]/30 text-xs uppercase text-[#FF2B0B]">
+                        <tr className="border-b border-[#D4A143]/30 text-xs uppercase text-[#8B1524]">
                           <th className="py-2 pr-3">Ref</th>
                           <th className="py-2 pr-3">Customer</th>
                           <th className="py-2 pr-3">Total</th>
@@ -421,10 +421,10 @@ export function AdminDashboardClient({
                           <th className="py-2">Status</th>
                         </tr>
                       </thead>
-                      <tbody className="divide-y divide-[#FF2B0B]/15">
+                      <tbody className="divide-y divide-[#D4A143]/15">
                         {recentOrders.map((o) => (
                           <tr key={o.id}>
-                            <td className="py-2.5 pr-3 font-mono font-bold text-[#FF2B0B]">
+                            <td className="py-2.5 pr-3 font-mono font-bold text-[#5E0B15]">
                               {o.orderRef}
                             </td>
                             <td className="py-2.5 pr-3">{o.customerName}</td>
@@ -453,17 +453,17 @@ export function AdminDashboardClient({
               <div className="lg:col-span-5 space-y-5">
                 <form
                   onSubmit={handleSaveProduct}
-                  className="bg-white/95 rounded-3xl border border-[#FF2B0B]/45 p-5 sm:p-6 space-y-4 shadow-xs"
+                  className="bg-white/95 rounded-3xl border border-[#D4A143]/45 p-5 sm:p-6 space-y-4 shadow-xs"
                 >
                   <div className="flex items-center justify-between">
-                    <h2 className="font-display text-xl font-bold text-[#292929]">
+                    <h2 className="font-display text-xl font-bold text-[#3D050C]">
                       {editingId ? "Edit Dish" : "Add New Dish"}
                     </h2>
                     {editingId && (
                       <button
                         type="button"
                         onClick={resetProductForm}
-                        className="text-xs font-semibold text-[#FF2B0B] underline cursor-pointer"
+                        className="text-xs font-semibold text-[#8B1524] underline cursor-pointer"
                       >
                         Cancel Edit
                       </button>
@@ -471,7 +471,7 @@ export function AdminDashboardClient({
                   </div>
 
                   <div>
-                    <label className="block text-xs font-semibold text-[#FF2B0B] mb-1">
+                    <label className="block text-xs font-semibold text-[#5E0B15] mb-1">
                       Dish Name *
                     </label>
                     <input
@@ -479,13 +479,13 @@ export function AdminDashboardClient({
                       required
                       value={prodName}
                       onChange={(e) => setProdName(e.target.value)}
-                      className="w-full px-3 py-2 rounded-xl bg-[#FFF8F5] border border-[#FF2B0B]/45 text-sm"
+                      className="w-full px-3 py-2 rounded-xl bg-[#FDF7EC] border border-[#D4A143]/45 text-sm"
                     />
                   </div>
 
                   <div className="grid grid-cols-2 gap-3">
                     <div>
-                      <label className="block text-xs font-semibold text-[#FF2B0B] mb-1">
+                      <label className="block text-xs font-semibold text-[#5E0B15] mb-1">
                         Price (₹) *
                       </label>
                       <input
@@ -494,11 +494,11 @@ export function AdminDashboardClient({
                         min={1}
                         value={prodPrice}
                         onChange={(e) => setProdPrice(e.target.value)}
-                        className="w-full px-3 py-2 rounded-xl bg-[#FFF8F5] border border-[#FF2B0B]/45 text-sm"
+                        className="w-full px-3 py-2 rounded-xl bg-[#FDF7EC] border border-[#D4A143]/45 text-sm"
                       />
                     </div>
                     <div>
-                      <label className="block text-xs font-semibold text-[#FF2B0B] mb-1">
+                      <label className="block text-xs font-semibold text-[#5E0B15] mb-1">
                         Veg / Non-Veg
                       </label>
                       <select
@@ -506,7 +506,7 @@ export function AdminDashboardClient({
                         onChange={(e) =>
                           setProdVegType(e.target.value as "veg" | "non-veg")
                         }
-                        className="w-full px-3 py-2 rounded-xl bg-[#FFF8F5] border border-[#FF2B0B]/45 text-sm"
+                        className="w-full px-3 py-2 rounded-xl bg-[#FDF7EC] border border-[#D4A143]/45 text-sm"
                       >
                         <option value="non-veg">Non-Veg</option>
                         <option value="veg">Veg</option>
@@ -515,13 +515,13 @@ export function AdminDashboardClient({
                   </div>
 
                   <div>
-                    <label className="block text-xs font-semibold text-[#FF2B0B] mb-1">
+                    <label className="block text-xs font-semibold text-[#5E0B15] mb-1">
                       Category
                     </label>
                     <select
                       value={prodCategory}
                       onChange={(e) => setProdCategory(e.target.value)}
-                      className="w-full px-3 py-2 rounded-xl bg-[#FFF8F5] border border-[#FF2B0B]/45 text-sm"
+                      className="w-full px-3 py-2 rounded-xl bg-[#FDF7EC] border border-[#D4A143]/45 text-sm"
                     >
                       {categories.map((c) => (
                         <option key={c.slug} value={c.slug}>
@@ -532,19 +532,19 @@ export function AdminDashboardClient({
                   </div>
 
                   <div>
-                    <label className="block text-xs font-semibold text-[#FF2B0B] mb-1">
+                    <label className="block text-xs font-semibold text-[#5E0B15] mb-1">
                       Description
                     </label>
                     <textarea
                       rows={2}
                       value={prodDesc}
                       onChange={(e) => setProdDesc(e.target.value)}
-                      className="w-full px-3 py-2 rounded-xl bg-[#FFF8F5] border border-[#FF2B0B]/45 text-sm"
+                      className="w-full px-3 py-2 rounded-xl bg-[#FDF7EC] border border-[#D4A143]/45 text-sm"
                     />
                   </div>
 
                   <div>
-                    <label className="block text-xs font-semibold text-[#FF2B0B] mb-1">
+                    <label className="block text-xs font-semibold text-[#5E0B15] mb-1">
                       Dish Photograph
                     </label>
                     <div className="flex gap-2">
@@ -552,9 +552,9 @@ export function AdminDashboardClient({
                         type="text"
                         value={prodImage}
                         onChange={(e) => setProdImage(e.target.value)}
-                        className="flex-1 px-3 py-2 rounded-xl bg-[#FFF8F5] border border-[#FF2B0B]/45 text-xs"
+                        className="flex-1 px-3 py-2 rounded-xl bg-[#FDF7EC] border border-[#D4A143]/45 text-xs"
                       />
-                      <label className="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl bg-[#FF2B0B] text-[#FFFFFF] text-xs font-semibold cursor-pointer">
+                      <label className="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl bg-[#5E0B15] text-[#ECC572] text-xs font-semibold cursor-pointer">
                         <Upload className="w-3.5 h-3.5" />
                         <span>{uploadingImg ? "..." : "Upload"}</span>
                         <input
@@ -573,7 +573,7 @@ export function AdminDashboardClient({
                         type="checkbox"
                         checked={prodAvailable}
                         onChange={(e) => setProdAvailable(e.target.checked)}
-                        className="accent-[#FF2B0B]"
+                        className="accent-[#5E0B15]"
                       />
                       <span>Available</span>
                     </label>
@@ -582,7 +582,7 @@ export function AdminDashboardClient({
                         type="checkbox"
                         checked={prodSignature}
                         onChange={(e) => setProdSignature(e.target.checked)}
-                        className="accent-[#FF2B0B]"
+                        className="accent-[#5E0B15]"
                       />
                       <span>Signature Highlight</span>
                     </label>
@@ -590,38 +590,38 @@ export function AdminDashboardClient({
 
                   <button
                     type="submit"
-                    className="btn-primary text-white w-full py-2.5 rounded-full text-sm font-semibold inline-flex items-center justify-center gap-1.5 cursor-pointer"
+                    className="btn-maroon w-full py-2.5 rounded-full text-sm font-semibold inline-flex items-center justify-center gap-1.5 cursor-pointer"
                   >
-                    <Plus className="w-4 h-4 text-[#FFFFFF]" />
+                    <Plus className="w-4 h-4 text-[#ECC572]" />
                     <span>{editingId ? "Save Changes" : "Add Dish to Menu"}</span>
                   </button>
                 </form>
 
                 <form
                   onSubmit={handleCreateCategory}
-                  className="bg-white/95 rounded-2xl border border-[#FF2B0B]/45 p-4 flex gap-2"
+                  className="bg-white/95 rounded-2xl border border-[#D4A143]/45 p-4 flex gap-2"
                 >
                   <input
                     type="text"
                     value={newCategoryName}
                     onChange={(e) => setNewCategoryName(e.target.value)}
                     placeholder="New category name..."
-                    className="flex-1 px-3 py-2 rounded-xl bg-[#FFF8F5] border border-[#FF2B0B]/45 text-sm"
+                    className="flex-1 px-3 py-2 rounded-xl bg-[#FDF7EC] border border-[#D4A143]/45 text-sm"
                   />
                   <button
                     type="submit"
-                    className="btn-secondary px-4 py-2 rounded-xl text-xs font-bold cursor-pointer"
+                    className="btn-gold px-4 py-2 rounded-xl text-xs font-bold cursor-pointer"
                   >
                     Add Category
                   </button>
                 </form>
               </div>
 
-              <div className="lg:col-span-7 bg-white/95 rounded-3xl border border-[#FF2B0B]/45 p-5 space-y-3">
-                <h2 className="font-display text-xl font-bold text-[#292929]">
+              <div className="lg:col-span-7 bg-white/95 rounded-3xl border border-[#D4A143]/45 p-5 space-y-3">
+                <h2 className="font-display text-xl font-bold text-[#3D050C]">
                   Menu Catalog ({products.length} items)
                 </h2>
-                <div className="divide-y divide-[#FF2B0B]/20">
+                <div className="divide-y divide-[#D4A143]/20">
                   {products.map((p) => (
                     <div
                       key={p.id}
@@ -634,7 +634,7 @@ export function AdminDashboardClient({
                           className="w-12 h-12 rounded-xl object-cover shrink-0"
                         />
                         <div className="min-w-0">
-                          <p className="font-bold text-sm text-[#292929] truncate">
+                          <p className="font-bold text-sm text-[#3D050C] truncate">
                             {p.name}
                           </p>
                           <p className="text-xs text-[#664941]">
@@ -659,7 +659,7 @@ export function AdminDashboardClient({
                           type="button"
                           onClick={() => startEditProduct(p)}
                           aria-label={`Edit ${p.name}`}
-                          className="p-2 rounded-lg hover:bg-[#FFF8F5] text-[#FF2B0B] cursor-pointer"
+                          className="p-2 rounded-lg hover:bg-[#F6EAD4] text-[#5E0B15] cursor-pointer"
                         >
                           <Edit3 className="w-4 h-4" />
                         </button>
@@ -681,8 +681,8 @@ export function AdminDashboardClient({
 
           {/* TAB 3: ORDER MANAGEMENT */}
           {activeTab === "orders" && (
-            <div className="bg-white/95 rounded-3xl border border-[#FF2B0B]/45 p-5 sm:p-6 space-y-4">
-              <h2 className="font-display text-xl font-bold text-[#292929]">
+            <div className="bg-white/95 rounded-3xl border border-[#D4A143]/45 p-5 sm:p-6 space-y-4">
+              <h2 className="font-display text-xl font-bold text-[#3D050C]">
                 Customer Orders ({orders.length})
               </h2>
               {orders.length === 0 ? (
@@ -692,23 +692,23 @@ export function AdminDashboardClient({
                   {orders.map((o) => (
                     <div
                       key={o.id}
-                      className="rounded-2xl border border-[#FF2B0B]/35 bg-[#FFF8F5]/60 p-4 space-y-3"
+                      className="rounded-2xl border border-[#D4A143]/35 bg-[#FDF7EC]/60 p-4 space-y-3"
                     >
                       <div className="flex flex-wrap items-center justify-between gap-2">
                         <div>
-                          <span className="font-mono font-bold text-[#FF2B0B]">
+                          <span className="font-mono font-bold text-[#5E0B15]">
                             {o.orderRef}
                           </span>
                           <span className="text-xs text-[#664941] ml-2">
                             {new Date(o.createdAt).toLocaleString()}
                           </span>
                         </div>
-                        <span className="font-bold text-[#FF2B0B]">
+                        <span className="font-bold text-[#5E0B15]">
                           ₹{o.totalAmount} ({o.orderType})
                         </span>
                       </div>
 
-                      <div className="text-sm text-[#292929]">
+                      <div className="text-sm text-[#3D050C]">
                         <p>
                           <strong>{o.customerName}</strong> • {o.phone}
                         </p>
@@ -716,7 +716,7 @@ export function AdminDashboardClient({
                           {o.address}, {o.city} {o.pincode}
                         </p>
                         {o.paymentRef && (
-                          <p className="text-xs text-[#FF2B0B] font-mono mt-0.5">
+                          <p className="text-xs text-[#8B1524] font-mono mt-0.5">
                             UPI Ref: {o.paymentRef}
                           </p>
                         )}
@@ -732,7 +732,7 @@ export function AdminDashboardClient({
 
                       <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-2">
                         <div>
-                          <label className="block text-[11px] font-bold uppercase text-[#FF2B0B] mb-1">
+                          <label className="block text-[11px] font-bold uppercase text-[#5E0B15] mb-1">
                             Order Status
                           </label>
                           <select
@@ -742,7 +742,7 @@ export function AdminDashboardClient({
                                 orderStatus: e.target.value as OrderStatus,
                               })
                             }
-                            className="w-full px-3 py-2 rounded-xl bg-white border border-[#FF2B0B]/45 text-xs font-semibold"
+                            className="w-full px-3 py-2 rounded-xl bg-white border border-[#D4A143]/45 text-xs font-semibold"
                           >
                             {[
                               "Order Placed",
@@ -761,7 +761,7 @@ export function AdminDashboardClient({
                         </div>
 
                         <div>
-                          <label className="block text-[11px] font-bold uppercase text-[#FF2B0B] mb-1">
+                          <label className="block text-[11px] font-bold uppercase text-[#5E0B15] mb-1">
                             Payment Verification ({o.paymentMethod.toUpperCase()})
                           </label>
                           <select
@@ -771,7 +771,7 @@ export function AdminDashboardClient({
                                 paymentStatus: e.target.value as PaymentStatus,
                               })
                             }
-                            className="w-full px-3 py-2 rounded-xl bg-white border border-[#FF2B0B]/45 text-xs font-semibold"
+                            className="w-full px-3 py-2 rounded-xl bg-white border border-[#D4A143]/45 text-xs font-semibold"
                           >
                             <option value="pending">Pending</option>
                             <option value="awaiting_verification">
@@ -792,8 +792,8 @@ export function AdminDashboardClient({
           {/* TAB 4: BOOKINGS & BANQUET */}
           {activeTab === "bookings" && (
             <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
-              <div className="bg-white/95 rounded-3xl border border-[#FF2B0B]/45 p-5 space-y-4">
-                <h2 className="font-display text-xl font-bold text-[#292929]">
+              <div className="bg-white/95 rounded-3xl border border-[#D4A143]/45 p-5 space-y-4">
+                <h2 className="font-display text-xl font-bold text-[#3D050C]">
                   Table Reservations ({reservations.length})
                 </h2>
                 {reservations.length === 0 ? (
@@ -805,9 +805,9 @@ export function AdminDashboardClient({
                     {reservations.map((r) => (
                       <div
                         key={r.id}
-                        className="p-3.5 rounded-2xl border border-[#FF2B0B]/30 bg-[#FFF8F5]/60 space-y-2 text-sm"
+                        className="p-3.5 rounded-2xl border border-[#D4A143]/30 bg-[#FDF7EC]/60 space-y-2 text-sm"
                       >
-                        <div className="flex justify-between font-bold text-[#FF2B0B]">
+                        <div className="flex justify-between font-bold text-[#5E0B15]">
                           <span>{r.customerName}</span>
                           <span className="font-mono text-xs">
                             {r.reservationRef}
@@ -820,7 +820,7 @@ export function AdminDashboardClient({
                         <div className="flex items-center justify-between gap-2 pt-1">
                           <a
                             href={`tel:${r.phone}`}
-                            className="inline-flex items-center gap-1 text-xs font-semibold text-[#FF2B0B] underline"
+                            className="inline-flex items-center gap-1 text-xs font-semibold text-[#8B1524] underline"
                           >
                             <Phone className="w-3.5 h-3.5" />
                             {r.phone}
@@ -830,7 +830,7 @@ export function AdminDashboardClient({
                             onChange={(e) =>
                               handleUpdateReservation(r.id, e.target.value)
                             }
-                            className="px-2.5 py-1 rounded-lg bg-white border border-[#FF2B0B]/45 text-xs font-semibold"
+                            className="px-2.5 py-1 rounded-lg bg-white border border-[#D4A143]/45 text-xs font-semibold"
                           >
                             {["Pending", "Confirmed", "Completed", "Cancelled"].map(
                               (s) => (
@@ -847,8 +847,8 @@ export function AdminDashboardClient({
                 )}
               </div>
 
-              <div className="bg-white/95 rounded-3xl border border-[#FF2B0B]/45 p-5 space-y-4">
-                <h2 className="font-display text-xl font-bold text-[#292929]">
+              <div className="bg-white/95 rounded-3xl border border-[#D4A143]/45 p-5 space-y-4">
+                <h2 className="font-display text-xl font-bold text-[#3D050C]">
                   Banquet Enquiries ({enquiries.length})
                 </h2>
                 {enquiries.length === 0 ? (
@@ -860,9 +860,9 @@ export function AdminDashboardClient({
                     {enquiries.map((e) => (
                       <div
                         key={e.id}
-                        className="p-3.5 rounded-2xl border border-[#FF2B0B]/30 bg-[#FFF8F5]/60 space-y-2 text-sm"
+                        className="p-3.5 rounded-2xl border border-[#D4A143]/30 bg-[#FDF7EC]/60 space-y-2 text-sm"
                       >
-                        <div className="flex justify-between font-bold text-[#FF2B0B]">
+                        <div className="flex justify-between font-bold text-[#5E0B15]">
                           <span>
                             {e.customerName} ({e.eventType})
                           </span>
@@ -881,7 +881,7 @@ export function AdminDashboardClient({
                         <div className="flex items-center justify-between gap-2 pt-1">
                           <a
                             href={`tel:${e.phone}`}
-                            className="inline-flex items-center gap-1 text-xs font-semibold text-[#FF2B0B] underline"
+                            className="inline-flex items-center gap-1 text-xs font-semibold text-[#8B1524] underline"
                           >
                             <Phone className="w-3.5 h-3.5" />
                             {e.phone}
@@ -891,7 +891,7 @@ export function AdminDashboardClient({
                             onChange={(ev) =>
                               handleUpdateEnquiry(e.id, ev.target.value)
                             }
-                            className="px-2.5 py-1 rounded-lg bg-white border border-[#FF2B0B]/45 text-xs font-semibold"
+                            className="px-2.5 py-1 rounded-lg bg-white border border-[#D4A143]/45 text-xs font-semibold"
                           >
                             {[
                               "New",
@@ -917,13 +917,13 @@ export function AdminDashboardClient({
           {/* TAB 5: SITE CONTENT */}
           {activeTab === "content" && siteContent && (
             <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
-              <div className="bg-white/95 rounded-3xl border border-[#FF2B0B]/45 p-5 sm:p-6 space-y-4">
-                <h2 className="font-display text-xl font-bold text-[#292929]">
+              <div className="bg-white/95 rounded-3xl border border-[#D4A143]/45 p-5 sm:p-6 space-y-4">
+                <h2 className="font-display text-xl font-bold text-[#3D050C]">
                   Contact &amp; Delivery Settings
                 </h2>
                 <div className="space-y-3 text-sm">
                   <div>
-                    <label className="block text-xs font-semibold text-[#FF2B0B] mb-1">
+                    <label className="block text-xs font-semibold text-[#5E0B15] mb-1">
                       Primary Phone
                     </label>
                     <input
@@ -938,11 +938,11 @@ export function AdminDashboardClient({
                           },
                         })
                       }
-                      className="w-full px-3 py-2 rounded-xl bg-[#FFF8F5] border border-[#FF2B0B]/45"
+                      className="w-full px-3 py-2 rounded-xl bg-[#FDF7EC] border border-[#D4A143]/45"
                     />
                   </div>
                   <div>
-                    <label className="block text-xs font-semibold text-[#FF2B0B] mb-1">
+                    <label className="block text-xs font-semibold text-[#5E0B15] mb-1">
                       Opening Hours
                     </label>
                     <input
@@ -957,7 +957,7 @@ export function AdminDashboardClient({
                           },
                         })
                       }
-                      className="w-full px-3 py-2 rounded-xl bg-[#FFF8F5] border border-[#FF2B0B]/45"
+                      className="w-full px-3 py-2 rounded-xl bg-[#FDF7EC] border border-[#D4A143]/45"
                     />
                   </div>
                   <button
@@ -965,14 +965,14 @@ export function AdminDashboardClient({
                     onClick={() =>
                       handleSaveSiteContent("contact", siteContent.contact)
                     }
-                    className="btn-primary text-white px-5 py-2 rounded-full text-xs font-semibold cursor-pointer"
+                    className="btn-maroon px-5 py-2 rounded-full text-xs font-semibold cursor-pointer"
                   >
                     Save Contact Info
                   </button>
 
-                  <div className="pt-4 border-t border-[#FF2B0B]/25 space-y-3">
+                  <div className="pt-4 border-t border-[#D4A143]/25 space-y-3">
                     <div>
-                      <label className="block text-xs font-semibold text-[#FF2B0B] mb-1">
+                      <label className="block text-xs font-semibold text-[#5E0B15] mb-1">
                         Restaurant UPI ID
                       </label>
                       <input
@@ -987,7 +987,7 @@ export function AdminDashboardClient({
                             },
                           })
                         }
-                        className="w-full px-3 py-2 rounded-xl bg-[#FFF8F5] border border-[#FF2B0B]/45"
+                        className="w-full px-3 py-2 rounded-xl bg-[#FDF7EC] border border-[#D4A143]/45"
                       />
                     </div>
                     <button
@@ -998,7 +998,7 @@ export function AdminDashboardClient({
                           siteContent.deliveryConfig
                         )
                       }
-                      className="btn-secondary px-5 py-2 rounded-full text-xs font-bold cursor-pointer"
+                      className="btn-gold px-5 py-2 rounded-full text-xs font-bold cursor-pointer"
                     >
                       Save Delivery &amp; UPI Config
                     </button>
@@ -1006,13 +1006,13 @@ export function AdminDashboardClient({
                 </div>
               </div>
 
-              <div className="bg-white/95 rounded-3xl border border-[#FF2B0B]/45 p-5 sm:p-6 space-y-4">
-                <h2 className="font-display text-xl font-bold text-[#292929]">
+              <div className="bg-white/95 rounded-3xl border border-[#D4A143]/45 p-5 sm:p-6 space-y-4">
+                <h2 className="font-display text-xl font-bold text-[#3D050C]">
                   About Section Copy
                 </h2>
                 <div className="space-y-3 text-sm">
                   <div>
-                    <label className="block text-xs font-semibold text-[#FF2B0B] mb-1">
+                    <label className="block text-xs font-semibold text-[#5E0B15] mb-1">
                       Summary
                     </label>
                     <textarea
@@ -1027,11 +1027,11 @@ export function AdminDashboardClient({
                           },
                         })
                       }
-                      className="w-full px-3 py-2 rounded-xl bg-[#FFF8F5] border border-[#FF2B0B]/45"
+                      className="w-full px-3 py-2 rounded-xl bg-[#FDF7EC] border border-[#D4A143]/45"
                     />
                   </div>
                   <div>
-                    <label className="block text-xs font-semibold text-[#FF2B0B] mb-1">
+                    <label className="block text-xs font-semibold text-[#5E0B15] mb-1">
                       Extended Story
                     </label>
                     <textarea
@@ -1046,7 +1046,7 @@ export function AdminDashboardClient({
                           },
                         })
                       }
-                      className="w-full px-3 py-2 rounded-xl bg-[#FFF8F5] border border-[#FF2B0B]/45"
+                      className="w-full px-3 py-2 rounded-xl bg-[#FDF7EC] border border-[#D4A143]/45"
                     />
                   </div>
                   <button
@@ -1054,7 +1054,7 @@ export function AdminDashboardClient({
                     onClick={() =>
                       handleSaveSiteContent("about", siteContent.about)
                     }
-                    className="btn-primary text-white px-5 py-2 rounded-full text-xs font-semibold cursor-pointer"
+                    className="btn-maroon px-5 py-2 rounded-full text-xs font-semibold cursor-pointer"
                   >
                     Save About Section
                   </button>

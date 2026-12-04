@@ -85,14 +85,14 @@ function OrderTrackingInner() {
     <div className="max-w-3xl mx-auto px-3 sm:px-6 py-8 sm:py-12 space-y-6">
       <form
         onSubmit={handleSubmit}
-        className="bg-white rounded-3xl border border-[#FF2B0B]/20 p-5 sm:p-6 shadow-sm space-y-4"
+        className="bg-white/95 rounded-3xl border border-[#D4A143]/45 p-5 sm:p-6 shadow-sm space-y-4"
       >
-        <h2 className="font-display text-xl font-bold text-[#292929]">
+        <h2 className="font-display text-xl font-bold text-[#3D050C]">
           Look Up Your Order
         </h2>
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
           <div>
-            <label className="block text-xs font-semibold uppercase tracking-wider text-[#292929] mb-1">
+            <label className="block text-xs font-semibold uppercase tracking-wider text-[#5E0B15] mb-1">
               Order Reference *
             </label>
             <input
@@ -101,11 +101,11 @@ function OrderTrackingInner() {
               value={orderRef}
               onChange={(e) => setOrderRef(e.target.value)}
               placeholder="e.g., NG-261111-A4F2"
-              className="w-full px-3.5 py-2.5 rounded-xl bg-[#FFF8F5] border border-[#FF2B0B]/30 text-base sm:text-sm text-[#292929] focus:outline-none focus:ring-2 focus:ring-[#FF2B0B]"
+              className="w-full px-3.5 py-2.5 rounded-xl bg-[#FDF7EC] border border-[#D4A143]/45 text-base sm:text-sm text-[#2B1410]"
             />
           </div>
           <div>
-            <label className="block text-xs font-semibold uppercase tracking-wider text-[#292929] mb-1">
+            <label className="block text-xs font-semibold uppercase tracking-wider text-[#5E0B15] mb-1">
               Mobile Number *
             </label>
             <input
@@ -114,19 +114,19 @@ function OrderTrackingInner() {
               value={phone}
               onChange={(e) => setPhone(e.target.value)}
               placeholder="Mobile used at checkout"
-              className="w-full px-3.5 py-2.5 rounded-xl bg-[#FFF8F5] border border-[#FF2B0B]/30 text-base sm:text-sm text-[#292929] focus:outline-none focus:ring-2 focus:ring-[#FF2B0B]"
+              className="w-full px-3.5 py-2.5 rounded-xl bg-[#FDF7EC] border border-[#D4A143]/45 text-base sm:text-sm text-[#2B1410]"
             />
           </div>
         </div>
         <button
           type="submit"
           disabled={loading}
-          className="btn-primary px-6 py-2.5 rounded-full text-sm font-semibold inline-flex items-center gap-2 cursor-pointer text-white"
+          className="btn-maroon px-6 py-2.5 rounded-full text-sm font-semibold inline-flex items-center gap-2 cursor-pointer"
         >
           {loading ? (
             <Loader2 className="w-4 h-4 animate-spin" />
           ) : (
-            <Search className="w-4 h-4 text-white" />
+            <Search className="w-4 h-4 text-[#ECC572]" />
           )}
           <span>Check Live Status</span>
         </button>
@@ -143,13 +143,13 @@ function OrderTrackingInner() {
       )}
 
       {order && (
-        <div className="bg-white rounded-3xl border border-[#FF2B0B]/25 p-5 sm:p-7 shadow-md space-y-6">
-          <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[#FF2B0B]/20 pb-4">
+        <div className="bg-white/95 rounded-3xl border-2 border-[#D4A143]/55 p-5 sm:p-7 shadow-md space-y-6">
+          <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[#D4A143]/25 pb-4">
             <div>
-              <p className="text-xs uppercase font-bold text-[#FF2B0B]">
+              <p className="text-xs uppercase font-bold text-[#8B1524]">
                 Order Reference
               </p>
-              <h3 className="font-mono text-xl font-bold text-[#292929]">
+              <h3 className="font-mono text-xl font-bold text-[#3D050C]">
                 {order.orderRef}
               </h3>
             </div>
@@ -160,12 +160,12 @@ function OrderTrackingInner() {
                     ? "bg-red-100 text-red-800"
                     : order.orderStatus === "Delivered"
                     ? "bg-emerald-100 text-emerald-800"
-                    : "bg-[#FF2B0B] text-white"
+                    : "bg-[#5E0B15] text-[#ECC572]"
                 }`}
               >
                 {order.orderStatus}
               </span>
-              <p className="text-xs text-[#666666] mt-1 capitalize">
+              <p className="text-xs text-[#664941] mt-1 capitalize">
                 Payment: {order.paymentStatus.replace("_", " ")} (
                 {order.paymentMethod.toUpperCase()})
               </p>
@@ -184,7 +184,7 @@ function OrderTrackingInner() {
             </div>
           ) : (
             <div className="space-y-3">
-              <p className="text-xs uppercase font-bold tracking-wider text-[#FF2B0B]">
+              <p className="text-xs uppercase font-bold tracking-wider text-[#8B1524]">
                 Live Kitchen &amp; Dispatch Progress
               </p>
               <div className="grid grid-cols-1 sm:grid-cols-5 gap-2.5">
@@ -197,8 +197,8 @@ function OrderTrackingInner() {
                       key={step}
                       className={`p-3 rounded-2xl border text-center flex sm:flex-col items-center gap-2.5 sm:gap-1.5 ${
                         done
-                          ? "bg-[#FF2B0B] text-white border-[#FF2B0B] shadow-xs"
-                          : "bg-[#FFF8F5] text-[#666666] border-[#FF2B0B]/20"
+                          ? "bg-[#5E0B15] text-[#ECC572] border-[#5E0B15]"
+                          : "bg-[#FDF7EC] text-[#664941] border-[#D4A143]/30"
                       }`}
                     >
                       <StepIcon className="w-5 h-5 shrink-0" />
@@ -213,25 +213,25 @@ function OrderTrackingInner() {
           )}
 
           <div className="space-y-2">
-            <h4 className="font-display text-lg font-bold text-[#292929]">
+            <h4 className="font-display text-lg font-bold text-[#3D050C]">
               Items Summary
             </h4>
-            <div className="divide-y divide-[#FF2B0B]/15 border rounded-2xl border-[#FF2B0B]/20 bg-white">
+            <div className="divide-y divide-[#D4A143]/20 border rounded-2xl border-[#D4A143]/30">
               {order.items.map((item, idx) => (
                 <div
                   key={idx}
                   className="px-4 py-2.5 flex items-center justify-between text-sm"
                 >
-                  <span className="text-[#292929]">
+                  <span>
                     {item.quantity} × {item.name}
                     {item.variantLabel ? ` (${item.variantLabel})` : ""}
                   </span>
-                  <span className="font-semibold text-[#FF2B0B]">
+                  <span className="font-semibold text-[#5E0B15]">
                     ₹{item.lineTotal}
                   </span>
                 </div>
               ))}
-              <div className="px-4 py-3 bg-[#FFF8F5] flex justify-between font-bold text-[#FF2B0B]">
+              <div className="px-4 py-3 bg-[#FDF7EC] flex justify-between font-bold text-[#5E0B15]">
                 <span>Total Amount</span>
                 <span>₹{order.totalAmount}</span>
               </div>
@@ -258,3 +258,4 @@ export default function OrderTrackingPage() {
     </div>
   );
 }
+

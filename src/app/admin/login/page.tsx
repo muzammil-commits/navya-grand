@@ -48,17 +48,17 @@ export default function AdminLoginPage() {
       <div className="max-w-md mx-auto px-4 py-12">
         <form
           onSubmit={handleSubmit}
-          className="bg-white rounded-3xl border border-[#FF2B0B]/25 p-6 sm:p-8 shadow-lg space-y-5"
+          className="bg-white/95 rounded-3xl border border-[#D4A143]/50 p-6 sm:p-8 shadow-lg space-y-5"
         >
           <div className="flex items-center gap-3">
-            <div className="w-11 h-11 rounded-full bg-[#FF2B0B] text-white flex items-center justify-center shadow-xs">
+            <div className="w-11 h-11 rounded-full bg-[#5E0B15] text-[#ECC572] flex items-center justify-center">
               <Lock className="w-5 h-5" />
             </div>
             <div>
-              <h2 className="font-display text-2xl font-bold text-[#292929]">
+              <h2 className="font-display text-2xl font-bold text-[#3D050C]">
                 Staff Sign In
               </h2>
-              <p className="text-xs text-[#666666]">
+              <p className="text-xs text-[#664941]">
                 Session protected with HTTP-only cookie
               </p>
             </div>
@@ -75,7 +75,7 @@ export default function AdminLoginPage() {
           )}
 
           <div>
-            <label className="block text-xs font-semibold uppercase tracking-wider text-[#292929] mb-1">
+            <label className="block text-xs font-semibold uppercase tracking-wider text-[#5E0B15] mb-1">
               Username
             </label>
             <input
@@ -84,12 +84,12 @@ export default function AdminLoginPage() {
               autoComplete="username"
               value={username}
               onChange={(e) => setUsername(e.target.value)}
-              className="w-full px-3.5 py-2.5 rounded-xl bg-[#FFF8F5] border border-[#FF2B0B]/30 text-base sm:text-sm text-[#292929] focus:outline-none focus:ring-2 focus:ring-[#FF2B0B]"
+              className="w-full px-3.5 py-2.5 rounded-xl bg-[#FDF7EC] border border-[#D4A143]/45 text-base sm:text-sm text-[#2B1410]"
             />
           </div>
 
           <div>
-            <label className="block text-xs font-semibold uppercase tracking-wider text-[#292929] mb-1">
+            <label className="block text-xs font-semibold uppercase tracking-wider text-[#5E0B15] mb-1">
               Password
             </label>
             <input
@@ -98,14 +98,14 @@ export default function AdminLoginPage() {
               autoComplete="current-password"
               value={password}
               onChange={(e) => setPassword(e.target.value)}
-              className="w-full px-3.5 py-2.5 rounded-xl bg-[#FFF8F5] border border-[#FF2B0B]/30 text-base sm:text-sm text-[#292929] focus:outline-none focus:ring-2 focus:ring-[#FF2B0B]"
+              className="w-full px-3.5 py-2.5 rounded-xl bg-[#FDF7EC] border border-[#D4A143]/45 text-base sm:text-sm text-[#2B1410]"
             />
           </div>
 
           <button
             type="submit"
             disabled={loading}
-            className="btn-primary w-full py-3 rounded-full text-sm font-semibold inline-flex items-center justify-center gap-2 cursor-pointer text-white"
+            className="btn-maroon w-full py-3 rounded-full text-sm font-semibold inline-flex items-center justify-center gap-2 cursor-pointer"
           >
             {loading && <Loader2 className="w-4 h-4 animate-spin" />}
             <span>Sign In to Dashboard</span>
@@ -115,3 +115,4 @@ export default function AdminLoginPage() {
     </div>
   );
 }
+

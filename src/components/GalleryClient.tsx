@@ -258,8 +258,8 @@ export function GalleryClient() {
             }}
             className={`px-4 py-2 rounded-full text-xs sm:text-sm font-semibold border transition-colors cursor-pointer ${
               selectedCat === cat
-                ? "bg-[#FF2B0B] text-white border-[#FF2B0B] shadow-sm"
-                : "bg-white text-[#292929] border-[#FF2B0B]/25 hover:bg-[#FFF8F5]"
+                ? "bg-[#5E0B15] text-white border-[#5E0B15] shadow-sm"
+                : "bg-white text-[#3D050C] border-[#5E0B15]/25 hover:bg-[#FDF7EC]"
             }`}
           >
             {cat}
@@ -273,9 +273,9 @@ export function GalleryClient() {
             key={item.id}
             type="button"
             onClick={() => setLightboxIdx(idx)}
-            className="group relative rounded-2xl overflow-hidden border border-[#FF2B0B]/20 bg-white shadow-sm hover:shadow-xl transition-all text-left cursor-pointer"
+            className="group relative rounded-2xl overflow-hidden border border-[#5E0B15]/20 bg-white shadow-sm hover:shadow-xl transition-all text-left cursor-pointer"
           >
-            <div className="aspect-[16/10] w-full overflow-hidden bg-[#FFF8F5]">
+            <div className="aspect-[16/10] w-full overflow-hidden bg-[#FDF7EC]">
               <img
                 src={item.imageUrl}
                 alt={item.title}
@@ -285,14 +285,14 @@ export function GalleryClient() {
             </div>
             <div className="p-3.5 flex items-center justify-between gap-2">
               <div>
-                <p className="text-[11px] uppercase tracking-wider font-semibold text-[#FF2B0B]">
+                <p className="text-[11px] uppercase tracking-wider font-semibold text-[#5E0B15]">
                   {item.category}
                 </p>
-                <h3 className="font-display text-base font-bold text-[#292929]">
+                <h3 className="font-display text-base font-bold text-[#3D050C]">
                   {item.title}
                 </h3>
               </div>
-              <span className="w-8 h-8 rounded-full bg-[#FFF8F5] text-[#FF2B0B] border border-[#FF2B0B]/20 flex items-center justify-center shrink-0">
+              <span className="w-8 h-8 rounded-full bg-[#FDF7EC] text-[#5E0B15] border border-[#5E0B15]/20 flex items-center justify-center shrink-0">
                 <ZoomIn className="w-4 h-4" />
               </span>
             </div>
@@ -312,7 +312,7 @@ export function GalleryClient() {
             className="fixed inset-0 bg-black/85 backdrop-blur-xs"
             onClick={() => setLightboxIdx(null)}
           />
-          <div className="relative z-10 w-full max-w-4xl bg-[#1f1f1f] rounded-3xl border border-[#FF2B0B]/40 overflow-hidden shadow-2xl">
+          <div className="relative z-10 w-full max-w-4xl bg-[#1f1f1f] rounded-3xl border border-[#5E0B15]/40 overflow-hidden shadow-2xl">
             <button
               type="button"
               onClick={() => setLightboxIdx(null)}
@@ -339,7 +339,7 @@ export function GalleryClient() {
                           visibleItems.length
                       )
                     }
-                    className="absolute left-3 top-1/2 -translate-y-1/2 w-10 h-10 rounded-full bg-black/60 text-white hover:bg-[#FF2B0B] flex items-center justify-center cursor-pointer"
+                    className="absolute left-3 top-1/2 -translate-y-1/2 w-10 h-10 rounded-full bg-black/60 text-white hover:bg-[#5E0B15] flex items-center justify-center cursor-pointer"
                   >
                     <ChevronLeft className="w-5 h-5" />
                   </button>
@@ -349,7 +349,7 @@ export function GalleryClient() {
                     onClick={() =>
                       setLightboxIdx((lightboxIdx + 1) % visibleItems.length)
                     }
-                    className="absolute right-3 top-1/2 -translate-y-1/2 w-10 h-10 rounded-full bg-black/60 text-white hover:bg-[#FF2B0B] flex items-center justify-center cursor-pointer"
+                    className="absolute right-3 top-1/2 -translate-y-1/2 w-10 h-10 rounded-full bg-black/60 text-white hover:bg-[#5E0B15] flex items-center justify-center cursor-pointer"
                   >
                     <ChevronRight className="w-5 h-5" />
                   </button>
@@ -357,7 +357,7 @@ export function GalleryClient() {
               )}
             </div>
 
-            <div className="px-5 py-3.5 bg-[#C91D0B] text-white flex items-center justify-between gap-3">
+            <div className="px-5 py-3.5 bg-[#4B0710] text-white flex items-center justify-between gap-3">
               <div>
                 <p className="text-xs text-white/80">{activeItem.category}</p>
                 <p className="font-display text-lg font-bold">

@@ -33,31 +33,31 @@ export default function AboutPage() {
       />
 
       <div className="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8 py-8 sm:py-12 space-y-10">
-        <div className="bg-white rounded-3xl border border-[#FF2B0B]/20 p-5 sm:p-8 lg:p-10 shadow-sm grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+        <div className="bg-white rounded-3xl border border-[#5E0B15]/20 p-5 sm:p-8 lg:p-10 shadow-sm grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
           <div className="lg:col-span-6 space-y-4">
-            <p className="text-xs uppercase tracking-[0.2em] font-semibold text-[#FF2B0B]">
+            <p className="text-xs uppercase tracking-[0.2em] font-semibold text-[#5E0B15]">
               Vidyanagar Main Road, Guntur
             </p>
-            <h2 className="heading-section font-display font-bold text-[#292929]">
+            <h2 className="heading-section font-display font-bold text-[#3D050C]">
               A Destination for Family Dining &amp; Grand Celebrations
             </h2>
-            <p className="text-sm sm:text-base text-[#292929] leading-relaxed">
+            <p className="text-sm sm:text-base text-[#3D050C] leading-relaxed">
               {about.summary}
             </p>
-            <p className="text-sm sm:text-base text-[#666666] leading-relaxed">
+            <p className="text-sm sm:text-base text-[#664941] leading-relaxed">
               {about.extendedStory}
             </p>
             <div className="pt-2 flex flex-wrap gap-3">
               <Link
                 href="/menu"
-                className="btn-primary inline-flex items-center gap-2 px-6 py-2.5 rounded-full text-sm font-semibold text-white"
+                className="btn-maroon inline-flex items-center gap-2 px-6 py-2.5 rounded-full text-sm font-semibold text-white"
               >
                 <UtensilsCrossed className="w-4 h-4 text-white" />
                 <span>Explore Menu</span>
               </Link>
               <Link
                 href="/book-a-table"
-                className="btn-secondary inline-flex items-center gap-2 px-6 py-2.5 rounded-full text-sm font-bold"
+                className="btn-gold inline-flex items-center gap-2 px-6 py-2.5 rounded-full text-sm font-bold"
               >
                 <span>Reserve a Table</span>
                 <ArrowRight className="w-4 h-4" />
@@ -66,21 +66,21 @@ export default function AboutPage() {
           </div>
 
           <div className="lg:col-span-6 grid grid-cols-1 sm:grid-cols-2 gap-4">
-            <div className="sm:col-span-2 rounded-2xl overflow-hidden border border-[#FF2B0B]/25 aspect-[16/9]">
+            <div className="sm:col-span-2 rounded-2xl overflow-hidden border border-[#5E0B15]/25 aspect-[16/9]">
               <img
                 src={about.imageUrl}
                 alt="Navya Grand Dining Hall"
                 className="w-full h-full object-cover"
               />
             </div>
-            <div className="rounded-2xl overflow-hidden border border-[#FF2B0B]/20 aspect-[4/3]">
+            <div className="rounded-2xl overflow-hidden border border-[#5E0B15]/20 aspect-[4/3]">
               <img
                 src="/images/spaces/dining-bright-hall.jpg"
                 alt="Fine Dining Table Experience"
                 className="w-full h-full object-cover"
               />
             </div>
-            <div className="rounded-2xl overflow-hidden border border-[#FF2B0B]/20 aspect-[4/3]">
+            <div className="rounded-2xl overflow-hidden border border-[#5E0B15]/20 aspect-[4/3]">
               <img
                 src="/images/spaces/private-dining.jpg"
                 alt="Private Dining Gathering Space"
@@ -93,7 +93,7 @@ export default function AboutPage() {
         {/* Core Values */}
         <section className="space-y-6">
           <div className="text-center">
-            <h2 className="heading-section font-display font-bold text-[#292929]">
+            <h2 className="heading-section font-display font-bold text-[#3D050C]">
               Our Culinary Pillars
             </h2>
           </div>
@@ -111,15 +111,15 @@ export default function AboutPage() {
               return (
                 <div
                   key={pillar.title}
-                  className="bg-white rounded-2xl border border-[#FF2B0B]/20 p-6 text-center shadow-xs space-y-2.5"
+                  className="bg-white rounded-2xl border border-[#5E0B15]/20 p-6 text-center shadow-xs space-y-2.5"
                 >
-                  <div className="w-12 h-12 mx-auto rounded-full bg-[#FF2B0B] text-white flex items-center justify-center shadow-sm">
+                  <div className="w-12 h-12 mx-auto rounded-full bg-[#5E0B15] text-white flex items-center justify-center shadow-sm">
                     <Icon className="w-6 h-6" />
                   </div>
-                  <h3 className="font-display text-xl font-bold text-[#292929]">
+                  <h3 className="font-display text-xl font-bold text-[#3D050C]">
                     {pillar.title}
                   </h3>
-                  <p className="text-sm text-[#666666] leading-relaxed">
+                  <p className="text-sm text-[#664941] leading-relaxed">
                     {pillar.description}
                   </p>
                 </div>
@@ -129,7 +129,7 @@ export default function AboutPage() {
         </section>
 
         {/* Visit CTA */}
-        <section className="bg-gradient-to-r from-[#FF2B0B] via-[#F51F0A] to-[#C91D0B] text-white rounded-3xl border border-[#FF4A00]/40 p-6 sm:p-10 flex flex-col md:flex-row items-center justify-between gap-6 shadow-lg">
+        <section className="maroon-velvet text-white rounded-3xl border border-[#D4A143]/40 p-6 sm:p-10 flex flex-col md:flex-row items-center justify-between gap-6 shadow-lg">
           <div className="space-y-2 text-center md:text-left">
             <h2 className="font-display text-2xl sm:text-3xl font-bold text-white">
               Visit Navya Grand Today
@@ -142,7 +142,7 @@ export default function AboutPage() {
           <div className="flex flex-wrap justify-center gap-3 shrink-0">
             <Link
               href="/order-now"
-              className="bg-white text-[#FF2B0B] hover:bg-[#FFF8F5] px-6 py-3 rounded-full text-sm font-bold shadow-md transition-colors"
+              className="bg-white text-[#5E0B15] hover:bg-[#FDF7EC] px-6 py-3 rounded-full text-sm font-bold shadow-md transition-colors"
             >
               Order Food Online
             </Link>

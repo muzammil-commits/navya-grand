@@ -55,13 +55,13 @@ export function GlobalPopups({ contact }: { contact: ContactInfo }) {
             className="fixed inset-0 bg-black/65 backdrop-blur-xs"
             onClick={closeBookingModal}
           />
-          <div className="relative z-10 w-full max-w-xl max-h-[90dvh] overflow-y-auto bg-[#FFF8F5] rounded-3xl border-2 border-[#FF2B0B]/30 shadow-2xl p-5 sm:p-7">
+          <div className="relative z-10 w-full max-w-xl max-h-[90dvh] overflow-y-auto bg-[#FDF7EC] rounded-3xl border-2 border-[#D4A143]/55 shadow-2xl p-5 sm:p-7">
             <div className="flex items-start justify-between gap-4 mb-4">
               <div>
-                <p className="text-xs uppercase tracking-[0.2em] font-semibold text-[#FF2B0B]">
+                <p className="text-xs uppercase tracking-[0.2em] font-semibold text-[#8B1524]">
                   Navya Grand Dining
                 </p>
-                <h2 className="font-display text-2xl sm:text-3xl font-bold text-[#292929]">
+                <h2 className="font-display text-2xl sm:text-3xl font-bold text-[#3D050C]">
                   Book a Table
                 </h2>
               </div>
@@ -69,7 +69,7 @@ export function GlobalPopups({ contact }: { contact: ContactInfo }) {
                 type="button"
                 onClick={closeBookingModal}
                 aria-label="Close booking dialog"
-                className="w-9 h-9 rounded-full bg-white text-[#292929] hover:bg-[#FF2B0B]/10 border border-[#FF2B0B]/20 flex items-center justify-center cursor-pointer"
+                className="w-9 h-9 rounded-full bg-[#F6EAD4] text-[#5E0B15] hover:bg-[#D4A143]/30 flex items-center justify-center cursor-pointer"
               >
                 <X className="w-5 h-5" />
               </button>
@@ -91,13 +91,13 @@ export function GlobalPopups({ contact }: { contact: ContactInfo }) {
             className="fixed inset-0 bg-black/65 backdrop-blur-xs"
             onClick={closeBanquetModal}
           />
-          <div className="relative z-10 w-full max-w-2xl max-h-[90dvh] overflow-y-auto bg-[#FFF8F5] rounded-3xl border-2 border-[#FF2B0B]/30 shadow-2xl p-5 sm:p-7">
+          <div className="relative z-10 w-full max-w-2xl max-h-[90dvh] overflow-y-auto bg-[#FDF7EC] rounded-3xl border-2 border-[#D4A143]/55 shadow-2xl p-5 sm:p-7">
             <div className="flex items-start justify-between gap-4 mb-4">
               <div>
-                <p className="text-xs uppercase tracking-[0.2em] font-semibold text-[#FF2B0B]">
+                <p className="text-xs uppercase tracking-[0.2em] font-semibold text-[#8B1524]">
                   Celebrations &amp; Events
                 </p>
-                <h2 className="font-display text-2xl sm:text-3xl font-bold text-[#292929]">
+                <h2 className="font-display text-2xl sm:text-3xl font-bold text-[#3D050C]">
                   Banquet Hall Enquiry
                 </h2>
               </div>
@@ -105,7 +105,7 @@ export function GlobalPopups({ contact }: { contact: ContactInfo }) {
                 type="button"
                 onClick={closeBanquetModal}
                 aria-label="Close banquet enquiry dialog"
-                className="w-9 h-9 rounded-full bg-white text-[#292929] hover:bg-[#FF2B0B]/10 border border-[#FF2B0B]/20 flex items-center justify-center cursor-pointer"
+                className="w-9 h-9 rounded-full bg-[#F6EAD4] text-[#5E0B15] hover:bg-[#D4A143]/30 flex items-center justify-center cursor-pointer"
               >
                 <X className="w-5 h-5" />
               </button>
@@ -127,7 +127,7 @@ export function GlobalPopups({ contact }: { contact: ContactInfo }) {
             className="fixed inset-0 bg-black/65 backdrop-blur-xs"
             onClick={closeServiceModal}
           />
-          <div className="relative z-10 w-full max-w-xl max-h-[90dvh] overflow-y-auto bg-[#FFF8F5] rounded-3xl border-2 border-[#FF2B0B]/30 shadow-2xl overflow-hidden">
+          <div className="relative z-10 w-full max-w-xl max-h-[90dvh] overflow-y-auto bg-[#FDF7EC] rounded-3xl border-2 border-[#D4A143]/55 shadow-2xl overflow-hidden">
             <button
               type="button"
               onClick={closeServiceModal}
@@ -136,7 +136,7 @@ export function GlobalPopups({ contact }: { contact: ContactInfo }) {
             >
               <X className="w-5 h-5" />
             </button>
-            <div className="aspect-[16/9] w-full bg-[#FFF8F5]">
+            <div className="aspect-[16/9] w-full bg-[#F6EAD4]">
               <img
                 src={selectedService.imageUrl}
                 alt={selectedService.title}
@@ -144,19 +144,19 @@ export function GlobalPopups({ contact }: { contact: ContactInfo }) {
               />
             </div>
             <div className="p-5 sm:p-6 space-y-4">
-              <h2 className="font-display text-2xl sm:text-3xl font-bold text-[#292929]">
+              <h2 className="font-display text-2xl sm:text-3xl font-bold text-[#3D050C]">
                 {selectedService.title}
               </h2>
-              <p className="text-sm sm:text-base text-[#666666] leading-relaxed">
+              <p className="text-sm sm:text-base text-[#664941] leading-relaxed">
                 {selectedService.fullDescription}
               </p>
               <ul className="space-y-2">
                 {selectedService.highlights.map((h) => (
                   <li
                     key={h}
-                    className="flex items-start gap-2 text-sm text-[#292929]"
+                    className="flex items-start gap-2 text-sm text-[#3D050C]"
                   >
-                    <CheckCircle2 className="w-4 h-4 text-[#FF2B0B] shrink-0 mt-0.5" />
+                    <CheckCircle2 className="w-4 h-4 text-[#8B1524] shrink-0 mt-0.5" />
                     <span>{h}</span>
                   </li>
                 ))}
@@ -165,15 +165,15 @@ export function GlobalPopups({ contact }: { contact: ContactInfo }) {
                 <Link
                   href={selectedService.actionHref}
                   onClick={closeServiceModal}
-                  className="btn-primary inline-flex items-center gap-2 px-5 py-2.5 rounded-full text-sm font-semibold text-white"
+                  className="btn-maroon inline-flex items-center gap-2 px-5 py-2.5 rounded-full text-sm font-semibold"
                 >
                   <span>{selectedService.actionLabel}</span>
-                  <ArrowRight className="w-4 h-4 text-white" />
+                  <ArrowRight className="w-4 h-4 text-[#ECC572]" />
                 </Link>
                 <button
                   type="button"
                   onClick={closeServiceModal}
-                  className="btn-secondary px-5 py-2.5 rounded-full text-sm font-semibold cursor-pointer"
+                  className="px-5 py-2.5 rounded-full border border-[#D4A143] text-[#5E0B15] text-sm font-semibold hover:bg-[#F6EAD4] cursor-pointer"
                 >
                   Close
                 </button>
@@ -191,17 +191,17 @@ export function GlobalPopups({ contact }: { contact: ContactInfo }) {
         {toasts.map((toast) => (
           <div
             key={toast.id}
-            className="pointer-events-auto bg-[#C91D0B] text-white border border-[#FF4A00]/60 rounded-2xl px-4 py-3 shadow-xl flex items-start gap-3"
+            className="pointer-events-auto bg-[#4B0710] text-[#F8EEDB] border border-[#D4A143]/60 rounded-2xl px-4 py-3 shadow-xl flex items-start gap-3"
           >
             {toast.type === "error" ? (
-              <AlertCircle className="w-5 h-5 text-red-200 shrink-0 mt-0.5" />
+              <AlertCircle className="w-5 h-5 text-red-300 shrink-0 mt-0.5" />
             ) : (
-              <CheckCircle2 className="w-5 h-5 text-white shrink-0 mt-0.5" />
+              <CheckCircle2 className="w-5 h-5 text-[#ECC572] shrink-0 mt-0.5" />
             )}
             <div className="flex-1 min-w-0">
               <p className="text-sm font-semibold text-white">{toast.title}</p>
               {toast.description && (
-                <p className="text-xs text-white/90 mt-0.5">
+                <p className="text-xs text-[#ECC572] mt-0.5">
                   {toast.description}
                 </p>
               )}
@@ -210,7 +210,7 @@ export function GlobalPopups({ contact }: { contact: ContactInfo }) {
               type="button"
               onClick={() => dismissToast(toast.id)}
               aria-label="Dismiss notification"
-              className="text-white/70 hover:text-white cursor-pointer"
+              className="text-[#F8EEDB]/70 hover:text-white cursor-pointer"
             >
               <X className="w-4 h-4" />
             </button>
@@ -225,9 +225,9 @@ export function GlobalPopups({ contact }: { contact: ContactInfo }) {
             type="button"
             onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })}
             aria-label="Back to top"
-            className="w-10 h-10 rounded-full bg-[#FF2B0B] text-white border border-[#C91D0B] shadow-lg hover:bg-[#C91D0B] flex items-center justify-center transition-transform active:scale-95 cursor-pointer"
+            className="w-10 h-10 rounded-full bg-[#5E0B15] text-[#ECC572] border border-[#D4A143]/60 shadow-lg hover:bg-[#4B0710] flex items-center justify-center transition-transform active:scale-95 cursor-pointer"
           >
-            <ArrowUp className="w-4 h-4 text-white" />
+            <ArrowUp className="w-4 h-4" />
           </button>
         )}
         <a

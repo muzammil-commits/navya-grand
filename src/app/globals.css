@@ -3,29 +3,17 @@
 :root {
   --font-display: "Playfair Display", Georgia, "Times New Roman", serif;
   --font-sans: "Plus Jakarta Sans", "Segoe UI", system-ui, -apple-system, sans-serif;
-  
-  /* Primary Orange-Red Palette */
-  --primary: #FF2B0B;
-  --primary-deep: #F51F0A;
-  --primary-dark: #C91D0B;
-  --secondary: #FF4A00;
-  --background: #FFF8F5;
-  --surface: #FFFFFF;
-  --text-primary: #292929;
-  --text-secondary: #666666;
-
-  /* Theme color tokens */
-  --ng-brand-red: #FF2B0B;
-  --ng-crimson: #F51F0A;
-  --ng-maroon: #C91D0B;
-  --ng-maroon-dark: #A31405;
-  --ng-cream: #FFF8F5;
-  --ng-cream-warm: #FFEFEA;
-  --ng-gold: #FF4A00;
-  --ng-gold-light: #FF854D;
-  --ng-gold-dark: #C91D0B;
-  --ng-ink: #292929;
-  --ng-muted: #666666;
+  --ng-brand-red: #ff3300;
+  --ng-crimson: #e02a00;
+  --ng-maroon: #5e0b15;
+  --ng-maroon-dark: #3d050c;
+  --ng-cream: #fdf7ec;
+  --ng-cream-warm: #f6ead4;
+  --ng-gold: #d4a143;
+  --ng-gold-light: #ecc572;
+  --ng-gold-dark: #a6741e;
+  --ng-ink: #2b1410;
+  --ng-muted: #664941;
 }
 
 html {
@@ -36,12 +24,12 @@ html {
 }
 
 body {
-  color: var(--text-primary);
-  background-color: var(--background);
+  color: var(--ng-ink);
+  background-color: #faf5ec;
   background-image: linear-gradient(
       to bottom,
-      rgba(255, 248, 245, 0.94),
-      rgba(255, 248, 245, 0.90)
+      rgba(253, 247, 236, 0.88),
+      rgba(253, 247, 236, 0.84)
     ),
     url("/images/bg/grand-bg.png");
   background-position: top center;
@@ -58,8 +46,8 @@ body {
     background-size: 100% auto;
     background-image: linear-gradient(
         to bottom,
-        rgba(255, 248, 245, 0.95),
-        rgba(255, 248, 245, 0.92)
+        rgba(253, 247, 236, 0.88),
+        rgba(253, 247, 236, 0.84)
       ),
       url("/images/bg/grand-bg.png");
   }
@@ -150,69 +138,46 @@ body {
   background: linear-gradient(
     90deg,
     transparent,
-    rgba(255, 43, 11, 0.7),
+    rgba(212, 161, 67, 0.85),
     transparent
   );
 }
 
-/* Premium Orange-Red Surface */
-.maroon-velvet,
-.orange-red-surface {
+/* Premium Maroon Velvet Surface */
+.maroon-velvet {
   background: radial-gradient(
       circle at 20% 20%,
-      rgba(255, 74, 0, 0.35),
+      rgba(229, 43, 0, 0.55),
       transparent 55%
     ),
     radial-gradient(
       circle at 80% 80%,
-      rgba(201, 29, 11, 0.4),
+      rgba(212, 161, 67, 0.18),
       transparent 45%
     ),
-    linear-gradient(135deg, #FF2B0B 0%, #F51F0A 50%, #C91D0B 100%);
+    linear-gradient(135deg, #4b0710 0%, #7d101c 50%, #3d050c 100%);
 }
 
-/* Primary Button: Orange-Red background with white text */
-.btn-primary,
-.btn-maroon {
-  background: linear-gradient(135deg, #FF2B0B 0%, #F51F0A 50%, #C91D0B 100%);
-  color: #FFFFFF;
-  border: 1px solid transparent;
-  box-shadow: 0 4px 14px rgba(255, 43, 11, 0.28);
-  transition: all 0.2s ease-in-out;
-}
-.btn-primary:hover,
-.btn-maroon:hover {
-  background: linear-gradient(135deg, #F51F0A 0%, #C91D0B 100%);
-  box-shadow: 0 6px 18px rgba(201, 29, 11, 0.36);
-  color: #FFFFFF;
-}
-.btn-primary:active,
-.btn-maroon:active {
-  background: #C91D0B;
-  transform: scale(0.98);
-}
-
-/* Secondary Button: White background with orange-red text and border */
-.btn-secondary,
+/* Gold shimmer button */
 .btn-gold {
-  background: #FFFFFF;
-  color: #FF2B0B;
-  border: 1.5px solid #FF2B0B;
-  box-shadow: 0 4px 12px rgba(255, 43, 11, 0.12);
-  transition: all 0.2s ease-in-out;
+  background: linear-gradient(135deg, #ecc572 0%, #d4a143 55%, #b88226 100%);
+  color: #36090e;
+  box-shadow: 0 4px 14px rgba(180, 125, 34, 0.32);
 }
-.btn-secondary:hover,
 .btn-gold:hover {
-  background: #FF2B0B;
-  color: #FFFFFF;
-  border-color: #FF2B0B;
-  box-shadow: 0 6px 16px rgba(255, 43, 11, 0.28);
+  background: linear-gradient(135deg, #f4d388 0%, #dfa94a 55%, #c58d2c 100%);
+  box-shadow: 0 6px 18px rgba(180, 125, 34, 0.42);
 }
-.btn-secondary:active,
-.btn-gold:active {
-  background: #C91D0B;
-  border-color: #C91D0B;
-  color: #FFFFFF;
+
+/* Radiant Brand Red / Crimson Button */
+.btn-maroon {
+  background: linear-gradient(135deg, #e52b00 0%, #aa1322 55%, #5e0b15 100%);
+  color: #ffffff;
+  box-shadow: 0 4px 14px rgba(229, 43, 0, 0.28);
+}
+.btn-maroon:hover {
+  background: linear-gradient(135deg, #ff3b0e 0%, #bd1829 55%, #730d1a 100%);
+  box-shadow: 0 6px 18px rgba(229, 43, 0, 0.36);
 }
 
 /* Custom scrollbar (subtle) */
@@ -221,9 +186,9 @@ body {
   height: 8px;
 }
 ::-webkit-scrollbar-track {
-  background: #FFEFEA;
+  background: #f5e9d3;
 }
 ::-webkit-scrollbar-thumb {
-  background: #FF4A00;
+  background: #a47634;
   border-radius: 9999px;
 }

@@ -36,16 +36,16 @@ export default function ContactPage() {
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
           {/* Contact Info Cards */}
           <div className="lg:col-span-5 space-y-4">
-            <div className="bg-white rounded-3xl border border-[#FF2B0B]/20 p-5 sm:p-6 space-y-4 shadow-xs">
-              <h2 className="font-display text-2xl font-bold text-[#292929]">
+            <div className="bg-white/95 rounded-3xl border border-[#D4A143]/45 p-5 sm:p-6 space-y-4 shadow-xs">
+              <h2 className="font-display text-2xl font-bold text-[#3D050C]">
                 Restaurant Address
               </h2>
 
-              <div className="space-y-3 text-sm text-[#292929]">
+              <div className="space-y-3 text-sm text-[#4A2B24]">
                 <p className="flex items-start gap-3">
-                  <MapPin className="w-5 h-5 text-[#FF2B0B] shrink-0 mt-0.5" />
+                  <MapPin className="w-5 h-5 text-[#8B1524] shrink-0 mt-0.5" />
                   <span>
-                    <strong className="text-[#292929]">
+                    <strong className="text-[#3D050C]">
                       {contact.brandName}
                     </strong>
                     <br />
@@ -58,18 +58,18 @@ export default function ContactPage() {
                 </p>
 
                 <p className="flex items-center gap-3">
-                  <Phone className="w-5 h-5 text-[#FF2B0B] shrink-0" />
+                  <Phone className="w-5 h-5 text-[#8B1524] shrink-0" />
                   <span>
                     <a
                       href={`tel:${contact.primaryPhone.replace(/\s+/g, "")}`}
-                      className="font-semibold hover:text-[#FF2B0B]"
+                      className="font-semibold hover:text-[#5E0B15]"
                     >
                       {contact.primaryPhone}
                     </a>
                     {" | "}
                     <a
                       href={`tel:${contact.landline.replace(/\s+/g, "")}`}
-                      className="font-semibold hover:text-[#FF2B0B]"
+                      className="font-semibold hover:text-[#5E0B15]"
                     >
                       {contact.landline}
                     </a>
@@ -77,17 +77,17 @@ export default function ContactPage() {
                 </p>
 
                 <p className="flex items-center gap-3">
-                  <Mail className="w-5 h-5 text-[#FF2B0B] shrink-0" />
+                  <Mail className="w-5 h-5 text-[#8B1524] shrink-0" />
                   <a
                     href={`mailto:${contact.email}`}
-                    className="hover:text-[#FF2B0B] break-all"
+                    className="hover:text-[#5E0B15] break-all"
                   >
                     {contact.email}
                   </a>
                 </p>
 
                 <p className="flex items-center gap-3">
-                  <Clock className="w-5 h-5 text-[#FF2B0B] shrink-0" />
+                  <Clock className="w-5 h-5 text-[#8B1524] shrink-0" />
                   <span>{contact.openingHours}</span>
                 </p>
               </div>
@@ -108,7 +108,7 @@ export default function ContactPage() {
                   href={contact.mapDirectionsUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="btn-secondary inline-flex items-center gap-2 px-5 py-2.5 rounded-full text-sm font-bold"
+                  className="btn-gold inline-flex items-center gap-2 px-5 py-2.5 rounded-full text-sm font-bold"
                 >
                   <Navigation className="w-4 h-4" />
                   <span>Open Google Maps</span>
@@ -118,8 +118,8 @@ export default function ContactPage() {
           </div>
 
           {/* Contact Form */}
-          <div className="lg:col-span-7 bg-white rounded-3xl border border-[#FF2B0B]/20 p-5 sm:p-7 shadow-sm">
-            <h2 className="font-display text-2xl font-bold text-[#292929] mb-4">
+          <div className="lg:col-span-7 bg-white/95 rounded-3xl border border-[#D4A143]/45 p-5 sm:p-7 shadow-sm">
+            <h2 className="font-display text-2xl font-bold text-[#3D050C] mb-4">
               Send Us a Message
             </h2>
             <ContactFormClient />
@@ -127,7 +127,7 @@ export default function ContactPage() {
         </div>
 
         {/* Map Embed */}
-        <div className="bg-white rounded-3xl border border-[#FF2B0B]/20 p-3 shadow-sm overflow-hidden">
+        <div className="bg-white/95 rounded-3xl border border-[#D4A143]/45 p-3 shadow-sm overflow-hidden">
           <iframe
             title="Navya Grand Location Map – Vidyanagar Main Road, Guntur"
             src={contact.mapEmbedUrl}
@@ -140,3 +140,4 @@ export default function ContactPage() {
     </div>
   );
 }
+

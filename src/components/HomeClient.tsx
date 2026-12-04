@@ -223,7 +223,7 @@ export function HomeClient({
     <div className="w-full">
       {/* 1. HERO SLIDER */}
       <section
-        className="relative w-full overflow-hidden bg-[#292929] min-h-[500px] sm:min-h-[540px] md:min-h-[520px] lg:min-h-[580px] flex items-center"
+        className="relative w-full overflow-hidden bg-[#3D050C] min-h-[500px] sm:min-h-[540px] md:min-h-[520px] lg:min-h-[580px] flex items-center"
         onMouseEnter={() => setPaused(true)}
         onMouseLeave={() => setPaused(false)}
         aria-label="Featured Highlights"
@@ -253,10 +253,10 @@ export function HomeClient({
               />
               {/* Orange-Red Gradient Overlay for high-contrast typography */}
               <div
-                className="absolute inset-0 md:bg-gradient-to-r md:from-black/90 md:via-[#C91D0B]/60 md:to-transparent bg-gradient-to-b from-black/85 via-[#C91D0B]/50 to-black/80"
+                className="absolute inset-0 md:bg-gradient-to-r md:from-black/90 md:via-[#4B0710]/60 md:to-transparent bg-gradient-to-b from-black/85 via-[#4B0710]/50 to-black/80"
               />
               {/* Subtle warm glow */}
-              <div className="absolute inset-0 bg-radial from-[#FF4A00]/15 via-transparent to-transparent animate-glow-pulse pointer-events-none" />
+              <div className="absolute inset-0 bg-radial from-[#D4A143]/15 via-transparent to-transparent animate-glow-pulse pointer-events-none" />
             </div>
           );
         })}
@@ -264,21 +264,21 @@ export function HomeClient({
         {/* Hero Foreground Copy */}
         <div className="relative z-10 w-full max-w-7xl mx-auto px-4 sm:px-8 lg:px-12 py-12 sm:py-16 pb-20 sm:pb-24">
           <div className="max-w-xl text-center md:text-left mx-auto md:mx-0">
-            <div className="inline-flex items-center gap-2.5 text-xs sm:text-sm uppercase tracking-[0.22em] text-[#FFF8F5] font-bold mb-2">
-              <span className="hidden sm:inline-block w-8 h-[2px] bg-[#FF2B0B]" />
+            <div className="inline-flex items-center gap-2.5 text-xs sm:text-sm uppercase tracking-[0.22em] text-[#FDF7EC] font-bold mb-2">
+              <span className="hidden sm:inline-block w-8 h-[2px] bg-[#5E0B15]" />
               <span>{currentSlide.eyebrow}</span>
-              <span className="hidden sm:inline-block w-8 h-[2px] bg-[#FF2B0B]" />
+              <span className="hidden sm:inline-block w-8 h-[2px] bg-[#5E0B15]" />
             </div>
 
             <h1 className="heading-hero font-display font-bold text-white drop-shadow-[0_3px_14px_rgba(0,0,0,0.7)]">
               {currentSlide.title}
             </h1>
 
-            <p className="mt-2 sm:mt-3 font-display italic text-base sm:text-xl lg:text-2xl text-[#FFF8F5] drop-shadow-sm">
+            <p className="mt-2 sm:mt-3 font-display italic text-base sm:text-xl lg:text-2xl text-[#FDF7EC] drop-shadow-sm">
               {currentSlide.subtitle}
             </p>
 
-            <div className="mt-3 sm:mt-4 inline-block px-4 py-1.5 rounded-full bg-[#FF2B0B]/85 border border-white/30 text-[11px] sm:text-sm text-white font-semibold tracking-wide shadow-md">
+            <div className="mt-3 sm:mt-4 inline-block px-4 py-1.5 rounded-full bg-[#5E0B15]/85 border border-white/30 text-[11px] sm:text-sm text-white font-semibold tracking-wide shadow-md">
               {currentSlide.tagline}
             </div>
 
@@ -286,7 +286,7 @@ export function HomeClient({
               <Link
                 href={currentSlide.ctaPrimaryHref}
                 prefetch={true}
-                className="btn-primary inline-flex items-center gap-2 px-6 sm:px-8 py-3 rounded-full text-sm sm:text-base font-bold shadow-lg transition-transform active:scale-95"
+                className="btn-maroon inline-flex items-center gap-2 px-6 sm:px-8 py-3 rounded-full text-sm sm:text-base font-bold shadow-lg transition-transform active:scale-95"
               >
                 <span>{currentSlide.ctaPrimaryLabel}</span>
                 <ArrowRight className="w-4 h-4 text-white" />
@@ -296,7 +296,7 @@ export function HomeClient({
                 <button
                   type="button"
                   onClick={openBookingModal}
-                  className="inline-flex items-center gap-2 px-5 sm:px-6 py-2.5 sm:py-3 rounded-full bg-white/20 hover:bg-white text-white hover:text-[#FF2B0B] border border-white/60 text-sm sm:text-base font-bold backdrop-blur-xs transition-all cursor-pointer shadow-md"
+                  className="inline-flex items-center gap-2 px-5 sm:px-6 py-2.5 sm:py-3 rounded-full bg-white/20 hover:bg-white text-white hover:text-[#5E0B15] border border-white/60 text-sm sm:text-base font-bold backdrop-blur-xs transition-all cursor-pointer shadow-md"
                 >
                   <CalendarCheck className="w-4 h-4" />
                   <span>{currentSlide.ctaSecondaryLabel}</span>
@@ -305,7 +305,7 @@ export function HomeClient({
                 <Link
                   href={currentSlide.ctaSecondaryHref}
                   prefetch={true}
-                  className="inline-flex items-center gap-2 px-5 sm:px-6 py-2.5 sm:py-3 rounded-full bg-white/20 hover:bg-white text-white hover:text-[#FF2B0B] border border-white/60 text-sm sm:text-base font-bold backdrop-blur-xs transition-all cursor-pointer shadow-md"
+                  className="inline-flex items-center gap-2 px-5 sm:px-6 py-2.5 sm:py-3 rounded-full bg-white/20 hover:bg-white text-white hover:text-[#5E0B15] border border-white/60 text-sm sm:text-base font-bold backdrop-blur-xs transition-all cursor-pointer shadow-md"
                 >
                   <span>{currentSlide.ctaSecondaryLabel}</span>
                   <ArrowRight className="w-4 h-4" />
@@ -326,7 +326,7 @@ export function HomeClient({
                 aria-label={`Go to slide ${idx + 1}`}
                 className={`transition-all rounded-full cursor-pointer ${
                   idx === activeSlide
-                    ? "w-8 h-2.5 bg-[#FF2B0B] shadow-md"
+                    ? "w-8 h-2.5 bg-[#5E0B15] shadow-md"
                     : "w-2.5 h-2.5 bg-white/50 hover:bg-white/80"
                 }`}
               />
@@ -338,7 +338,7 @@ export function HomeClient({
               type="button"
               onClick={prevHeroSlide}
               aria-label="Previous Slide"
-              className="w-9 h-9 rounded-full bg-black/40 hover:bg-[#FF2B0B] text-white flex items-center justify-center border border-white/30 backdrop-blur-xs transition-colors cursor-pointer"
+              className="w-9 h-9 rounded-full bg-black/40 hover:bg-[#5E0B15] text-white flex items-center justify-center border border-white/30 backdrop-blur-xs transition-colors cursor-pointer"
             >
               <ChevronLeft className="w-4 h-4" />
             </button>
@@ -346,7 +346,7 @@ export function HomeClient({
               type="button"
               onClick={nextHeroSlide}
               aria-label="Next Slide"
-              className="w-9 h-9 rounded-full bg-black/40 hover:bg-[#FF2B0B] text-white flex items-center justify-center border border-white/30 backdrop-blur-xs transition-colors cursor-pointer"
+              className="w-9 h-9 rounded-full bg-black/40 hover:bg-[#5E0B15] text-white flex items-center justify-center border border-white/30 backdrop-blur-xs transition-colors cursor-pointer"
             >
               <ChevronRight className="w-4 h-4" />
             </button>
@@ -358,27 +358,27 @@ export function HomeClient({
       <section className="py-10 sm:py-14">
         <div className="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8">
           <div className="flex items-center justify-center gap-3 mb-7 sm:mb-9">
-            <span className="hidden sm:block w-16 md:w-28 h-[2px] bg-gradient-to-r from-transparent to-[#FF2B0B]" />
-            <h2 className="heading-section font-display font-bold text-[#292929] text-center">
+            <span className="hidden sm:block w-16 md:w-28 h-[2px] bg-gradient-to-r from-transparent to-[#5E0B15]" />
+            <h2 className="heading-section font-display font-bold text-[#3D050C] text-center">
               Our Services
             </h2>
-            <span className="hidden sm:block w-16 md:w-28 h-[2px] bg-gradient-to-l from-transparent to-[#FF2B0B]" />
+            <span className="hidden sm:block w-16 md:w-28 h-[2px] bg-gradient-to-l from-transparent to-[#5E0B15]" />
           </div>
 
           <div className="grid grid-cols-1 min-[420px]:grid-cols-2 lg:grid-cols-5 gap-3.5 sm:gap-4">
             {siteContent.services.map((service) => (
               <div
                 key={service.id}
-                className="group bg-white rounded-2xl border border-[#FF2B0B]/20 p-4 sm:p-5 text-center shadow-xs hover:shadow-lg hover:border-[#FF2B0B] transition-all flex flex-col justify-between"
+                className="group bg-white rounded-2xl border border-[#5E0B15]/20 p-4 sm:p-5 text-center shadow-xs hover:shadow-lg hover:border-[#5E0B15] transition-all flex flex-col justify-between"
               >
                 <div>
-                  <div className="w-14 h-14 mx-auto rounded-full bg-[#FF2B0B] text-white flex items-center justify-center shadow-md group-hover:scale-105 group-hover:bg-[#C91D0B] transition-all">
+                  <div className="w-14 h-14 mx-auto rounded-full bg-[#5E0B15] text-white flex items-center justify-center shadow-md group-hover:scale-105 group-hover:bg-[#4B0710] transition-all">
                     <ServiceIcon name={service.iconName} />
                   </div>
-                  <h3 className="mt-3.5 font-display text-base sm:text-lg font-bold text-[#292929] group-hover:text-[#FF2B0B] transition-colors leading-snug">
+                  <h3 className="mt-3.5 font-display text-base sm:text-lg font-bold text-[#3D050C] group-hover:text-[#5E0B15] transition-colors leading-snug">
                     {service.title}
                   </h3>
-                  <p className="mt-1.5 text-xs text-[#666666] leading-relaxed line-clamp-3">
+                  <p className="mt-1.5 text-xs text-[#664941] leading-relaxed line-clamp-3">
                     {service.shortDescription}
                   </p>
                 </div>
@@ -386,7 +386,7 @@ export function HomeClient({
                 <button
                   type="button"
                   onClick={() => openServiceModal(service)}
-                  className="mt-4 inline-flex items-center justify-center gap-1 text-xs font-bold text-[#FF2B0B] hover:text-[#C91D0B] cursor-pointer"
+                  className="mt-4 inline-flex items-center justify-center gap-1 text-xs font-bold text-[#5E0B15] hover:text-[#4B0710] cursor-pointer"
                 >
                   <span>Discover More</span>
                   <ArrowRight className="w-3.5 h-3.5" />
@@ -400,9 +400,9 @@ export function HomeClient({
       {/* 3. ABOUT NAVYA GRAND */}
       <section className="py-8 sm:py-14">
         <div className="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8">
-          <div className="bg-white rounded-3xl border border-[#FF2B0B]/20 shadow-md p-4 sm:p-8 lg:p-10 grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-10 items-center">
+          <div className="bg-white rounded-3xl border border-[#5E0B15]/20 shadow-md p-4 sm:p-8 lg:p-10 grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-10 items-center">
             <div className="lg:col-span-6">
-              <div className="relative rounded-2xl overflow-hidden border-2 border-[#FF2B0B]/30 shadow-lg aspect-[16/10]">
+              <div className="relative rounded-2xl overflow-hidden border-2 border-[#5E0B15]/30 shadow-lg aspect-[16/10]">
                 <img
                   src={siteContent.about.imageUrl}
                   alt="Navya Grand Fine Dining Restaurant Interior"
@@ -412,11 +412,11 @@ export function HomeClient({
             </div>
 
             <div className="lg:col-span-6 space-y-4">
-              <h2 className="heading-section font-display font-bold text-[#292929]">
+              <h2 className="heading-section font-display font-bold text-[#3D050C]">
                 About{" "}
-                <span className="text-[#FF2B0B]">Navya Grand</span>
+                <span className="text-[#5E0B15]">Navya Grand</span>
               </h2>
-              <p className="text-sm sm:text-base text-[#666666] leading-relaxed">
+              <p className="text-sm sm:text-base text-[#664941] leading-relaxed">
                 {siteContent.about.summary}
               </p>
 
@@ -424,12 +424,12 @@ export function HomeClient({
                 {siteContent.about.pillars.map((pillar) => (
                   <div
                     key={pillar.title}
-                    className="flex flex-col items-center text-center p-2.5 rounded-xl bg-[#FFF8F5] border border-[#FF2B0B]/20"
+                    className="flex flex-col items-center text-center p-2.5 rounded-xl bg-[#FDF7EC] border border-[#5E0B15]/20"
                   >
-                    <span className="w-9 h-9 rounded-full bg-[#FF2B0B]/10 text-[#FF2B0B] flex items-center justify-center mb-1.5">
+                    <span className="w-9 h-9 rounded-full bg-[#5E0B15]/10 text-[#5E0B15] flex items-center justify-center mb-1.5">
                       <PillarIcon icon={pillar.icon} />
                     </span>
-                    <span className="text-xs font-bold text-[#292929] leading-tight">
+                    <span className="text-xs font-bold text-[#3D050C] leading-tight">
                       {pillar.title}
                     </span>
                   </div>
@@ -440,7 +440,7 @@ export function HomeClient({
                 <Link
                   href="/about"
                   prefetch={true}
-                  className="btn-primary inline-flex items-center gap-2 px-6 py-2.5 rounded-full text-sm font-bold shadow-md"
+                  className="btn-maroon inline-flex items-center gap-2 px-6 py-2.5 rounded-full text-sm font-bold shadow-md"
                 >
                   <span>Know More</span>
                   <ArrowRight className="w-4 h-4 text-white" />
@@ -448,7 +448,7 @@ export function HomeClient({
                 <Link
                   href="/hygiene-standards"
                   prefetch={true}
-                  className="btn-secondary inline-flex items-center gap-2 px-5 py-2.5 rounded-full text-sm font-bold transition-all shadow-sm"
+                  className="btn-gold inline-flex items-center gap-2 px-5 py-2.5 rounded-full text-sm font-bold transition-all shadow-sm"
                 >
                   <span>Hygiene Standards</span>
                 </Link>
@@ -470,12 +470,12 @@ export function HomeClient({
           >
             <path
               d="M0,30 C420,0 1020,55 1440,16 L1440,50 L0,50 Z"
-              fill="#FF2B0B"
+              fill="#5E0B15"
             />
           </svg>
         </div>
 
-        <div className="bg-gradient-to-r from-[#FF2B0B] via-[#F51F0A] to-[#C91D0B] text-white py-10 sm:py-14 shadow-lg">
+        <div className="maroon-velvet text-white py-10 sm:py-14 shadow-lg">
           <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
             {/* Left Copy */}
             <div className="lg:col-span-4 space-y-4 text-center lg:text-left">
@@ -494,17 +494,17 @@ export function HomeClient({
                 <Link
                   href="/menu"
                   prefetch={true}
-                  className="btn-secondary inline-flex items-center gap-2 px-6 py-3 rounded-full text-sm font-bold shadow-md hover:bg-white hover:text-[#FF2B0B]"
+                  className="btn-gold inline-flex items-center gap-2 px-6 py-3 rounded-full text-sm font-bold shadow-md hover:bg-white hover:text-[#5E0B15]"
                 >
                   <span>Explore Our Menu</span>
-                  <ArrowRight className="w-4 h-4 text-[#FF2B0B]" />
+                  <ArrowRight className="w-4 h-4 text-[#5E0B15]" />
                 </Link>
               </div>
             </div>
 
             {/* Center Biryani Feature */}
             <div className="lg:col-span-4 flex justify-center">
-              <div className="relative w-64 h-64 sm:w-80 sm:h-80 rounded-full p-2 bg-gradient-to-br from-white via-[#FFF8F5] to-white/70 shadow-[0_12px_40px_rgba(0,0,0,0.35)]">
+              <div className="relative w-64 h-64 sm:w-80 sm:h-80 rounded-full p-2 bg-gradient-to-br from-white via-[#FDF7EC] to-white/70 shadow-[0_12px_40px_rgba(0,0,0,0.35)]">
                 <img
                   src="/images/dishes/chicken-biryani.png"
                   alt="Navya Grand Signature Copper Pot Chicken Biryani"
@@ -541,9 +541,9 @@ export function HomeClient({
                     type="button"
                     onClick={(e) => handleQuickAddSignature(e, dish)}
                     aria-label={`Add ${dish.name} to cart`}
-                    className="w-9 h-9 rounded-full bg-white hover:bg-[#FFF8F5] text-[#FF2B0B] flex items-center justify-center shrink-0 transition-colors cursor-pointer shadow-xs"
+                    className="w-9 h-9 rounded-full bg-white hover:bg-[#FDF7EC] text-[#5E0B15] flex items-center justify-center shrink-0 transition-colors cursor-pointer shadow-xs"
                   >
-                    <Plus className="w-4 h-4 text-[#FF2B0B]" />
+                    <Plus className="w-4 h-4 text-[#5E0B15]" />
                   </button>
                 </div>
               ))}
@@ -561,11 +561,11 @@ export function HomeClient({
           >
             <path
               d="M0,0 L1440,0 L1440,24 C1020,54 420,4 0,34 Z"
-              fill="#C91D0B"
+              fill="#4B0710"
             />
             <path
               d="M0,34 C420,4 1020,54 1440,24 L1440,31 C1020,60 420,12 0,41 Z"
-              fill="#FFF8F5"
+              fill="#FDF7EC"
             />
           </svg>
         </div>
@@ -575,11 +575,11 @@ export function HomeClient({
       <section className="py-10 sm:py-12">
         <div className="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8">
           <div className="flex items-center justify-center gap-3 mb-7 sm:mb-9">
-            <span className="hidden sm:block w-16 md:w-28 h-[2px] bg-gradient-to-r from-transparent to-[#FF2B0B]" />
-            <h2 className="heading-section font-display font-bold text-[#292929] text-center">
+            <span className="hidden sm:block w-16 md:w-28 h-[2px] bg-gradient-to-r from-transparent to-[#5E0B15]" />
+            <h2 className="heading-section font-display font-bold text-[#3D050C] text-center">
               Our Specials
             </h2>
-            <span className="hidden sm:block w-16 md:w-28 h-[2px] bg-gradient-to-l from-transparent to-[#FF2B0B]" />
+            <span className="hidden sm:block w-16 md:w-28 h-[2px] bg-gradient-to-l from-transparent to-[#5E0B15]" />
           </div>
 
           <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-3 sm:gap-4">
@@ -588,16 +588,16 @@ export function HomeClient({
                 key={cat.name}
                 href={`/menu?category=${cat.slug}`}
                 prefetch={true}
-                className="group rounded-2xl overflow-hidden bg-white border border-[#FF2B0B]/20 shadow-xs hover:shadow-lg hover:border-[#FF2B0B] transition-all flex flex-col"
+                className="group rounded-2xl overflow-hidden bg-white border border-[#5E0B15]/20 shadow-xs hover:shadow-lg hover:border-[#5E0B15] transition-all flex flex-col"
               >
-                <div className="aspect-[4/3] w-full overflow-hidden bg-[#FFEFEA]">
+                <div className="aspect-[4/3] w-full overflow-hidden bg-[#F6EAD4]">
                   <img
                     src={cat.image}
                     alt={cat.name}
                     className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
                   />
                 </div>
-                <div className="bg-[#FF2B0B] group-hover:bg-[#C91D0B] transition-colors py-2.5 px-2 text-center">
+                <div className="bg-[#5E0B15] group-hover:bg-[#4B0710] transition-colors py-2.5 px-2 text-center">
                   <span className="font-display font-bold text-xs sm:text-sm text-white">
                     {cat.name}
                   </span>
@@ -611,29 +611,29 @@ export function HomeClient({
       {/* 5B. VEG THALI & ARITAKU BHOJANAM SPOTLIGHT */}
       <section className="py-8 sm:py-12">
         <div className="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8">
-          <div className="bg-white rounded-3xl border border-[#FF2B0B]/25 shadow-lg overflow-hidden grid grid-cols-1 lg:grid-cols-12 items-center">
+          <div className="bg-white rounded-3xl border border-[#5E0B15]/25 shadow-lg overflow-hidden grid grid-cols-1 lg:grid-cols-12 items-center">
             <div className="lg:col-span-6 p-5 sm:p-8 lg:p-10 space-y-4 order-2 lg:order-1">
               <div className="flex flex-wrap items-center gap-2.5">
                 <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-emerald-50 border border-emerald-200 text-emerald-800 text-xs font-bold">
                   <VegBadge vegType="veg" showLabel />
                 </span>
-                <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#FFF8F5] border border-[#FF2B0B]/25 text-[#FF2B0B] text-xs font-bold">
+                <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#FDF7EC] border border-[#5E0B15]/25 text-[#5E0B15] text-xs font-bold">
                   <Leaf className="w-3.5 h-3.5" />
                   <span>Aritaku Bhojanam • Banana Leaf Meals</span>
                 </span>
               </div>
 
               <div className="space-y-1">
-                <h2 className="heading-section font-display font-bold text-[#292929]">
+                <h2 className="heading-section font-display font-bold text-[#3D050C]">
                   Grand Andhra Veg Thali &amp;{" "}
-                  <span className="text-[#FF2B0B]">Aritaku Bhojanam</span>
+                  <span className="text-[#5E0B15]">Aritaku Bhojanam</span>
                 </h2>
-                <p className="text-xs sm:text-sm font-semibold text-[#666666]">
+                <p className="text-xs sm:text-sm font-semibold text-[#664941]">
                   Traditional Banana Leaf Feast • Served Fresh Daily in Vidyanagar, Guntur
                 </p>
               </div>
 
-              <p className="text-sm sm:text-base text-[#292929] leading-relaxed">
+              <p className="text-sm sm:text-base text-[#3D050C] leading-relaxed">
                 {vegThaliProduct?.description ||
                   "Wholesome traditional Andhra Bhojanam featuring steamed rice, pappu, sambar, rasam, two seasonal curries, fry, gongura pachadi, curd, papad, and sweet."}
               </p>
@@ -649,18 +649,18 @@ export function HomeClient({
                 ].map((item) => (
                   <div
                     key={item}
-                    className="flex items-center gap-1.5 text-xs sm:text-sm text-[#292929] bg-[#FFF8F5] border border-[#FF2B0B]/15 rounded-xl px-2.5 py-2"
+                    className="flex items-center gap-1.5 text-xs sm:text-sm text-[#3D050C] bg-[#FDF7EC] border border-[#5E0B15]/15 rounded-xl px-2.5 py-2"
                   >
-                    <CheckCircle2 className="w-3.5 h-3.5 text-[#FF2B0B] shrink-0" />
+                    <CheckCircle2 className="w-3.5 h-3.5 text-[#5E0B15] shrink-0" />
                     <span className="font-medium truncate">{item}</span>
                   </div>
                 ))}
               </div>
 
               <div className="pt-2 flex flex-wrap items-center gap-3">
-                <div className="px-4 py-2 rounded-full bg-[#FFF8F5] border border-[#FF2B0B]/25">
-                  <span className="text-xs text-[#666666] mr-1.5">Veg Thali</span>
-                  <span className="font-display text-xl font-bold text-[#FF2B0B]">
+                <div className="px-4 py-2 rounded-full bg-[#FDF7EC] border border-[#5E0B15]/25">
+                  <span className="text-xs text-[#664941] mr-1.5">Veg Thali</span>
+                  <span className="font-display text-xl font-bold text-[#5E0B15]">
                     ₹{vegThaliProduct?.price ?? 260}
                   </span>
                 </div>
@@ -679,7 +679,7 @@ export function HomeClient({
                           description: `${vegThaliProduct.name} (Aritaku Bhojanam) added.`,
                         });
                       }}
-                      className="btn-primary inline-flex items-center gap-2 px-6 py-2.5 rounded-full text-sm font-bold text-white cursor-pointer"
+                      className="btn-maroon inline-flex items-center gap-2 px-6 py-2.5 rounded-full text-sm font-bold text-white cursor-pointer"
                     >
                       <Plus className="w-4 h-4" />
                       <span>Order Veg Thali</span>
@@ -687,7 +687,7 @@ export function HomeClient({
                     <button
                       type="button"
                       onClick={() => openProductModal(vegThaliProduct)}
-                      className="btn-secondary inline-flex items-center gap-2 px-5 py-2.5 rounded-full text-sm font-bold cursor-pointer"
+                      className="btn-gold inline-flex items-center gap-2 px-5 py-2.5 rounded-full text-sm font-bold cursor-pointer"
                     >
                       <span>View Details</span>
                       <ArrowRight className="w-4 h-4" />
@@ -697,7 +697,7 @@ export function HomeClient({
                   <Link
                     href="/menu?category=andhra-specials"
                     prefetch={true}
-                    className="btn-primary inline-flex items-center gap-2 px-6 py-2.5 rounded-full text-sm font-bold text-white"
+                    className="btn-maroon inline-flex items-center gap-2 px-6 py-2.5 rounded-full text-sm font-bold text-white"
                   >
                     <span>Order Veg Thali</span>
                     <ArrowRight className="w-4 h-4" />
@@ -706,17 +706,17 @@ export function HomeClient({
               </div>
             </div>
 
-            <div className="lg:col-span-6 h-64 sm:h-80 lg:h-full min-h-[280px] relative order-1 lg:order-2 bg-[#FFF8F5]">
+            <div className="lg:col-span-6 h-64 sm:h-80 lg:h-full min-h-[280px] relative order-1 lg:order-2 bg-[#FDF7EC]">
               <img
                 src={vegThaliProduct?.imageUrl || "/images/dishes/andhra-thali.png"}
                 alt="Grand Andhra Veg Thali and Aritaku Bhojanam served on banana leaf"
                 className="w-full h-full object-cover"
               />
-              <div className="absolute bottom-3 left-3 right-3 sm:left-4 sm:right-auto bg-white/95 backdrop-blur-xs border border-[#FF2B0B]/25 rounded-2xl px-3.5 py-2 shadow-md">
-                <p className="text-[11px] uppercase tracking-wider font-bold text-[#FF2B0B]">
+              <div className="absolute bottom-3 left-3 right-3 sm:left-4 sm:right-auto bg-white/95 backdrop-blur-xs border border-[#5E0B15]/25 rounded-2xl px-3.5 py-2 shadow-md">
+                <p className="text-[11px] uppercase tracking-wider font-bold text-[#5E0B15]">
                   Authentic Banana Leaf Serving
                 </p>
-                <p className="text-xs font-semibold text-[#292929]">
+                <p className="text-xs font-semibold text-[#3D050C]">
                   అరిటాకు భోజనం • Pure Veg Andhra Thali
                 </p>
               </div>
@@ -728,7 +728,7 @@ export function HomeClient({
       {/* 6. BANQUET HALL PROMOTION */}
       <section className="py-6 sm:py-10">
         <div className="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8">
-          <div className="bg-gradient-to-r from-[#FF2B0B] via-[#F51F0A] to-[#C91D0B] rounded-3xl border-2 border-white/30 overflow-hidden shadow-xl grid grid-cols-1 lg:grid-cols-12 items-center text-white">
+          <div className="maroon-velvet rounded-3xl border-2 border-white/30 overflow-hidden shadow-xl grid grid-cols-1 lg:grid-cols-12 items-center text-white">
             <div className="lg:col-span-6 h-56 sm:h-72 lg:h-full min-h-[260px]">
               <img
                 src="/images/spaces/banquet-hall.jpg"
@@ -753,10 +753,10 @@ export function HomeClient({
                 <button
                   type="button"
                   onClick={openBanquetModal}
-                  className="btn-secondary inline-flex items-center gap-2 px-6 py-2.5 rounded-full text-sm font-bold cursor-pointer shadow-md"
+                  className="btn-gold inline-flex items-center gap-2 px-6 py-2.5 rounded-full text-sm font-bold cursor-pointer shadow-md"
                 >
                   <span>Book Now</span>
-                  <ArrowRight className="w-4 h-4 text-[#FF2B0B]" />
+                  <ArrowRight className="w-4 h-4 text-[#5E0B15]" />
                 </button>
                 <Link
                   href="/banquet-hall"
@@ -774,13 +774,13 @@ export function HomeClient({
       {/* 6B. HYGIENE & KITCHEN SAFETY STANDARDS HIGHLIGHT (CONTENT & INTERACTIVE LOGIC) */}
       <section className="py-8 sm:py-12">
         <div className="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8">
-          <div className="bg-white rounded-3xl border border-[#FF2B0B]/25 shadow-lg p-5 sm:p-8 lg:p-10 grid grid-cols-1 lg:grid-cols-12 gap-7 items-center">
+          <div className="bg-white rounded-3xl border border-[#5E0B15]/25 shadow-lg p-5 sm:p-8 lg:p-10 grid grid-cols-1 lg:grid-cols-12 gap-7 items-center">
             {/* Left: Interactive Live Hygiene Protocol Verification Card (No Image) */}
             <div className="lg:col-span-5">
-              <div className="rounded-2xl overflow-hidden border border-[#FF2B0B]/25 bg-[#FFF8F5] shadow-sm">
-                <div className="bg-gradient-to-r from-[#FF2B0B] via-[#F51F0A] to-[#C91D0B] text-white p-4 sm:p-5 flex items-center justify-between gap-3">
+              <div className="rounded-2xl overflow-hidden border border-[#5E0B15]/25 bg-[#FDF7EC] shadow-sm">
+                <div className="maroon-velvet text-white p-4 sm:p-5 flex items-center justify-between gap-3">
                   <div className="flex items-center gap-3 min-w-0">
-                    <span className="w-10 h-10 rounded-full bg-white text-[#FF2B0B] flex items-center justify-center shrink-0 shadow-xs">
+                    <span className="w-10 h-10 rounded-full bg-white text-[#5E0B15] flex items-center justify-center shrink-0 shadow-xs">
                       <ActiveProtocolIcon className="w-5 h-5" />
                     </span>
                     <div className="min-w-0">
@@ -798,16 +798,16 @@ export function HomeClient({
                 </div>
 
                 <div className="p-4 sm:p-5 space-y-4">
-                  <div className="flex items-center justify-between text-xs bg-white rounded-xl px-3 py-2 border border-[#FF2B0B]/15">
-                    <span className="font-semibold text-[#666666]">
+                  <div className="flex items-center justify-between text-xs bg-white rounded-xl px-3 py-2 border border-[#5E0B15]/15">
+                    <span className="font-semibold text-[#664941]">
                       Inspection Cycle:
                     </span>
-                    <span className="font-bold text-[#FF2B0B]">
+                    <span className="font-bold text-[#5E0B15]">
                       {activeProtocol.frequency}
                     </span>
                   </div>
 
-                  <p className="text-sm text-[#292929] leading-relaxed">
+                  <p className="text-sm text-[#3D050C] leading-relaxed">
                     {activeProtocol.summary}
                   </p>
 
@@ -815,9 +815,9 @@ export function HomeClient({
                     {activeProtocol.checklist.map((point) => (
                       <li
                         key={point}
-                        className="flex items-start gap-2 text-xs sm:text-sm text-[#292929] bg-white rounded-xl px-3 py-2 border border-[#FF2B0B]/15"
+                        className="flex items-start gap-2 text-xs sm:text-sm text-[#3D050C] bg-white rounded-xl px-3 py-2 border border-[#5E0B15]/15"
                       >
-                        <CheckCircle2 className="w-4 h-4 text-[#FF2B0B] shrink-0 mt-0.5" />
+                        <CheckCircle2 className="w-4 h-4 text-[#5E0B15] shrink-0 mt-0.5" />
                         <span className="font-medium">{point}</span>
                       </li>
                     ))}
@@ -828,17 +828,17 @@ export function HomeClient({
 
             {/* Right: Hygiene Overview & Interactive Pillar Selectors */}
             <div className="lg:col-span-7 space-y-4">
-              <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#FFF8F5] border border-[#FF2B0B]/25 text-[#FF2B0B] text-xs font-bold">
+              <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#FDF7EC] border border-[#5E0B15]/25 text-[#5E0B15] text-xs font-bold">
                 <ShieldCheck className="w-4 h-4" />
                 <span>Certified Kitchen Hygiene &amp; Food Safety</span>
               </div>
 
-              <h2 className="heading-section font-display font-bold text-[#292929]">
+              <h2 className="heading-section font-display font-bold text-[#3D050C]">
                 Uncompromised{" "}
-                <span className="text-[#FF2B0B]">Hygiene Standards</span>
+                <span className="text-[#5E0B15]">Hygiene Standards</span>
               </h2>
 
-              <p className="text-sm sm:text-base text-[#666666] leading-relaxed">
+              <p className="text-sm sm:text-base text-[#664941] leading-relaxed">
                 Select any safety pillar below to inspect how Navya Grand
                 maintains a sanitized, temperature-controlled kitchen using
                 RO-purified water, fresh spices, and tamper-evident packaging.
@@ -855,15 +855,15 @@ export function HomeClient({
                       onClick={() => setActiveHygieneIdx(idx)}
                       className={`text-left flex items-start gap-3 p-3.5 rounded-2xl border transition-all cursor-pointer ${
                         isActive
-                          ? "bg-[#FF2B0B] text-white border-[#FF2B0B] shadow-md"
-                          : "bg-[#FFF8F5] text-[#292929] border-[#FF2B0B]/20 hover:border-[#FF2B0B]"
+                          ? "bg-[#5E0B15] text-white border-[#5E0B15] shadow-md"
+                          : "bg-[#FDF7EC] text-[#3D050C] border-[#5E0B15]/20 hover:border-[#5E0B15]"
                       }`}
                     >
                       <span
                         className={`w-9 h-9 rounded-full flex items-center justify-center shrink-0 ${
                           isActive
-                            ? "bg-white text-[#FF2B0B]"
-                            : "bg-[#FF2B0B] text-white"
+                            ? "bg-white text-[#5E0B15]"
+                            : "bg-[#5E0B15] text-white"
                         }`}
                       >
                         <Icon className="w-4 h-4" />
@@ -871,14 +871,14 @@ export function HomeClient({
                       <div>
                         <h3
                           className={`text-xs sm:text-sm font-bold ${
-                            isActive ? "text-white" : "text-[#292929]"
+                            isActive ? "text-white" : "text-[#3D050C]"
                           }`}
                         >
                           {pillar.title}
                         </h3>
                         <p
                           className={`text-xs mt-0.5 leading-snug ${
-                            isActive ? "text-white/90" : "text-[#666666]"
+                            isActive ? "text-white/90" : "text-[#664941]"
                           }`}
                         >
                           {pillar.frequency}
@@ -893,7 +893,7 @@ export function HomeClient({
                 <Link
                   href="/hygiene-standards"
                   prefetch={true}
-                  className="btn-primary inline-flex items-center gap-2 px-6 py-2.5 rounded-full text-sm font-bold text-white"
+                  className="btn-maroon inline-flex items-center gap-2 px-6 py-2.5 rounded-full text-sm font-bold text-white"
                 >
                   <span>View Full Hygiene Standards</span>
                   <ArrowRight className="w-4 h-4" />
@@ -901,7 +901,7 @@ export function HomeClient({
                 <Link
                   href="/order-now"
                   prefetch={true}
-                  className="btn-secondary inline-flex items-center gap-2 px-5 py-2.5 rounded-full text-sm font-bold"
+                  className="btn-gold inline-flex items-center gap-2 px-5 py-2.5 rounded-full text-sm font-bold"
                 >
                   <span>Order with Confidence</span>
                 </Link>
@@ -916,13 +916,13 @@ export function HomeClient({
         <div className="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8">
           <div className="text-center mb-8">
             <div className="flex items-center justify-center gap-3">
-              <span className="hidden sm:block w-16 md:w-28 h-[2px] bg-gradient-to-r from-transparent to-[#FF2B0B]" />
-              <h2 className="heading-section font-display font-bold text-[#292929]">
+              <span className="hidden sm:block w-16 md:w-28 h-[2px] bg-gradient-to-r from-transparent to-[#5E0B15]" />
+              <h2 className="heading-section font-display font-bold text-[#3D050C]">
                 What Our Customers Say
               </h2>
-              <span className="hidden sm:block w-16 md:w-28 h-[2px] bg-gradient-to-l from-transparent to-[#FF2B0B]" />
+              <span className="hidden sm:block w-16 md:w-28 h-[2px] bg-gradient-to-l from-transparent to-[#5E0B15]" />
             </div>
-            <p className="text-xs text-[#666666] mt-1">
+            <p className="text-xs text-[#664941] mt-1">
               Sample guest feedback highlights from Navya Grand patrons
             </p>
           </div>
@@ -935,29 +935,29 @@ export function HomeClient({
                 return (
                   <article
                     key={`${item.id}-${offset}`}
-                    className={`bg-white rounded-2xl border border-[#FF2B0B]/20 p-5 shadow-xs flex flex-col justify-between gap-4 ${
+                    className={`bg-white rounded-2xl border border-[#5E0B15]/20 p-5 shadow-xs flex flex-col justify-between gap-4 ${
                       offset > 0 ? "hidden md:flex" : "flex"
                     }`}
                   >
-                    <p className="text-sm text-[#292929] italic leading-relaxed">
+                    <p className="text-sm text-[#3D050C] italic leading-relaxed">
                       &ldquo;{item.quote}&rdquo;
                     </p>
-                    <div className="flex items-center justify-between pt-3 border-t border-[#FF2B0B]/15">
+                    <div className="flex items-center justify-between pt-3 border-t border-[#5E0B15]/15">
                       <div className="flex items-center gap-2.5">
-                        <div className="w-10 h-10 rounded-full bg-[#FF2B0B] text-white font-display font-bold flex items-center justify-center shrink-0">
+                        <div className="w-10 h-10 rounded-full bg-[#5E0B15] text-white font-display font-bold flex items-center justify-center shrink-0">
                           {item.name.charAt(0)}
                         </div>
                         <div>
-                          <p className="text-sm font-bold text-[#292929]">
+                          <p className="text-sm font-bold text-[#3D050C]">
                             {item.name}
                           </p>
-                          <p className="text-[11px] text-[#666666]">
+                          <p className="text-[11px] text-[#664941]">
                             {item.role}
                           </p>
                         </div>
                       </div>
                       <div
-                        className="flex items-center gap-0.5 text-[#FF4A00]"
+                        className="flex items-center gap-0.5 text-[#D4A143]"
                         aria-label={`${item.rating} out of 5 stars`}
                       >
                         {Array.from({ length: item.rating }).map((_, i) => (
@@ -981,7 +981,7 @@ export function HomeClient({
                     )
                   }
                   aria-label="Previous testimonial"
-                  className="w-9 h-9 rounded-full bg-white border border-[#FF2B0B]/30 text-[#FF2B0B] hover:bg-[#FFEFEA] flex items-center justify-center cursor-pointer transition-colors shadow-xs"
+                  className="w-9 h-9 rounded-full bg-white border border-[#5E0B15]/30 text-[#5E0B15] hover:bg-[#F6EAD4] flex items-center justify-center cursor-pointer transition-colors shadow-xs"
                 >
                   <ChevronLeft className="w-4 h-4" />
                 </button>
@@ -994,8 +994,8 @@ export function HomeClient({
                       aria-label={`View review ${idx + 1}`}
                       className={`h-2 rounded-full transition-all cursor-pointer ${
                         idx === testimonialIdx
-                          ? "w-6 bg-[#FF2B0B]"
-                          : "w-2 bg-[#FF2B0B]/30"
+                          ? "w-6 bg-[#5E0B15]"
+                          : "w-2 bg-[#5E0B15]/30"
                       }`}
                     />
                   ))}
@@ -1008,7 +1008,7 @@ export function HomeClient({
                     )
                   }
                   aria-label="Next testimonial"
-                  className="w-9 h-9 rounded-full bg-white border border-[#FF2B0B]/30 text-[#FF2B0B] hover:bg-[#FFEFEA] flex items-center justify-center cursor-pointer transition-colors shadow-xs"
+                  className="w-9 h-9 rounded-full bg-white border border-[#5E0B15]/30 text-[#5E0B15] hover:bg-[#F6EAD4] flex items-center justify-center cursor-pointer transition-colors shadow-xs"
                 >
                   <ChevronRight className="w-4 h-4" />
                 </button>

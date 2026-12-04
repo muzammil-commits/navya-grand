@@ -64,7 +64,7 @@ export function ContactFormClient() {
 
       <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
         <div>
-          <label className="block text-xs font-semibold uppercase tracking-wider text-[#292929] mb-1">
+          <label className="block text-xs font-semibold uppercase tracking-wider text-[#5E0B15] mb-1">
             Your Name *
           </label>
           <input
@@ -73,11 +73,11 @@ export function ContactFormClient() {
             value={name}
             onChange={(e) => setName(e.target.value)}
             placeholder="Full name"
-            className="w-full px-3.5 py-2.5 rounded-xl bg-[#FFF8F5] border border-[#FF2B0B]/30 text-base sm:text-sm text-[#292929] focus:outline-none focus:ring-2 focus:ring-[#FF2B0B]"
+            className="w-full px-3.5 py-2.5 rounded-xl bg-[#FDF7EC] border border-[#D4A143]/45 text-base sm:text-sm text-[#2B1410]"
           />
         </div>
         <div>
-          <label className="block text-xs font-semibold uppercase tracking-wider text-[#292929] mb-1">
+          <label className="block text-xs font-semibold uppercase tracking-wider text-[#5E0B15] mb-1">
             Mobile Number *
           </label>
           <input
@@ -86,14 +86,14 @@ export function ContactFormClient() {
             value={phone}
             onChange={(e) => setPhone(e.target.value)}
             placeholder="+91 9876543210"
-            className="w-full px-3.5 py-2.5 rounded-xl bg-[#FFF8F5] border border-[#FF2B0B]/30 text-base sm:text-sm text-[#292929] focus:outline-none focus:ring-2 focus:ring-[#FF2B0B]"
+            className="w-full px-3.5 py-2.5 rounded-xl bg-[#FDF7EC] border border-[#D4A143]/45 text-base sm:text-sm text-[#2B1410]"
           />
         </div>
       </div>
 
       <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
         <div>
-          <label className="block text-xs font-semibold uppercase tracking-wider text-[#292929] mb-1">
+          <label className="block text-xs font-semibold uppercase tracking-wider text-[#5E0B15] mb-1">
             Email (Optional)
           </label>
           <input
@@ -101,11 +101,11 @@ export function ContactFormClient() {
             value={email}
             onChange={(e) => setEmail(e.target.value)}
             placeholder="you@example.com"
-            className="w-full px-3.5 py-2.5 rounded-xl bg-[#FFF8F5] border border-[#FF2B0B]/30 text-base sm:text-sm text-[#292929] focus:outline-none focus:ring-2 focus:ring-[#FF2B0B]"
+            className="w-full px-3.5 py-2.5 rounded-xl bg-[#FDF7EC] border border-[#D4A143]/45 text-base sm:text-sm text-[#2B1410]"
           />
         </div>
         <div>
-          <label className="block text-xs font-semibold uppercase tracking-wider text-[#292929] mb-1">
+          <label className="block text-xs font-semibold uppercase tracking-wider text-[#5E0B15] mb-1">
             Subject
           </label>
           <input
@@ -113,13 +113,13 @@ export function ContactFormClient() {
             value={subject}
             onChange={(e) => setSubject(e.target.value)}
             placeholder="Dining, Catering, Feedback..."
-            className="w-full px-3.5 py-2.5 rounded-xl bg-[#FFF8F5] border border-[#FF2B0B]/30 text-base sm:text-sm text-[#292929] focus:outline-none focus:ring-2 focus:ring-[#FF2B0B]"
+            className="w-full px-3.5 py-2.5 rounded-xl bg-[#FDF7EC] border border-[#D4A143]/45 text-base sm:text-sm text-[#2B1410]"
           />
         </div>
       </div>
 
       <div>
-        <label className="block text-xs font-semibold uppercase tracking-wider text-[#292929] mb-1">
+        <label className="block text-xs font-semibold uppercase tracking-wider text-[#5E0B15] mb-1">
           Message *
         </label>
         <textarea
@@ -128,22 +128,23 @@ export function ContactFormClient() {
           value={message}
           onChange={(e) => setMessage(e.target.value)}
           placeholder="How can our hospitality team help you?"
-          className="w-full px-3.5 py-2.5 rounded-xl bg-[#FFF8F5] border border-[#FF2B0B]/30 text-base sm:text-sm text-[#292929] focus:outline-none focus:ring-2 focus:ring-[#FF2B0B]"
+          className="w-full px-3.5 py-2.5 rounded-xl bg-[#FDF7EC] border border-[#D4A143]/45 text-base sm:text-sm text-[#2B1410]"
         />
       </div>
 
       <button
         type="submit"
         disabled={submitting}
-        className="btn-primary px-6 py-3 rounded-full text-sm font-semibold inline-flex items-center gap-2 cursor-pointer text-white"
+        className="btn-maroon px-6 py-3 rounded-full text-sm font-semibold inline-flex items-center gap-2 cursor-pointer"
       >
         {submitting ? (
           <Loader2 className="w-4 h-4 animate-spin" />
         ) : (
-          <Send className="w-4 h-4 text-white" />
+          <Send className="w-4 h-4 text-[#ECC572]" />
         )}
         <span>Send Message</span>
       </button>
     </form>
   );
 }
+

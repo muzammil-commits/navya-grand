@@ -108,7 +108,7 @@ export function TableBookingForm({
             setEmail("");
             setSpecialRequests("");
           }}
-          className="btn-primary px-5 py-2 rounded-full text-sm font-semibold cursor-pointer text-white"
+          className="btn-maroon px-5 py-2 rounded-full text-sm font-semibold cursor-pointer"
         >
           Make Another Request
         </button>
@@ -130,7 +130,7 @@ export function TableBookingForm({
 
       <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
         <div>
-          <label className="block text-xs font-semibold uppercase tracking-wider text-[#292929] mb-1">
+          <label className="block text-xs font-semibold uppercase tracking-wider text-[#5E0B15] mb-1">
             Full Name *
           </label>
           <input
@@ -139,11 +139,11 @@ export function TableBookingForm({
             value={customerName}
             onChange={(e) => setCustomerName(e.target.value)}
             placeholder="Your full name"
-            className="w-full px-3.5 py-2.5 rounded-xl bg-white border border-[#FF2B0B]/30 text-base sm:text-sm text-[#292929] focus:outline-none focus:ring-2 focus:ring-[#FF2B0B]"
+            className="w-full px-3.5 py-2.5 rounded-xl bg-white border border-[#D4A143]/50 text-base sm:text-sm text-[#2B1410] focus:outline-none focus:ring-2 focus:ring-[#6B0F1A]"
           />
         </div>
         <div>
-          <label className="block text-xs font-semibold uppercase tracking-wider text-[#292929] mb-1">
+          <label className="block text-xs font-semibold uppercase tracking-wider text-[#5E0B15] mb-1">
             Mobile Number *
           </label>
           <input
@@ -152,14 +152,14 @@ export function TableBookingForm({
             value={phone}
             onChange={(e) => setPhone(e.target.value)}
             placeholder="+91 9876543210"
-            className="w-full px-3.5 py-2.5 rounded-xl bg-white border border-[#FF2B0B]/30 text-base sm:text-sm text-[#292929] focus:outline-none focus:ring-2 focus:ring-[#FF2B0B]"
+            className="w-full px-3.5 py-2.5 rounded-xl bg-white border border-[#D4A143]/50 text-base sm:text-sm text-[#2B1410] focus:outline-none focus:ring-2 focus:ring-[#6B0F1A]"
           />
         </div>
       </div>
 
       <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
         <div>
-          <label className="block text-xs font-semibold uppercase tracking-wider text-[#292929] mb-1">
+          <label className="block text-xs font-semibold uppercase tracking-wider text-[#5E0B15] mb-1">
             Date *
           </label>
           <input
@@ -168,17 +168,17 @@ export function TableBookingForm({
             min={getTodayIso()}
             value={reservationDate}
             onChange={(e) => setReservationDate(e.target.value)}
-            className="w-full px-3.5 py-2.5 rounded-xl bg-white border border-[#FF2B0B]/30 text-base sm:text-sm text-[#292929] focus:outline-none focus:ring-2 focus:ring-[#FF2B0B]"
+            className="w-full px-3.5 py-2.5 rounded-xl bg-white border border-[#D4A143]/50 text-base sm:text-sm text-[#2B1410] focus:outline-none focus:ring-2 focus:ring-[#6B0F1A]"
           />
         </div>
         <div>
-          <label className="block text-xs font-semibold uppercase tracking-wider text-[#292929] mb-1">
+          <label className="block text-xs font-semibold uppercase tracking-wider text-[#5E0B15] mb-1">
             Preferred Time *
           </label>
           <select
             value={reservationTime}
             onChange={(e) => setReservationTime(e.target.value)}
-            className="w-full px-3.5 py-2.5 rounded-xl bg-white border border-[#FF2B0B]/30 text-base sm:text-sm text-[#292929] focus:outline-none focus:ring-2 focus:ring-[#FF2B0B]"
+            className="w-full px-3.5 py-2.5 rounded-xl bg-white border border-[#D4A143]/50 text-base sm:text-sm text-[#2B1410] focus:outline-none focus:ring-2 focus:ring-[#6B0F1A]"
           >
             {TIME_SLOTS.map((slot) => (
               <option key={slot} value={slot}>
@@ -188,7 +188,7 @@ export function TableBookingForm({
           </select>
         </div>
         <div>
-          <label className="block text-xs font-semibold uppercase tracking-wider text-[#292929] mb-1">
+          <label className="block text-xs font-semibold uppercase tracking-wider text-[#5E0B15] mb-1">
             Guests (1–40) *
           </label>
           <input
@@ -198,13 +198,13 @@ export function TableBookingForm({
             max={40}
             value={guestCount}
             onChange={(e) => setGuestCount(Number(e.target.value))}
-            className="w-full px-3.5 py-2.5 rounded-xl bg-white border border-[#FF2B0B]/30 text-base sm:text-sm text-[#292929] focus:outline-none focus:ring-2 focus:ring-[#FF2B0B]"
+            className="w-full px-3.5 py-2.5 rounded-xl bg-white border border-[#D4A143]/50 text-base sm:text-sm text-[#2B1410] focus:outline-none focus:ring-2 focus:ring-[#6B0F1A]"
           />
         </div>
       </div>
 
       <div>
-        <label className="block text-xs font-semibold uppercase tracking-wider text-[#292929] mb-1">
+        <label className="block text-xs font-semibold uppercase tracking-wider text-[#5E0B15] mb-1">
           Email (Optional)
         </label>
         <input
@@ -212,12 +212,12 @@ export function TableBookingForm({
           value={email}
           onChange={(e) => setEmail(e.target.value)}
           placeholder="you@example.com"
-          className="w-full px-3.5 py-2.5 rounded-xl bg-white border border-[#FF2B0B]/30 text-base sm:text-sm text-[#292929] focus:outline-none focus:ring-2 focus:ring-[#FF2B0B]"
+          className="w-full px-3.5 py-2.5 rounded-xl bg-white border border-[#D4A143]/50 text-base sm:text-sm text-[#2B1410] focus:outline-none focus:ring-2 focus:ring-[#6B0F1A]"
         />
       </div>
 
       <div>
-        <label className="block text-xs font-semibold uppercase tracking-wider text-[#292929] mb-1">
+        <label className="block text-xs font-semibold uppercase tracking-wider text-[#5E0B15] mb-1">
           Special Requests
         </label>
         <textarea
@@ -225,11 +225,11 @@ export function TableBookingForm({
           value={specialRequests}
           onChange={(e) => setSpecialRequests(e.target.value)}
           placeholder="Birthday table setup, high chair, family booth preference..."
-          className="w-full px-3.5 py-2.5 rounded-xl bg-white border border-[#FF2B0B]/30 text-base sm:text-sm text-[#292929] focus:outline-none focus:ring-2 focus:ring-[#FF2B0B]"
+          className="w-full px-3.5 py-2.5 rounded-xl bg-white border border-[#D4A143]/50 text-base sm:text-sm text-[#2B1410] focus:outline-none focus:ring-2 focus:ring-[#6B0F1A]"
         />
       </div>
 
-      <p className="text-xs text-[#666666]">
+      <p className="text-xs text-[#664941]">
         Note: Submitting this form sends a reservation request. Table
         availability is confirmed by our hospitality desk via call.
       </p>
@@ -237,7 +237,7 @@ export function TableBookingForm({
       <button
         type="submit"
         disabled={submitting}
-        className="btn-primary w-full py-3 px-6 rounded-full text-sm font-semibold inline-flex items-center justify-center gap-2 disabled:opacity-60 cursor-pointer text-white"
+        className="btn-maroon w-full py-3 px-6 rounded-full text-sm font-semibold inline-flex items-center justify-center gap-2 disabled:opacity-60 cursor-pointer"
       >
         {submitting ? (
           <>
@@ -246,7 +246,7 @@ export function TableBookingForm({
           </>
         ) : (
           <>
-            <Calendar className="w-4 h-4 text-white" />
+            <Calendar className="w-4 h-4 text-[#ECC572]" />
             <span>Request Table Reservation</span>
           </>
         )}
@@ -333,7 +333,7 @@ export function BanquetEnquiryForm({
             setRequirements("");
             setMessage("");
           }}
-          className="btn-primary px-5 py-2 rounded-full text-sm font-semibold cursor-pointer text-white"
+          className="btn-maroon px-5 py-2 rounded-full text-sm font-semibold cursor-pointer"
         >
           Submit Another Enquiry
         </button>
@@ -355,7 +355,7 @@ export function BanquetEnquiryForm({
 
       <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
         <div>
-          <label className="block text-xs font-semibold uppercase tracking-wider text-[#292929] mb-1">
+          <label className="block text-xs font-semibold uppercase tracking-wider text-[#5E0B15] mb-1">
             Contact Name *
           </label>
           <input
@@ -364,11 +364,11 @@ export function BanquetEnquiryForm({
             value={customerName}
             onChange={(e) => setCustomerName(e.target.value)}
             placeholder="Your full name"
-            className="w-full px-3.5 py-2.5 rounded-xl bg-white border border-[#FF2B0B]/30 text-base sm:text-sm text-[#292929] focus:outline-none focus:ring-2 focus:ring-[#FF2B0B]"
+            className="w-full px-3.5 py-2.5 rounded-xl bg-white border border-[#D4A143]/50 text-base sm:text-sm text-[#2B1410] focus:outline-none focus:ring-2 focus:ring-[#6B0F1A]"
           />
         </div>
         <div>
-          <label className="block text-xs font-semibold uppercase tracking-wider text-[#292929] mb-1">
+          <label className="block text-xs font-semibold uppercase tracking-wider text-[#5E0B15] mb-1">
             Mobile Number *
           </label>
           <input
@@ -377,20 +377,20 @@ export function BanquetEnquiryForm({
             value={phone}
             onChange={(e) => setPhone(e.target.value)}
             placeholder="+91 9876543210"
-            className="w-full px-3.5 py-2.5 rounded-xl bg-white border border-[#FF2B0B]/30 text-base sm:text-sm text-[#292929] focus:outline-none focus:ring-2 focus:ring-[#FF2B0B]"
+            className="w-full px-3.5 py-2.5 rounded-xl bg-white border border-[#D4A143]/50 text-base sm:text-sm text-[#2B1410] focus:outline-none focus:ring-2 focus:ring-[#6B0F1A]"
           />
         </div>
       </div>
 
       <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
         <div>
-          <label className="block text-xs font-semibold uppercase tracking-wider text-[#292929] mb-1">
+          <label className="block text-xs font-semibold uppercase tracking-wider text-[#5E0B15] mb-1">
             Event Type *
           </label>
           <select
             value={eventType}
             onChange={(e) => setEventType(e.target.value)}
-            className="w-full px-3.5 py-2.5 rounded-xl bg-white border border-[#FF2B0B]/30 text-base sm:text-sm text-[#292929] focus:outline-none focus:ring-2 focus:ring-[#FF2B0B]"
+            className="w-full px-3.5 py-2.5 rounded-xl bg-white border border-[#D4A143]/50 text-base sm:text-sm text-[#2B1410] focus:outline-none focus:ring-2 focus:ring-[#6B0F1A]"
           >
             {EVENT_TYPES.map((ev) => (
               <option key={ev} value={ev}>
@@ -400,7 +400,7 @@ export function BanquetEnquiryForm({
           </select>
         </div>
         <div>
-          <label className="block text-xs font-semibold uppercase tracking-wider text-[#292929] mb-1">
+          <label className="block text-xs font-semibold uppercase tracking-wider text-[#5E0B15] mb-1">
             Event Date *
           </label>
           <input
@@ -409,11 +409,11 @@ export function BanquetEnquiryForm({
             min={getTodayIso()}
             value={eventDate}
             onChange={(e) => setEventDate(e.target.value)}
-            className="w-full px-3.5 py-2.5 rounded-xl bg-white border border-[#FF2B0B]/30 text-base sm:text-sm text-[#292929] focus:outline-none focus:ring-2 focus:ring-[#FF2B0B]"
+            className="w-full px-3.5 py-2.5 rounded-xl bg-white border border-[#D4A143]/50 text-base sm:text-sm text-[#2B1410] focus:outline-none focus:ring-2 focus:ring-[#6B0F1A]"
           />
         </div>
         <div>
-          <label className="block text-xs font-semibold uppercase tracking-wider text-[#292929] mb-1">
+          <label className="block text-xs font-semibold uppercase tracking-wider text-[#5E0B15] mb-1">
             Expected Guests *
           </label>
           <input
@@ -423,14 +423,14 @@ export function BanquetEnquiryForm({
             max={2000}
             value={guestCount}
             onChange={(e) => setGuestCount(Number(e.target.value))}
-            className="w-full px-3.5 py-2.5 rounded-xl bg-white border border-[#FF2B0B]/30 text-base sm:text-sm text-[#292929] focus:outline-none focus:ring-2 focus:ring-[#FF2B0B]"
+            className="w-full px-3.5 py-2.5 rounded-xl bg-white border border-[#D4A143]/50 text-base sm:text-sm text-[#2B1410] focus:outline-none focus:ring-2 focus:ring-[#6B0F1A]"
           />
         </div>
       </div>
 
       <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
         <div>
-          <label className="block text-xs font-semibold uppercase tracking-wider text-[#292929] mb-1">
+          <label className="block text-xs font-semibold uppercase tracking-wider text-[#5E0B15] mb-1">
             Email (Optional)
           </label>
           <input
@@ -438,11 +438,11 @@ export function BanquetEnquiryForm({
             value={email}
             onChange={(e) => setEmail(e.target.value)}
             placeholder="you@example.com"
-            className="w-full px-3.5 py-2.5 rounded-xl bg-white border border-[#FF2B0B]/30 text-base sm:text-sm text-[#292929] focus:outline-none focus:ring-2 focus:ring-[#FF2B0B]"
+            className="w-full px-3.5 py-2.5 rounded-xl bg-white border border-[#D4A143]/50 text-base sm:text-sm text-[#2B1410] focus:outline-none focus:ring-2 focus:ring-[#6B0F1A]"
           />
         </div>
         <div>
-          <label className="block text-xs font-semibold uppercase tracking-wider text-[#292929] mb-1">
+          <label className="block text-xs font-semibold uppercase tracking-wider text-[#5E0B15] mb-1">
             Catering / Setup Requirements
           </label>
           <input
@@ -450,13 +450,13 @@ export function BanquetEnquiryForm({
             value={requirements}
             onChange={(e) => setRequirements(e.target.value)}
             placeholder="Veg/Non-Veg Buffet, Stage Decor, AV..."
-            className="w-full px-3.5 py-2.5 rounded-xl bg-white border border-[#FF2B0B]/30 text-base sm:text-sm text-[#292929] focus:outline-none focus:ring-2 focus:ring-[#FF2B0B]"
+            className="w-full px-3.5 py-2.5 rounded-xl bg-white border border-[#D4A143]/50 text-base sm:text-sm text-[#2B1410] focus:outline-none focus:ring-2 focus:ring-[#6B0F1A]"
           />
         </div>
       </div>
 
       <div>
-        <label className="block text-xs font-semibold uppercase tracking-wider text-[#292929] mb-1">
+        <label className="block text-xs font-semibold uppercase tracking-wider text-[#5E0B15] mb-1">
           Additional Notes
         </label>
         <textarea
@@ -464,11 +464,11 @@ export function BanquetEnquiryForm({
           value={message}
           onChange={(e) => setMessage(e.target.value)}
           placeholder="Tell us about your event schedule, preferred time slot (morning/evening), or menu preferences..."
-          className="w-full px-3.5 py-2.5 rounded-xl bg-white border border-[#FF2B0B]/30 text-base sm:text-sm text-[#292929] focus:outline-none focus:ring-2 focus:ring-[#FF2B0B]"
+          className="w-full px-3.5 py-2.5 rounded-xl bg-white border border-[#D4A143]/50 text-base sm:text-sm text-[#2B1410] focus:outline-none focus:ring-2 focus:ring-[#6B0F1A]"
         />
       </div>
 
-      <p className="text-xs text-[#666666]">
+      <p className="text-xs text-[#664941]">
         Hall availability and final quotes are confirmed by our Banquet Events
         Coordinator after reviewing your event date and requirements.
       </p>
@@ -476,7 +476,7 @@ export function BanquetEnquiryForm({
       <button
         type="submit"
         disabled={submitting}
-        className="btn-primary w-full py-3 px-6 rounded-full text-sm font-bold inline-flex items-center justify-center gap-2 disabled:opacity-60 cursor-pointer text-white"
+        className="btn-gold w-full py-3 px-6 rounded-full text-sm font-bold inline-flex items-center justify-center gap-2 disabled:opacity-60 cursor-pointer"
       >
         {submitting ? (
           <>
