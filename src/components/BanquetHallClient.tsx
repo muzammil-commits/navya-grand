@@ -175,7 +175,7 @@ export function BanquetHallClient() {
         onMouseLeave={() => setIsPaused(false)}
         aria-label="Banquet Hall Dynamic Showcase"
       >
-        {/* Background Slides with smooth fade */}
+        {/* Background Slides with smooth fade - Images Only */}
         {BANQUET_SLIDES.map((slide, idx) => (
           <div
             key={slide.image}
@@ -186,61 +186,10 @@ export function BanquetHallClient() {
             <img
               src={slide.image}
               alt={slide.title}
-              className="w-full h-full object-cover object-center filter brightness-90"
+              className="w-full h-full object-cover object-center"
             />
-            {/* Orange-Red Vignette & Gradient Overlays */}
-            <div className="absolute inset-0 bg-gradient-to-t from-black/85 via-black/50 to-transparent" />
-            <div className="absolute inset-0 bg-gradient-to-r from-black/90 via-[#C91D0B]/60 to-transparent" />
           </div>
         ))}
-
-        {/* Hero Content Overlay */}
-        <div className="relative z-20 max-w-7xl mx-auto px-4 sm:px-8 py-10 lg:py-16 w-full">
-          <div className="max-w-2xl space-y-4 sm:space-y-5">
-            <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#FF2B0B] border border-white/40 text-xs font-bold text-white shadow-md backdrop-blur-xs">
-              <Sparkles className="w-3.5 h-3.5" />
-              <span>Navya Grand Function Halls &amp; Banquets</span>
-            </div>
-
-            <h1 className="heading-hero font-display font-bold text-white leading-tight drop-shadow-md">
-              {BANQUET_SLIDES[currentSlide].title}
-            </h1>
-
-            <p className="text-base sm:text-lg text-white/95 max-w-xl leading-relaxed drop-shadow-xs">
-              {BANQUET_SLIDES[currentSlide].subtitle}
-            </p>
-
-            {/* Special Venue Offer Banner */}
-            <div className="p-3.5 sm:p-4 rounded-2xl bg-[#FF2B0B]/90 border border-white/40 backdrop-blur-md shadow-lg">
-              <p className="text-xs sm:text-sm font-semibold text-white flex items-center gap-2">
-                <Building className="w-4 h-4 shrink-0 text-white" />
-                <span>
-                  For booking venues we offer <strong className="underline">FREE venue</strong> when you have 50 or more guests!
-                </span>
-              </p>
-            </div>
-
-            {/* Action Buttons */}
-            <div className="pt-2 flex flex-wrap gap-3">
-              <button
-                type="button"
-                onClick={() => scrollToEnquire()}
-                className="btn-primary inline-flex items-center gap-2 px-6 py-3 rounded-full text-sm font-bold shadow-lg hover:shadow-xl transition-all cursor-pointer"
-              >
-                <span>Book Banquet Hall</span>
-                <ArrowRight className="w-4 h-4 text-white" />
-              </button>
-
-              <a
-                href="tel:+918500212200"
-                className="inline-flex items-center gap-2 px-5 py-3 rounded-full bg-white/20 hover:bg-white text-white hover:text-[#FF2B0B] border border-white/60 text-sm font-bold backdrop-blur-xs transition-all shadow-md"
-              >
-                <Phone className="w-4 h-4" />
-                <span>+91 8500212200</span>
-              </a>
-            </div>
-          </div>
-        </div>
 
         {/* Carousel Navigation Arrows */}
         <button

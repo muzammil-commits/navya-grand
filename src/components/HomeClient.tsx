@@ -98,6 +98,65 @@ const SPECIALS_MAP = [
   },
 ];
 
+const HYGIENE_PROTOCOLS = [
+  {
+    id: "sanitization",
+    icon: Sparkles,
+    title: "Daily Kitchen Sanitization",
+    badge: "Shift-Wise Audit",
+    frequency: "3x Daily (Morning, Lunch & Dinner)",
+    summary:
+      "Stainless-steel prep counters, cooking vessels, tandoor stations, and cutting boards are sanitized with food-safe solutions before and after every service shift.",
+    checklist: [
+      "Color-coded chopping boards for veg & non-veg",
+      "Food-grade stainless steel prep surfaces",
+      "Mandatory handwash & glove protocol every 30 mins",
+    ],
+  },
+  {
+    id: "water",
+    icon: Droplets,
+    title: "RO-Purified Cooking Water",
+    badge: "Multi-Stage RO",
+    frequency: "Continuous TDS Monitoring",
+    summary:
+      "Multi-stage RO-purified water is used exclusively across all curries, biryanis, ice preparation, beverages, and fresh vegetable washing.",
+    checklist: [
+      "100% RO water for rice, gravies & beverages",
+      "Triple-washed fresh vegetables & leafy greens",
+      "Regularly serviced commercial filtration unit",
+    ],
+  },
+  {
+    id: "storage",
+    icon: ThermometerSnowflake,
+    title: "Temperature-Controlled Storage",
+    badge: "Cold-Chain Safe",
+    frequency: "Checked Every 4 Hours",
+    summary:
+      "Fresh poultry, meats, seafood, dairy, and produce are stored in separate, temperature-monitored chillers to lock in natural freshness.",
+    checklist: [
+      "Dedicated veg, dairy & non-veg cold zones",
+      "Daily fresh sourcing with zero stale carryover",
+      "Hand-ground spices & monitored cooking oils",
+    ],
+  },
+  {
+    id: "packaging",
+    icon: PackageCheck,
+    title: "Tamper-Evident Packaging",
+    badge: "Sealed Dispatch",
+    frequency: "Every Delivery & Takeaway Order",
+    summary:
+      "Every online delivery and takeaway order is packed hot in clean, spill-resistant, BPA-free food-grade containers sealed before dispatch.",
+    checklist: [
+      "Leak-proof food-grade containers & cutlery",
+      "Tamper-evident safety seal at dispatch counter",
+      "Separate hot & cold item bagging",
+    ],
+  },
+] as const;
+
 export function HomeClient({
   siteContent,
   signatureProducts,
@@ -115,6 +174,9 @@ export function HomeClient({
   const [activeSlide, setActiveSlide] = useState(0);
   const [paused, setPaused] = useState(false);
   const [testimonialIdx, setTestimonialIdx] = useState(0);
+  const [activeHygieneIdx, setActiveHygieneIdx] = useState(0);
+  const activeProtocol = HYGIENE_PROTOCOLS[activeHygieneIdx];
+  const ActiveProtocolIcon = activeProtocol.icon;
 
   const slides = siteContent.heroSlides;
   const testimonials = siteContent.testimonials;
@@ -709,20 +771,62 @@ export function HomeClient({
         </div>
       </section>
 
-      {/* 6B. HYGIENE & KITCHEN SAFETY STANDARDS HIGHLIGHT */}
+      {/* 6B. HYGIENE & KITCHEN SAFETY STANDARDS HIGHLIGHT (CONTENT & INTERACTIVE LOGIC) */}
       <section className="py-8 sm:py-12">
         <div className="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8">
           <div className="bg-white rounded-3xl border border-[#FF2B0B]/25 shadow-lg p-5 sm:p-8 lg:p-10 grid grid-cols-1 lg:grid-cols-12 gap-7 items-center">
+            {/* Left: Interactive Live Hygiene Protocol Verification Card (No Image) */}
             <div className="lg:col-span-5">
               <div className="rounded-2xl overflow-hidden border border-[#FF2B0B]/25 bg-[#FFF8F5] shadow-sm">
-                <img
-                  src="/images/hygiene/hygiene-standards.png"
-                  alt="Navya Grand Official Kitchen Hygiene and Food Safety Standards"
-                  className="w-full h-auto max-h-[380px] object-contain mx-auto"
-                />
+                <div className="bg-gradient-to-r from-[#FF2B0B] via-[#F51F0A] to-[#C91D0B] text-white p-4 sm:p-5 flex items-center justify-between gap-3">
+                  <div className="flex items-center gap-3 min-w-0">
+                    <span className="w-10 h-10 rounded-full bg-white text-[#FF2B0B] flex items-center justify-center shrink-0 shadow-xs">
+                      <ActiveProtocolIcon className="w-5 h-5" />
+                    </span>
+                    <div className="min-w-0">
+                      <p className="text-[11px] uppercase tracking-wider font-bold text-white/90">
+                        {activeProtocol.badge}
+                      </p>
+                      <h3 className="font-display text-lg font-bold text-white truncate">
+                        {activeProtocol.title}
+                      </h3>
+                    </div>
+                  </div>
+                  <span className="px-2.5 py-1 rounded-full bg-white/20 text-[11px] font-bold text-white shrink-0">
+                    {activeHygieneIdx + 1} / {HYGIENE_PROTOCOLS.length}
+                  </span>
+                </div>
+
+                <div className="p-4 sm:p-5 space-y-4">
+                  <div className="flex items-center justify-between text-xs bg-white rounded-xl px-3 py-2 border border-[#FF2B0B]/15">
+                    <span className="font-semibold text-[#666666]">
+                      Inspection Cycle:
+                    </span>
+                    <span className="font-bold text-[#FF2B0B]">
+                      {activeProtocol.frequency}
+                    </span>
+                  </div>
+
+                  <p className="text-sm text-[#292929] leading-relaxed">
+                    {activeProtocol.summary}
+                  </p>
+
+                  <ul className="space-y-2">
+                    {activeProtocol.checklist.map((point) => (
+                      <li
+                        key={point}
+                        className="flex items-start gap-2 text-xs sm:text-sm text-[#292929] bg-white rounded-xl px-3 py-2 border border-[#FF2B0B]/15"
+                      >
+                        <CheckCircle2 className="w-4 h-4 text-[#FF2B0B] shrink-0 mt-0.5" />
+                        <span className="font-medium">{point}</span>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
               </div>
             </div>
 
+            {/* Right: Hygiene Overview & Interactive Pillar Selectors */}
             <div className="lg:col-span-7 space-y-4">
               <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#FFF8F5] border border-[#FF2B0B]/25 text-[#FF2B0B] text-xs font-bold">
                 <ShieldCheck className="w-4 h-4" />
@@ -735,52 +839,52 @@ export function HomeClient({
               </h2>
 
               <p className="text-sm sm:text-base text-[#666666] leading-relaxed">
-                Every dish at Navya Grand is prepared in a sanitized,
-                temperature-controlled kitchen using RO-purified water, freshly
-                ground spices, and tamper-evident food-grade packaging.
+                Select any safety pillar below to inspect how Navya Grand
+                maintains a sanitized, temperature-controlled kitchen using
+                RO-purified water, fresh spices, and tamper-evident packaging.
               </p>
 
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-1">
-                {[
-                  {
-                    icon: Sparkles,
-                    title: "Daily Kitchen Sanitization",
-                    desc: "Stainless-steel counters & vessels sanitized before every shift.",
-                  },
-                  {
-                    icon: Droplets,
-                    title: "RO-Purified Cooking Water",
-                    desc: "Multi-stage RO water used for cooking, washing & beverages.",
-                  },
-                  {
-                    icon: ThermometerSnowflake,
-                    title: "Temperature-Controlled Storage",
-                    desc: "Dedicated chillers preserve natural freshness of ingredients.",
-                  },
-                  {
-                    icon: PackageCheck,
-                    title: "Tamper-Evident Packaging",
-                    desc: "Clean, spill-resistant, food-grade containers sealed at dispatch.",
-                  },
-                ].map((pillar) => {
+                {HYGIENE_PROTOCOLS.map((pillar, idx) => {
                   const Icon = pillar.icon;
+                  const isActive = idx === activeHygieneIdx;
                   return (
-                    <div
-                      key={pillar.title}
-                      className="flex items-start gap-3 p-3 rounded-2xl bg-[#FFF8F5] border border-[#FF2B0B]/15"
+                    <button
+                      key={pillar.id}
+                      type="button"
+                      onClick={() => setActiveHygieneIdx(idx)}
+                      className={`text-left flex items-start gap-3 p-3.5 rounded-2xl border transition-all cursor-pointer ${
+                        isActive
+                          ? "bg-[#FF2B0B] text-white border-[#FF2B0B] shadow-md"
+                          : "bg-[#FFF8F5] text-[#292929] border-[#FF2B0B]/20 hover:border-[#FF2B0B]"
+                      }`}
                     >
-                      <span className="w-9 h-9 rounded-full bg-[#FF2B0B] text-white flex items-center justify-center shrink-0">
+                      <span
+                        className={`w-9 h-9 rounded-full flex items-center justify-center shrink-0 ${
+                          isActive
+                            ? "bg-white text-[#FF2B0B]"
+                            : "bg-[#FF2B0B] text-white"
+                        }`}
+                      >
                         <Icon className="w-4 h-4" />
                       </span>
                       <div>
-                        <h3 className="text-xs sm:text-sm font-bold text-[#292929]">
+                        <h3
+                          className={`text-xs sm:text-sm font-bold ${
+                            isActive ? "text-white" : "text-[#292929]"
+                          }`}
+                        >
                           {pillar.title}
                         </h3>
-                        <p className="text-xs text-[#666666] mt-0.5 leading-snug">
-                          {pillar.desc}
+                        <p
+                          className={`text-xs mt-0.5 leading-snug ${
+                            isActive ? "text-white/90" : "text-[#666666]"
+                          }`}
+                        >
+                          {pillar.frequency}
                         </p>
                       </div>
-                    </div>
+                    </button>
                   );
                 })}
               </div>
