@@ -13,9 +13,11 @@ import {
   CreditCard,
   ArrowRight,
   ShoppingBag,
+  MessageCircle,
 } from "lucide-react";
 import { useCart } from "@/context/CartContext";
 import type { ContactInfo, DeliveryConfig, Order, OrderType, PaymentMethod } from "@/lib/types";
+import { formatWhatsAppDisplayNumber, getOrderWhatsAppUrl } from "@/lib/whatsapp";
 import { VegBadge } from "./VegBadge";
 
 interface CheckoutClientProps {
@@ -96,6 +98,12 @@ export function CheckoutClient({ deliveryConfig, contact }: CheckoutClientProps)
       } else {
         setConfirmedOrder(data.order);
         clearCart();
+        const whatsappUrl = getOrderWhatsAppUrl(
+          data.order,
+          contact.whatsappNumber,
+          deliveryConfig.taxRatePercent
+        );
+        window.open(whatsappUrl, "_blank", "noopener,noreferrer");
       }
     } catch {
       setErrorMsg("Network error while creating your order. Please try again.");
@@ -105,6 +113,13 @@ export function CheckoutClient({ deliveryConfig, contact }: CheckoutClientProps)
   };
 
   if (confirmedOrder) {
+    const whatsappUrl = getOrderWhatsAppUrl(
+      confirmedOrder,
+      contact.whatsappNumber,
+      deliveryConfig.taxRatePercent
+    );
+    const whatsappDisplay = formatWhatsAppDisplayNumber(contact.whatsappNumber);
+
     return (
       <div className="max-w-3xl mx-auto px-3 sm:px-6 py-8 sm:py-12">
         <div className="bg-white/95 rounded-3xl border-2 border-[#D4A143]/60 shadow-xl p-6 sm:p-8 space-y-6">
@@ -122,6 +137,27 @@ export function CheckoutClient({ deliveryConfig, contact }: CheckoutClientProps)
                 {confirmedOrder.orderRef}
               </span>
             </p>
+          </div>
+
+          <div className="rounded-2xl bg-gradient-to-r from-[#4B0710] via-[#5E0B15] to-[#4B0710] text-[#F8EEDB] p-4 sm:p-5 border border-[#D4A143]/60 shadow-md flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+            <div className="space-y-1">
+              <p className="text-xs uppercase tracking-[0.16em] font-bold text-[#ECC572]">
+                WhatsApp Order Dispatch
+              </p>
+              <p className="text-sm text-white/95">
+                Your complete order with all selected items &amp; prices is
+                ready for Navya Grand WhatsApp ({whatsappDisplay}).
+              </p>
+            </div>
+            <a
+              href={whatsappUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="shrink-0 inline-flex items-center justify-center gap-2 px-5 py-3 rounded-full bg-emerald-600 hover:bg-emerald-500 text-white text-sm font-bold shadow-lg transition-colors"
+            >
+              <MessageCircle className="w-4 h-4" />
+              <span>Send on WhatsApp</span>
+            </a>
           </div>
 
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 bg-[#FDF7EC] rounded-2xl p-4 border border-[#D4A143]/35 text-sm">
@@ -181,12 +217,37 @@ export function CheckoutClient({ deliveryConfig, contact }: CheckoutClientProps)
                         ({item.variantLabel})
                       </span>
                     )}
+                    <p className="text-xs text-[#664941]">
+                      ₹{item.unitPrice} each
+                    </p>
                   </div>
                   <span className="font-semibold text-[#5E0B15]">
                     ₹{item.lineTotal}
                   </span>
                 </div>
               ))}
+              <div className="px-4 py-2.5 bg-[#FDF7EC]/60 space-y-1 text-xs text-[#664941]">
+                <div className="flex justify-between">
+                  <span>Subtotal</span>
+                  <span className="font-semibold text-[#3D050C]">
+                    ₹{confirmedOrder.subtotal}
+                  </span>
+                </div>
+                <div className="flex justify-between">
+                  <span>GST ({deliveryConfig.taxRatePercent}%)</span>
+                  <span className="font-semibold text-[#3D050C]">
+                    ₹{confirmedOrder.taxAmount}
+                  </span>
+                </div>
+                <div className="flex justify-between">
+                  <span>Delivery Charge</span>
+                  <span className="font-semibold text-[#3D050C]">
+                    {confirmedOrder.deliveryCharge === 0
+                      ? "Free"
+                      : `₹${confirmedOrder.deliveryCharge}`}
+                  </span>
+                </div>
+              </div>
               <div className="px-4 py-3 bg-[#FDF7EC] flex items-center justify-between font-bold text-[#5E0B15]">
                 <span>Total Payable</span>
                 <span className="text-lg">₹{confirmedOrder.totalAmount}</span>

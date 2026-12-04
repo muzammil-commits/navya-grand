@@ -725,7 +725,7 @@ export const INITIAL_SITE_CONTENT: SiteContent = {
     primaryPhone: "+91 8500212200",
     landline: "0863-2222100",
     email: "navyagrandguntur@gmail.com",
-    whatsappNumber: "918500212200",
+    whatsappNumber: "919154330011",
     openingHours: "Daily: 11:30 AM – 11:00 PM",
     mapEmbedUrl:
       "https://www.google.com/maps?q=Vidyanagar+Main+Road,+Guntur,+Andhra+Pradesh+522007&output=embed",
