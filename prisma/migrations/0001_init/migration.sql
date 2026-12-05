@@ -1,4 +1,4 @@
-﻿-- CreateTable
+-- CreateTable
 CREATE TABLE `SiteSetting` (
     `id` INTEGER NOT NULL AUTO_INCREMENT,
     `key` VARCHAR(100) NOT NULL,
