@@ -12,6 +12,9 @@ import {
   Award,
 } from "lucide-react";
 import { PageHeaderBanner } from "@/components/PageHeaderBanner";
+import { getPublishedHygiene } from "@/lib/cms";
+
+export const dynamic = "force-dynamic";
 
 export const metadata: Metadata = {
   title: "Hygiene Standards & Food Safety | Navya Grand Guntur",
@@ -58,7 +61,72 @@ const STANDARDS = [
   },
 ];
 
-export default function HygieneStandardsPage() {
+function getHygieneIcon(name: string) {
+  switch (name) {
+    case "shield":
+      return ShieldCheck;
+    case "thermometer":
+      return ThermometerSnowflake;
+    case "droplets":
+      return Droplets;
+    case "package":
+      return PackageCheck;
+    case "check":
+      return CheckCircle2;
+    default:
+      return Sparkles;
+  }
+}
+
+export default async function HygieneStandardsPage() {
+  const { standards: dbStandards, pillars: dbPillars } = await getPublishedHygiene();
+  const pillars =
+    dbPillars.length > 0
+      ? dbPillars.map((p) => ({
+          badge: p.badge,
+          title: p.title,
+          brand: p.brand,
+          description: p.description,
+          points: p.points,
+          icon: getHygieneIcon(p.iconName),
+        }))
+      : [
+          {
+            badge: "🇩🇪 German Precision",
+            title: "Culinary Excellence",
+            brand: "RATIONAL",
+            description:
+              "Our dishes are crafted using RO purified water and advanced cooking systems from Germany's world-renowned",
+            points: [
+              "100% RO Water used for all cooking & prep",
+              "Preserves maximum essential nutrients",
+              "Guarantees supreme hygienic preparation",
+            ],
+            icon: Sparkles,
+          },
+          {
+            badge: "🇮🇹 Italian Tech",
+            title: "100% RO Sanitized Cutlery",
+            brand: "IFB",
+            description:
+              "Every plate, spoon, and fork is sanitized at high temperatures using RO water and commercial dishwashing systems engineered and imported from Italy by",
+            points: [
+              "Dedicated RO water connection for dishwashing",
+              "Thermal disinfection for 100% germ-free cutlery",
+              "Zero water-stain, pristine dining experience",
+            ],
+            icon: Droplets,
+          },
+        ];
+
+  const standards =
+    dbStandards.length > 0
+      ? dbStandards.map((s) => ({
+          icon: getHygieneIcon(s.iconName),
+          title: s.title,
+          description: s.description,
+        }))
+      : STANDARDS;
   return (
     <div>
       <PageHeaderBanner
@@ -90,34 +158,7 @@ export default function HygieneStandardsPage() {
 
             {/* 2-Column Standards Grid (No Images) */}
             <div className="grid grid-cols-1 md:grid-cols-2 gap-6 sm:gap-8">
-              {[
-                {
-                  badge: "🇩🇪 German Precision",
-                  title: "Culinary Excellence",
-                  brand: "RATIONAL",
-                  description:
-                    "Our dishes are crafted using RO purified water and advanced cooking systems from Germany's world-renowned",
-                  points: [
-                    "100% RO Water used for all cooking & prep",
-                    "Preserves maximum essential nutrients",
-                    "Guarantees supreme hygienic preparation",
-                  ],
-                  icon: Sparkles,
-                },
-                {
-                  badge: "🇮🇹 Italian Tech",
-                  title: "100% RO Sanitized Cutlery",
-                  brand: "IFB",
-                  description:
-                    "Every plate, spoon, and fork is sanitized at high temperatures using RO water and commercial dishwashing systems engineered and imported from Italy by",
-                  points: [
-                    "Dedicated RO water connection for dishwashing",
-                    "Thermal disinfection for 100% germ-free cutlery",
-                    "Zero water-stain, pristine dining experience",
-                  ],
-                  icon: Droplets,
-                },
-              ].map((item, idx) => {
+              {pillars.map((item, idx) => {
                 const IconComponent = item.icon;
                 return (
                   <div
@@ -176,7 +217,7 @@ export default function HygieneStandardsPage() {
 
         {/* Standards Grid */}
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
-          {STANDARDS.map((item) => {
+          {standards.map((item) => {
             const Icon = item.icon;
             return (
               <article

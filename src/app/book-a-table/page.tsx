@@ -3,7 +3,7 @@ import type { Metadata } from "next";
 import { Clock, MapPin, Phone, CheckCircle2 } from "lucide-react";
 import { PageHeaderBanner } from "@/components/PageHeaderBanner";
 import { TableBookingForm } from "@/components/ReservationForms";
-import { getSiteContent } from "@/lib/db";
+import { getPublishedSiteContent } from "@/lib/cms";
 
 export const metadata: Metadata = {
   title: "Book a Table",
@@ -13,8 +13,8 @@ export const metadata: Metadata = {
 
 export const dynamic = "force-dynamic";
 
-export default function BookATablePage() {
-  const { contact } = getSiteContent();
+export default async function BookATablePage() {
+  const { contact } = await getPublishedSiteContent();
 
   return (
     <div>

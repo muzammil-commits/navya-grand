@@ -5,7 +5,7 @@ import { UIProvider } from "@/context/UIContext";
 import { SiteHeader } from "@/components/SiteHeader";
 import { SiteFooter } from "@/components/SiteFooter";
 import { GlobalPopups } from "@/components/GlobalPopups";
-import { getSiteContent } from "@/lib/db";
+import { getPublishedSiteContent } from "@/lib/cms";
 
 export const metadata: Metadata = {
   title: {
@@ -26,12 +26,12 @@ export const metadata: Metadata = {
 
 export const dynamic = "force-dynamic";
 
-export default function RootLayout({
+export default async function RootLayout({
   children,
 }: Readonly<{
   children: React.ReactNode;
 }>) {
-  const siteContent = getSiteContent();
+  const siteContent = await getPublishedSiteContent();
 
   return (
     <html lang="en">

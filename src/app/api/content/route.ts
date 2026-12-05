@@ -1,9 +1,11 @@
 import { NextResponse } from "next/server";
-import { getSiteContent } from "@/lib/db";
+import { getPublishedSiteContent } from "@/lib/cms";
+
+export const dynamic = "force-dynamic";
 
 export async function GET() {
   try {
-    const content = getSiteContent();
+    const content = await getPublishedSiteContent();
     return NextResponse.json(content);
   } catch (error) {
     console.error("GET /api/content error:", error);
@@ -13,4 +15,3 @@ export async function GET() {
     );
   }
 }
-

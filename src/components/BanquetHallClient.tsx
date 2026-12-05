@@ -18,6 +18,17 @@ import {
   UtensilsCrossed,
 } from "lucide-react";
 import { BanquetEnquiryForm } from "./ReservationForms";
+import type { BanquetPackageDTO } from "@/lib/cms";
+import type { ContactInfo } from "@/lib/types";
+
+interface BanquetHallClientProps {
+  initialPackages?: BanquetPackageDTO[];
+  initialSlides?: Array<{ image: string; title: string; subtitle: string }>;
+  initialMenuSheets?: Array<{ label: string; imageUrl: string }>;
+  freeVenueOffer?: string;
+  guestAdvisory?: string;
+  contact?: ContactInfo;
+}
 
 const BANQUET_SLIDES = [
   {
@@ -134,7 +145,39 @@ const BANQUET_PLANS = [
   },
 ];
 
-export function BanquetHallClient() {
+export function BanquetHallClient({
+  initialPackages,
+  initialSlides,
+  initialMenuSheets,
+  freeVenueOffer,
+  guestAdvisory,
+  contact,
+}: BanquetHallClientProps = {}) {
+  const slides =
+    initialSlides && initialSlides.length > 0 ? initialSlides : BANQUET_SLIDES;
+  const plans =
+    initialPackages && initialPackages.length > 0
+      ? initialPackages.map((p) => ({
+          id: p.slug,
+          title: p.title,
+          price: p.pricePerPlate,
+          priceLabel: p.priceLabel,
+          badge: p.badge,
+          highlight: p.isHighlighted,
+          image: p.imageUrl,
+          features: p.features,
+        }))
+      : BANQUET_PLANS;
+  const menuSheets =
+    initialMenuSheets && initialMenuSheets.length > 0
+      ? initialMenuSheets.map((m) => ({ label: m.label, img: m.imageUrl }))
+      : [
+          { label: "Standard Veg (₹500)", img: "/images/banquet/menu-standard-veg.jpg" },
+          { label: "Premium Veg (₹560)", img: "/images/banquet/menu-premium-veg.jpg" },
+          { label: "Non-Veg (₹800)", img: "/images/banquet/menu-non-veg.jpg" },
+          { label: "Banquets & Conferences", img: "/images/banquet/menu-banner.jpg" },
+        ];
+
   const [currentSlide, setCurrentSlide] = useState(0);
   const [isPaused, setIsPaused] = useState(false);
   const [activeMenuTab, setActiveMenuTab] = useState<number>(0);
@@ -144,18 +187,18 @@ export function BanquetHallClient() {
   useEffect(() => {
     if (isPaused) return;
     const interval = setInterval(() => {
-      setCurrentSlide((prev) => (prev + 1) % BANQUET_SLIDES.length);
+      setCurrentSlide((prev) => (prev + 1) % slides.length);
     }, 4500);
     return () => clearInterval(interval);
-  }, [isPaused]);
+  }, [isPaused, slides.length]);
 
   const nextSlide = () => {
-    setCurrentSlide((prev) => (prev + 1) % BANQUET_SLIDES.length);
+    setCurrentSlide((prev) => (prev + 1) % slides.length);
   };
 
   const prevSlide = () => {
     setCurrentSlide(
-      (prev) => (prev - 1 + BANQUET_SLIDES.length) % BANQUET_SLIDES.length
+      (prev) => (prev - 1 + slides.length) % slides.length
     );
   };
 
@@ -180,7 +223,7 @@ export function BanquetHallClient() {
           className="flex transition-transform duration-500 ease-out"
           style={{ transform: `translateX(-${currentSlide * 100}%)` }}
         >
-          {BANQUET_SLIDES.map((slide, idx) => (
+          {slides.map((slide, idx) => (
             <div
               key={slide.image}
               className="w-full shrink-0 aspect-[16/9] sm:aspect-[16/8.5] bg-[#FAF6F0]"
@@ -196,7 +239,7 @@ export function BanquetHallClient() {
         </div>
 
         {/* Left Arrow — Crisp Ivory & Maroon Button */}
-        {BANQUET_SLIDES.length > 1 && (
+        {slides.length > 1 && (
           <button
             type="button"
             onClick={prevSlide}
@@ -208,7 +251,7 @@ export function BanquetHallClient() {
         )}
 
         {/* Right Arrow — Crisp Ivory & Maroon Button */}
-        {BANQUET_SLIDES.length > 1 && (
+        {slides.length > 1 && (
           <button
             type="button"
             onClick={nextSlide}
@@ -220,9 +263,9 @@ export function BanquetHallClient() {
         )}
 
         {/* Clean Pagination Pills at Bottom */}
-        {BANQUET_SLIDES.length > 1 && (
+        {slides.length > 1 && (
           <div className="absolute bottom-4 left-1/2 -translate-x-1/2 z-10 flex items-center gap-2 px-3.5 py-2 rounded-full bg-white/90 backdrop-blur-sm border border-[#E6D8C3] shadow-sm">
-            {BANQUET_SLIDES.map((_, idx) => (
+            {slides.map((_, idx) => (
               <button
                 key={idx}
                 type="button"
@@ -276,7 +319,8 @@ export function BanquetHallClient() {
                 Special Free Venue Booking Offer
               </h3>
               <p className="text-sm text-[#664941]">
-                For booking venues we offer <strong>FREE venue</strong> when you have 50 or more guests. Offer the following 3 kinds of menu...
+                {freeVenueOffer ||
+                  "For booking venues we offer FREE venue when you have 50 or more guests. Offer the following 3 kinds of menu..."}
               </p>
             </div>
           </div>
@@ -305,7 +349,7 @@ export function BanquetHallClient() {
         </div>
 
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
-          {BANQUET_PLANS.map((plan) => (
+          {plans.map((plan) => (
             <div
               key={plan.id}
               className={`rounded-3xl p-5 sm:p-6 flex flex-col justify-between transition-all duration-300 shadow-sm hover:shadow-xl border-2 ${
@@ -385,12 +429,7 @@ export function BanquetHallClient() {
 
         {/* Tab Selector for Menus */}
         <div className="flex flex-wrap items-center justify-center gap-2 pb-2">
-          {[
-            { label: "Standard Veg (₹500)", img: "/images/banquet/menu-standard-veg.jpg" },
-            { label: "Premium Veg (₹560)", img: "/images/banquet/menu-premium-veg.jpg" },
-            { label: "Non-Veg (₹800)", img: "/images/banquet/menu-non-veg.jpg" },
-            { label: "Banquets & Conferences", img: "/images/banquet/menu-banner.jpg" },
-          ].map((tab, idx) => (
+          {menuSheets.map((tab, idx) => (
             <button
               key={tab.label}
               type="button"
@@ -410,24 +449,11 @@ export function BanquetHallClient() {
         <div
           className="relative rounded-2xl overflow-hidden border-2 border-[#5E0B15]/30 bg-black/5 shadow-xl max-w-3xl mx-auto cursor-pointer group"
           onClick={() => {
-            const tabs = [
-              "/images/banquet/menu-standard-veg.jpg",
-              "/images/banquet/menu-premium-veg.jpg",
-              "/images/banquet/menu-non-veg.jpg",
-              "/images/banquet/menu-banner.jpg",
-            ];
-            setLightboxImage(tabs[activeMenuTab]);
+            setLightboxImage(menuSheets[activeMenuTab]?.img || menuSheets[0]?.img || null);
           }}
         >
           <img
-            src={
-              [
-                "/images/banquet/menu-standard-veg.jpg",
-                "/images/banquet/menu-premium-veg.jpg",
-                "/images/banquet/menu-non-veg.jpg",
-                "/images/banquet/menu-banner.jpg",
-              ][activeMenuTab]
-            }
+            src={menuSheets[activeMenuTab]?.img || menuSheets[0]?.img}
             alt="Navya Grand Banquet Menu Sheet"
             className="w-full h-auto object-contain max-h-[700px] transition-transform duration-300 group-hover:scale-[1.01]"
           />
@@ -444,13 +470,18 @@ export function BanquetHallClient() {
           <div className="space-y-1 text-xs sm:text-sm leading-relaxed">
             <p className="font-bold text-[#5E0B15]">Important Guest Advisory:</p>
             <p className="text-[#664941]">
-              Note: We Request the Hon&apos;ble guests to look after and take care of the ornaments wore by their Children. Management will not bear any responsiblity in loss of such items.
+              {guestAdvisory ||
+                "Note: We Request the Hon'ble guests to look after and take care of the ornaments wore by their Children. Management will not bear any responsiblity in loss of such items."}
             </p>
             <p className="pt-1 font-semibold text-[#3D050C] flex flex-wrap items-center gap-2">
               <span>For Booking BANQUETS Halls Call Us :</span>
-              <a href="tel:0863-2222100" className="text-[#5E0B15] hover:underline">0863-2222100</a>
+              <a href={`tel:${contact?.landline || "0863-2222100"}`} className="text-[#5E0B15] hover:underline">
+                {contact?.landline || "0863-2222100"}
+              </a>
               <span>,</span>
-              <a href="tel:+918500212200" className="text-[#5E0B15] hover:underline">+91 8500212200</a>
+              <a href={`tel:${contact?.primaryPhone || "+918500212200"}`} className="text-[#5E0B15] hover:underline">
+                {contact?.primaryPhone || "+91 8500212200"}
+              </a>
             </p>
           </div>
         </div>

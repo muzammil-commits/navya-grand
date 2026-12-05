@@ -10,7 +10,7 @@ import {
 } from "lucide-react";
 import { PageHeaderBanner } from "@/components/PageHeaderBanner";
 import { ContactFormClient } from "@/components/ContactFormClient";
-import { getSiteContent } from "@/lib/db";
+import { getPublishedSiteContent } from "@/lib/cms";
 
 export const metadata: Metadata = {
   title: "Contact Us",
@@ -20,8 +20,8 @@ export const metadata: Metadata = {
 
 export const dynamic = "force-dynamic";
 
-export default function ContactPage() {
-  const { contact } = getSiteContent();
+export default async function ContactPage() {
+  const { contact } = await getPublishedSiteContent();
 
   return (
     <div>

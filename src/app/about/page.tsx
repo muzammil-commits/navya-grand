@@ -10,7 +10,7 @@ import {
   UtensilsCrossed,
 } from "lucide-react";
 import { PageHeaderBanner } from "@/components/PageHeaderBanner";
-import { getSiteContent } from "@/lib/db";
+import { getPublishedSiteContent } from "@/lib/cms";
 
 export const metadata: Metadata = {
   title: "About Us",
@@ -20,8 +20,8 @@ export const metadata: Metadata = {
 
 export const dynamic = "force-dynamic";
 
-export default function AboutPage() {
-  const { about, contact } = getSiteContent();
+export default async function AboutPage() {
+  const { about, contact } = await getPublishedSiteContent();
 
   return (
     <div>

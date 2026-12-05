@@ -2,7 +2,7 @@ import React from "react";
 import type { Metadata } from "next";
 import { PageHeaderBanner } from "@/components/PageHeaderBanner";
 import { CheckoutClient } from "@/components/CheckoutClient";
-import { getSiteContent } from "@/lib/db";
+import { getPublishedSiteContent } from "@/lib/cms";
 
 export const metadata: Metadata = {
   title: "Checkout",
@@ -12,8 +12,8 @@ export const metadata: Metadata = {
 
 export const dynamic = "force-dynamic";
 
-export default function CheckoutPage() {
-  const { deliveryConfig, contact } = getSiteContent();
+export default async function CheckoutPage() {
+  const { deliveryConfig, contact } = await getPublishedSiteContent();
 
   return (
     <div>

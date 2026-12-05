@@ -6,8 +6,13 @@ import { X, ChevronLeft, ChevronRight, ZoomIn } from "lucide-react";
 interface GalleryItem {
   id: string;
   title: string;
-  category: "Food & Biryani" | "Restaurant Dining" | "Banquet & Events" | "Hygiene & Prep";
+  category: string;
   imageUrl: string;
+}
+
+interface GalleryClientProps {
+  initialCategories?: string[];
+  initialImages?: GalleryItem[];
 }
 
 const GALLERY_ITEMS: GalleryItem[] = [
@@ -213,15 +218,24 @@ const CATEGORIES = [
   "Hygiene & Prep",
 ] as const;
 
-export function GalleryClient() {
-  const [selectedCat, setSelectedCat] =
-    useState<(typeof CATEGORIES)[number]>("All");
+export function GalleryClient({
+  initialCategories,
+  initialImages,
+}: GalleryClientProps = {}) {
+  const galleryItems =
+    initialImages && initialImages.length > 0 ? initialImages : GALLERY_ITEMS;
+  const categories =
+    initialCategories && initialCategories.length > 0
+      ? ["All", ...initialCategories]
+      : [...CATEGORIES];
+
+  const [selectedCat, setSelectedCat] = useState<string>("All");
   const [lightboxIdx, setLightboxIdx] = useState<number | null>(null);
 
   const visibleItems =
     selectedCat === "All"
-      ? GALLERY_ITEMS
-      : GALLERY_ITEMS.filter((i) => i.category === selectedCat);
+      ? galleryItems
+      : galleryItems.filter((i) => i.category === selectedCat);
 
   useEffect(() => {
     if (lightboxIdx === null) return;
@@ -248,7 +262,7 @@ export function GalleryClient() {
   return (
     <div className="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8 py-8 sm:py-12 space-y-6">
       <div className="flex flex-wrap items-center justify-center gap-2">
-        {CATEGORIES.map((cat) => (
+        {categories.map((cat) => (
           <button
             key={cat}
             type="button"

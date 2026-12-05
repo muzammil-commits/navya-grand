@@ -2,7 +2,11 @@ import React, { Suspense } from "react";
 import type { Metadata } from "next";
 import { PageHeaderBanner } from "@/components/PageHeaderBanner";
 import { MenuCatalogClient } from "@/components/MenuCatalogClient";
-import { getAllCategories, getAllProducts, getSiteContent } from "@/lib/db";
+import {
+  getPublishedCategories,
+  getPublishedProducts,
+  getPublishedSiteContent,
+} from "@/lib/cms";
 
 export const metadata: Metadata = {
   title: "Order Food Online",
@@ -12,10 +16,12 @@ export const metadata: Metadata = {
 
 export const dynamic = "force-dynamic";
 
-export default function OrderNowPage() {
-  const categories = getAllCategories();
-  const products = getAllProducts(false);
-  const { deliveryConfig } = getSiteContent();
+export default async function OrderNowPage() {
+  const [categories, products, { deliveryConfig }] = await Promise.all([
+    getPublishedCategories(),
+    getPublishedProducts(false),
+    getPublishedSiteContent(),
+  ]);
 
   return (
     <div>

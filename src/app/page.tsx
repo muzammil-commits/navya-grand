@@ -1,20 +1,24 @@
 import React from "react";
 import { HomeClient } from "@/components/HomeClient";
 import {
-  getAllCategories,
-  getAllProducts,
-  getSignatureProducts,
-  getSiteContent,
-} from "@/lib/db";
+  getPublishedCategories,
+  getPublishedProducts,
+  getPublishedSignatureProducts,
+  getPublishedSiteContent,
+} from "@/lib/cms";
 
 export const dynamic = "force-dynamic";
 
-export default function HomePage() {
-  const siteContent = getSiteContent();
-  const signatureProducts = getSignatureProducts();
-  const categories = getAllCategories();
+export default async function HomePage() {
+  const [siteContent, signatureProducts, categories, allProducts] =
+    await Promise.all([
+      getPublishedSiteContent(),
+      getPublishedSignatureProducts(),
+      getPublishedCategories(),
+      getPublishedProducts(false),
+    ]);
   const vegThaliProduct =
-    getAllProducts().find((p) => p.slug === "grand-andhra-veg-thali") || null;
+    allProducts.find((p) => p.slug === "grand-andhra-veg-thali") || null;
 
   return (
     <HomeClient

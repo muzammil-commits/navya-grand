@@ -1,0 +1,889 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "mysql"
+  url      = env("DATABASE_URL")
+}
+
+enum PublishStatus {
+  DRAFT
+  PUBLISHED
+}
+
+enum VegType {
+  VEG
+  NON_VEG
+}
+
+enum SpiceLevel {
+  MILD
+  MEDIUM
+  SPICY
+}
+
+enum NavLocation {
+  HEADER
+  FOOTER_QUICK
+  FOOTER_POPULAR
+}
+
+enum OrderType {
+  DELIVERY
+  TAKEAWAY
+}
+
+enum PaymentMethod {
+  COD
+  PICKUP
+  UPI
+  GATEWAY
+}
+
+enum PaymentStatus {
+  PENDING
+  AWAITING_VERIFICATION
+  PAID
+  FAILED
+}
+
+enum OrderStatus {
+  PENDING
+  CONFIRMED
+  PREPARING
+  READY_FOR_PICKUP
+  OUT_FOR_DELIVERY
+  DELIVERED
+  CANCELLED
+}
+
+enum ReservationStatus {
+  PENDING
+  CONFIRMED
+  REJECTED
+  COMPLETED
+  CANCELLED
+}
+
+enum BanquetEnquiryStatus {
+  NEW
+  CONTACTED
+  DISCUSSION
+  QUOTATION_SENT
+  CONFIRMED
+  REJECTED
+  COMPLETED
+}
+
+enum ContactMessageStatus {
+  UNREAD
+  READ
+  REPLIED
+  ARCHIVED
+}
+
+// ============================================================================
+// A. WEBSITE CONTENT MANAGEMENT (CMS)
+// ============================================================================
+
+model SiteSetting {
+  id          Int           @id @default(autoincrement())
+  key         String        @unique @db.VarChar(100)
+  title       String        @db.VarChar(200)
+  description String?       @db.Text
+  valueJson   String        @db.LongText
+  imageUrl    String?       @db.VarChar(500)
+  sortOrder   Int           @default(0)
+  isActive    Boolean       @default(true)
+  status      PublishStatus @default(PUBLISHED)
+  createdAt   DateTime      @default(now())
+  updatedAt   DateTime      @updatedAt
+}
+
+model NavigationItem {
+  id          Int           @id @default(autoincrement())
+  title       String        @db.VarChar(120)
+  description String?       @db.VarChar(300)
+  href        String        @db.VarChar(300)
+  location    NavLocation   @default(HEADER)
+  imageUrl    String?       @db.VarChar(500)
+  sortOrder   Int           @default(0)
+  isActive    Boolean       @default(true)
+  status      PublishStatus @default(PUBLISHED)
+  createdAt   DateTime      @default(now())
+  updatedAt   DateTime      @updatedAt
+
+  @@index([location, sortOrder])
+}
+
+model FooterSetting {
+  id               Int           @id @default(autoincrement())
+  title            String        @db.VarChar(150)
+  description      String        @db.Text
+  copyrightText    String        @db.VarChar(300)
+  ctaTitle         String        @db.VarChar(150)
+  imageUrl         String?       @db.VarChar(500)
+  sortOrder        Int           @default(0)
+  isActive         Boolean       @default(true)
+  status           PublishStatus @default(PUBLISHED)
+  createdAt        DateTime      @default(now())
+  updatedAt        DateTime      @updatedAt
+}
+
+model HomeHeroSlide {
+  id                Int           @id @default(autoincrement())
+  slug              String        @unique @db.VarChar(100)
+  eyebrow           String        @db.VarChar(150)
+  title             String        @db.VarChar(200)
+  subtitle          String        @db.VarChar(250)
+  description       String        @db.Text
+  imageUrl          String        @db.VarChar(500)
+  mobileImageUrl    String        @db.VarChar(500)
+  ctaPrimaryLabel   String        @db.VarChar(100)
+  ctaPrimaryHref    String        @db.VarChar(250)
+  ctaSecondaryLabel String        @db.VarChar(100)
+  ctaSecondaryHref  String        @db.VarChar(250)
+  sortOrder         Int           @default(0)
+  isActive          Boolean       @default(true)
+  status            PublishStatus @default(PUBLISHED)
+  createdAt         DateTime      @default(now())
+  updatedAt         DateTime      @updatedAt
+
+  @@index([status, isActive, sortOrder])
+}
+
+model HomeService {
+  id               Int           @id @default(autoincrement())
+  slug             String        @unique @db.VarChar(100)
+  title            String        @db.VarChar(150)
+  description      String        @db.Text
+  fullDescription  String        @db.Text
+  highlightsJson   String        @db.LongText
+  imageUrl         String        @db.VarChar(500)
+  iconName         String        @default("utensils") @db.VarChar(50)
+  actionLabel      String        @db.VarChar(100)
+  actionHref       String        @db.VarChar(250)
+  sortOrder        Int           @default(0)
+  isActive         Boolean       @default(true)
+  status           PublishStatus @default(PUBLISHED)
+  createdAt        DateTime      @default(now())
+  updatedAt        DateTime      @updatedAt
+
+  @@index([status, isActive, sortOrder])
+}
+
+model AboutContent {
+  id            Int           @id @default(autoincrement())
+  slug          String        @unique @db.VarChar(100)
+  title         String        @db.VarChar(200)
+  description   String        @db.Text
+  extendedStory String        @db.LongText
+  heritageYears String        @default("12+ Years") @db.VarChar(80)
+  locationLabel String        @default("Vidyanagar Main Road, Guntur") @db.VarChar(200)
+  imageUrl      String        @db.VarChar(500)
+  sortOrder     Int           @default(0)
+  isActive      Boolean       @default(true)
+  status        PublishStatus @default(PUBLISHED)
+  createdAt     DateTime      @default(now())
+  updatedAt     DateTime      @updatedAt
+}
+
+model CulinaryPillar {
+  id          Int           @id @default(autoincrement())
+  slug        String        @unique @db.VarChar(100)
+  title       String        @db.VarChar(150)
+  description String        @db.Text
+  icon        String        @default("gem") @db.VarChar(50)
+  imageUrl    String?       @db.VarChar(500)
+  sortOrder   Int           @default(0)
+  isActive    Boolean       @default(true)
+  status      PublishStatus @default(PUBLISHED)
+  createdAt   DateTime      @default(now())
+  updatedAt   DateTime      @updatedAt
+
+  @@index([status, isActive, sortOrder])
+}
+
+model FeaturedDish {
+  id          Int           @id @default(autoincrement())
+  menuItemId  Int           @unique
+  title       String        @db.VarChar(150)
+  description String?       @db.Text
+  imageUrl    String?       @db.VarChar(500)
+  badge       String?       @db.VarChar(80)
+  sortOrder   Int           @default(0)
+  isActive    Boolean       @default(true)
+  status      PublishStatus @default(PUBLISHED)
+  createdAt   DateTime      @default(now())
+  updatedAt   DateTime      @updatedAt
+
+  menuItem MenuItem @relation(fields: [menuItemId], references: [id], onDelete: Cascade)
+
+  @@index([status, isActive, sortOrder])
+}
+
+model HygieneStandard {
+  id            Int           @id @default(autoincrement())
+  slug          String        @unique @db.VarChar(100)
+  title         String        @db.VarChar(180)
+  description   String        @db.Text
+  badge         String        @default("Certified Protocol") @db.VarChar(80)
+  frequency     String        @default("Daily") @db.VarChar(120)
+  checklistJson String        @db.LongText
+  iconName      String        @default("sparkles") @db.VarChar(50)
+  imageUrl      String        @db.VarChar(500)
+  sortOrder     Int           @default(0)
+  isActive      Boolean       @default(true)
+  status        PublishStatus @default(PUBLISHED)
+  createdAt     DateTime      @default(now())
+  updatedAt     DateTime      @updatedAt
+
+  @@index([status, isActive, sortOrder])
+}
+
+model HygienePillar {
+  id          Int           @id @default(autoincrement())
+  slug        String        @unique @db.VarChar(100)
+  badge       String        @db.VarChar(100)
+  title       String        @db.VarChar(180)
+  brand       String        @db.VarChar(80)
+  description String        @db.Text
+  pointsJson  String        @db.LongText
+  iconName    String        @default("sparkles") @db.VarChar(50)
+  imageUrl    String?       @db.VarChar(500)
+  sortOrder   Int           @default(0)
+  isActive    Boolean       @default(true)
+  status      PublishStatus @default(PUBLISHED)
+  createdAt   DateTime      @default(now())
+  updatedAt   DateTime      @updatedAt
+
+  @@index([status, isActive, sortOrder])
+}
+
+model Testimonial {
+  id          Int           @id @default(autoincrement())
+  slug        String        @unique @db.VarChar(100)
+  title       String        @db.VarChar(150) // Guest name
+  role        String        @db.VarChar(150)
+  description String        @db.Text // Quote
+  rating      Int           @default(5)
+  imageUrl    String?       @db.VarChar(500)
+  isSample    Boolean       @default(false)
+  isApproved  Boolean       @default(true)
+  sortOrder   Int           @default(0)
+  isActive    Boolean       @default(true)
+  status      PublishStatus @default(PUBLISHED)
+  createdAt   DateTime      @default(now())
+  updatedAt   DateTime      @updatedAt
+
+  @@index([status, isActive, isApproved, sortOrder])
+}
+
+model GalleryCategory {
+  id          Int           @id @default(autoincrement())
+  slug        String        @unique @db.VarChar(100)
+  title       String        @db.VarChar(150)
+  description String?       @db.Text
+  imageUrl    String?       @db.VarChar(500)
+  sortOrder   Int           @default(0)
+  isActive    Boolean       @default(true)
+  status      PublishStatus @default(PUBLISHED)
+  createdAt   DateTime      @default(now())
+  updatedAt   DateTime      @updatedAt
+
+  images GalleryImage[]
+
+  @@index([status, isActive, sortOrder])
+}
+
+model GalleryImage {
+  id          Int           @id @default(autoincrement())
+  slug        String        @unique @db.VarChar(120)
+  title       String        @db.VarChar(200)
+  description String?       @db.Text
+  imageUrl    String        @db.VarChar(500)
+  categoryId  Int
+  sortOrder   Int           @default(0)
+  isActive    Boolean       @default(true)
+  status      PublishStatus @default(PUBLISHED)
+  createdAt   DateTime      @default(now())
+  updatedAt   DateTime      @updatedAt
+
+  category GalleryCategory @relation(fields: [categoryId], references: [id], onDelete: Restrict)
+
+  @@index([categoryId, status, isActive, sortOrder])
+}
+
+model ContactInformation {
+  id               Int           @id @default(autoincrement())
+  title            String        @default("Primary Contact") @db.VarChar(120)
+  description      String?       @db.Text
+  brandName        String        @db.VarChar(150)
+  addressLine1     String        @db.VarChar(250)
+  addressLine2     String        @db.VarChar(250)
+  city             String        @db.VarChar(120)
+  pincode          String        @db.VarChar(20)
+  primaryPhone     String        @db.VarChar(40)
+  landline         String        @db.VarChar(40)
+  email            String        @db.VarChar(150)
+  whatsappNumber   String        @db.VarChar(30)
+  openingHours     String        @db.VarChar(150)
+  mapEmbedUrl      String        @db.Text
+  mapDirectionsUrl String        @db.Text
+  imageUrl         String?       @db.VarChar(500)
+  sortOrder        Int           @default(0)
+  isActive         Boolean       @default(true)
+  status           PublishStatus @default(PUBLISHED)
+  createdAt        DateTime      @default(now())
+  updatedAt        DateTime      @updatedAt
+}
+
+model SocialLink {
+  id          Int           @id @default(autoincrement())
+  platform    String        @db.VarChar(80)
+  title       String        @db.VarChar(120)
+  description String?       @db.VarChar(250)
+  url         String        @db.VarChar(500)
+  imageUrl    String?       @db.VarChar(500)
+  sortOrder   Int           @default(0)
+  isActive    Boolean       @default(true)
+  status      PublishStatus @default(PUBLISHED)
+  createdAt   DateTime      @default(now())
+  updatedAt   DateTime      @updatedAt
+}
+
+model WebsitePage {
+  id              Int           @id @default(autoincrement())
+  slug            String        @unique @db.VarChar(120)
+  title           String        @db.VarChar(200)
+  description     String?       @db.Text
+  eyebrow         String?       @db.VarChar(150)
+  heading         String?       @db.VarChar(250)
+  imageUrl        String?       @db.VarChar(500)
+  seoTitle        String?       @db.VarChar(200)
+  metaDescription String?       @db.Text
+  canonicalUrl    String?       @db.VarChar(500)
+  ogImage         String?       @db.VarChar(500)
+  ogDescription   String?       @db.Text
+  noIndex         Boolean       @default(false)
+  sortOrder       Int           @default(0)
+  isActive        Boolean       @default(true)
+  status          PublishStatus @default(PUBLISHED)
+  createdAt       DateTime      @default(now())
+  updatedAt       DateTime      @updatedAt
+
+  sections PageSection[]
+}
+
+model PageSection {
+  id          Int           @id @default(autoincrement())
+  pageId      Int
+  sectionKey  String        @db.VarChar(120)
+  title       String        @db.VarChar(200)
+  subtitle    String?       @db.VarChar(300)
+  description String?       @db.Text
+  imageUrl    String?       @db.VarChar(500)
+  dataJson    String?       @db.LongText
+  sortOrder   Int           @default(0)
+  isActive    Boolean       @default(true)
+  status      PublishStatus @default(PUBLISHED)
+  createdAt   DateTime      @default(now())
+  updatedAt   DateTime      @updatedAt
+
+  page WebsitePage @relation(fields: [pageId], references: [id], onDelete: Cascade)
+
+  @@unique([pageId, sectionKey])
+  @@index([pageId, sortOrder])
+}
+
+model MediaAsset {
+  id           Int      @id @default(autoincrement())
+  filename     String   @db.VarChar(255)
+  originalName String   @db.VarChar(255)
+  url          String   @db.VarChar(500)
+  mimeType     String   @db.VarChar(100)
+  sizeBytes    Int
+  provider     String   @default("local") @db.VarChar(50)
+  storageKey   String?  @db.VarChar(500)
+  altText      String?  @db.VarChar(255)
+  uploadedById Int?
+  createdAt    DateTime @default(now())
+  updatedAt    DateTime @updatedAt
+
+  uploadedBy AdminUser? @relation(fields: [uploadedById], references: [id], onDelete: SetNull)
+
+  @@index([provider, createdAt])
+}
+
+model DeliveryConfig {
+  id                    Int      @id @default(autoincrement())
+  supportedCity         String   @default("Guntur") @db.VarChar(120)
+  supportedPincodesJson String   @db.Text
+  deliveryFee           Float    @default(40)
+  freeDeliveryAbove     Float    @default(600)
+  taxRatePercent        Float    @default(5)
+  deliveryHoursNote     String   @db.Text
+  upiId                 String   @db.VarChar(150)
+  createdAt             DateTime @default(now())
+  updatedAt             DateTime @updatedAt
+}
+
+// ============================================================================
+// B. RESTAURANT MENU MANAGEMENT
+// ============================================================================
+
+model MenuCategory {
+  id          Int           @id @default(autoincrement())
+  slug        String        @unique @db.VarChar(100)
+  name        String        @db.VarChar(150)
+  description String        @db.Text
+  imageUrl    String        @db.VarChar(500)
+  sortOrder   Int           @default(0)
+  isActive    Boolean       @default(true)
+  status      PublishStatus @default(PUBLISHED)
+  createdAt   DateTime      @default(now())
+  updatedAt   DateTime      @updatedAt
+
+  items MenuItem[]
+
+  @@index([isActive, status, sortOrder])
+}
+
+model MenuItem {
+  id              Int           @id @default(autoincrement())
+  slug            String        @unique @db.VarChar(150)
+  name            String        @db.VarChar(200)
+  teluguName      String?       @db.VarChar(200)
+  description     String        @db.Text
+  categoryId      Int
+  price           Float
+  discountedPrice Float?
+  vegType         VegType       @default(NON_VEG)
+  spiceLevel      SpiceLevel?
+  portionSize     String?       @db.VarChar(100)
+  imageUrl        String        @db.VarChar(500)
+  isSignature     Boolean       @default(false)
+  isFeatured      Boolean       @default(false)
+  isAvailable     Boolean       @default(true)
+  isPublished     Boolean       @default(true)
+  sortOrder       Int           @default(0)
+  createdAt       DateTime      @default(now())
+  updatedAt       DateTime      @updatedAt
+
+  category     MenuCategory       @relation(fields: [categoryId], references: [id], onDelete: Restrict)
+  images       MenuItemImage[]
+  variants     MenuVariant[]
+  availability MenuAvailability[]
+  options      MenuItemOption[]
+  featuredDish FeaturedDish?
+  orderItems   OrderItem[]
+  reviews      CustomerReview[]
+
+  @@index([categoryId, isAvailable, isPublished, sortOrder])
+  @@index([isSignature, isFeatured, isAvailable])
+}
+
+model MenuItemImage {
+  id         Int      @id @default(autoincrement())
+  menuItemId Int
+  imageUrl   String   @db.VarChar(500)
+  altText    String?  @db.VarChar(200)
+  sortOrder  Int      @default(0)
+  isPrimary  Boolean  @default(false)
+  createdAt  DateTime @default(now())
+
+  menuItem MenuItem @relation(fields: [menuItemId], references: [id], onDelete: Cascade)
+
+  @@index([menuItemId, sortOrder])
+}
+
+model MenuVariant {
+  id              Int      @id @default(autoincrement())
+  menuItemId      Int
+  label           String   @db.VarChar(100)
+  price           Float
+  discountedPrice Float?
+  sortOrder       Int      @default(0)
+  isAvailable     Boolean  @default(true)
+  createdAt       DateTime @default(now())
+  updatedAt       DateTime @updatedAt
+
+  menuItem MenuItem @relation(fields: [menuItemId], references: [id], onDelete: Cascade)
+
+  @@index([menuItemId, sortOrder])
+}
+
+model MenuAvailability {
+  id          Int      @id @default(autoincrement())
+  menuItemId  Int
+  dayOfWeek   String   @default("ALL") @db.VarChar(20)
+  startTime   String?  @db.VarChar(10)
+  endTime     String?  @db.VarChar(10)
+  isAvailable Boolean  @default(true)
+  note        String?  @db.VarChar(250)
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+
+  menuItem MenuItem @relation(fields: [menuItemId], references: [id], onDelete: Cascade)
+
+  @@index([menuItemId])
+}
+
+model MenuItemOption {
+  id          Int      @id @default(autoincrement())
+  menuItemId  Int
+  groupName   String   @db.VarChar(100)
+  optionName  String   @db.VarChar(120)
+  extraPrice  Float    @default(0)
+  isRequired  Boolean  @default(false)
+  isAvailable Boolean  @default(true)
+  createdAt   DateTime @default(now())
+
+  menuItem MenuItem @relation(fields: [menuItemId], references: [id], onDelete: Cascade)
+
+  @@index([menuItemId])
+}
+
+// ============================================================================
+// C. RESTAURANT OPERATIONS
+// ============================================================================
+
+model Customer {
+  id              Int      @id @default(autoincrement())
+  name            String   @db.VarChar(150)
+  phone           String   @unique @db.VarChar(30)
+  email           String?  @db.VarChar(150)
+  defaultAddress  String?  @db.Text
+  defaultLandmark String?  @db.VarChar(200)
+  defaultCity     String?  @db.VarChar(100)
+  defaultPincode  String?  @db.VarChar(20)
+  createdAt       DateTime @default(now())
+  updatedAt       DateTime @updatedAt
+
+  orders       Order[]
+  reservations TableReservation[]
+  enquiries    BanquetEnquiry[]
+}
+
+model Order {
+  id             Int           @id @default(autoincrement())
+  orderRef       String        @unique @db.VarChar(40)
+  customerId     Int?
+  customerName   String        @db.VarChar(150)
+  phone          String        @db.VarChar(30)
+  email          String?       @db.VarChar(150)
+  orderType      OrderType     @default(DELIVERY)
+  address        String        @db.Text
+  landmark       String?       @db.VarChar(200)
+  city           String        @default("Guntur") @db.VarChar(100)
+  pincode        String        @default("522007") @db.VarChar(20)
+  instructions   String?       @db.Text
+  subtotal       Float
+  deliveryCharge Float         @default(0)
+  taxAmount      Float         @default(0)
+  discountAmount Float         @default(0)
+  totalAmount    Float
+  paymentMethod  PaymentMethod @default(COD)
+  paymentStatus  PaymentStatus @default(PENDING)
+  paymentRef     String?       @db.VarChar(150)
+  orderStatus    OrderStatus   @default(PENDING)
+  estimatedTime  String        @db.VarChar(150)
+  createdAt      DateTime      @default(now())
+  updatedAt      DateTime      @updatedAt
+
+  customer       Customer?            @relation(fields: [customerId], references: [id], onDelete: SetNull)
+  items          OrderItem[]
+  statusHistory  OrderStatusHistory[]
+  payments       Payment[]
+  deliveryDetail DeliveryDetail?
+
+  @@index([orderStatus, createdAt])
+  @@index([phone, orderRef])
+}
+
+model OrderItem {
+  id           Int     @id @default(autoincrement())
+  orderId      Int
+  menuItemId   Int?
+  name         String  @db.VarChar(200)
+  variantLabel String? @db.VarChar(100)
+  unitPrice    Float
+  quantity     Int
+  lineTotal    Float
+  instructions String? @db.VarChar(250)
+
+  order    Order     @relation(fields: [orderId], references: [id], onDelete: Cascade)
+  menuItem MenuItem? @relation(fields: [menuItemId], references: [id], onDelete: SetNull)
+
+  @@index([orderId])
+}
+
+model OrderStatusHistory {
+  id          Int         @id @default(autoincrement())
+  orderId     Int
+  status      OrderStatus
+  note        String?     @db.VarChar(300)
+  changedById Int?
+  createdAt   DateTime    @default(now())
+
+  order     Order      @relation(fields: [orderId], references: [id], onDelete: Cascade)
+  changedBy AdminUser? @relation(fields: [changedById], references: [id], onDelete: SetNull)
+
+  @@index([orderId, createdAt])
+}
+
+model Payment {
+  id             Int           @id @default(autoincrement())
+  orderId        Int
+  method         PaymentMethod
+  status         PaymentStatus @default(PENDING)
+  amount         Float
+  reference      String?       @db.VarChar(150)
+  gatewayOrderId String?       @db.VarChar(150)
+  verifiedAt     DateTime?
+  createdAt      DateTime      @default(now())
+  updatedAt      DateTime      @updatedAt
+
+  order Order @relation(fields: [orderId], references: [id], onDelete: Cascade)
+
+  @@index([orderId, status])
+}
+
+model DeliveryDetail {
+  id              Int       @id @default(autoincrement())
+  orderId         Int       @unique
+  address         String    @db.Text
+  landmark        String?   @db.VarChar(200)
+  city            String    @db.VarChar(100)
+  pincode         String    @db.VarChar(20)
+  deliveryPartner String?   @db.VarChar(150)
+  dispatchedAt    DateTime?
+  deliveredAt     DateTime?
+  notes           String?   @db.Text
+  createdAt       DateTime  @default(now())
+  updatedAt       DateTime  @updatedAt
+
+  order Order @relation(fields: [orderId], references: [id], onDelete: Cascade)
+}
+
+model TableReservation {
+  id              Int               @id @default(autoincrement())
+  reservationRef  String            @unique @db.VarChar(40)
+  customerId      Int?
+  customerName    String            @db.VarChar(150)
+  phone           String            @db.VarChar(30)
+  email           String?           @db.VarChar(150)
+  reservationDate String            @db.VarChar(20)
+  reservationTime String            @db.VarChar(20)
+  guestCount      Int
+  specialRequests String?           @db.Text
+  internalNotes   String?           @db.Text
+  status          ReservationStatus @default(PENDING)
+  createdAt       DateTime          @default(now())
+  updatedAt       DateTime          @updatedAt
+
+  customer Customer? @relation(fields: [customerId], references: [id], onDelete: SetNull)
+
+  @@index([reservationDate, status])
+}
+
+model BanquetHall {
+  id           Int           @id @default(autoincrement())
+  slug         String        @unique @db.VarChar(100)
+  title        String        @db.VarChar(180)
+  capacity     Int
+  capacityLabel String       @db.VarChar(100)
+  description  String        @db.Text
+  featuresJson String        @db.LongText
+  imageUrl     String        @db.VarChar(500)
+  sortOrder    Int           @default(0)
+  isActive     Boolean       @default(true)
+  status       PublishStatus @default(PUBLISHED)
+  createdAt    DateTime      @default(now())
+  updatedAt    DateTime      @updatedAt
+}
+
+model BanquetPackage {
+  id            Int           @id @default(autoincrement())
+  slug          String        @unique @db.VarChar(100)
+  title         String        @db.VarChar(180)
+  description   String?       @db.Text
+  pricePerPlate Float
+  priceLabel    String        @db.VarChar(100)
+  badge         String        @db.VarChar(80)
+  isHighlighted Boolean       @default(false)
+  imageUrl      String        @db.VarChar(500)
+  featuresJson  String        @db.LongText
+  sortOrder     Int           @default(0)
+  isActive      Boolean       @default(true)
+  status        PublishStatus @default(PUBLISHED)
+  createdAt     DateTime      @default(now())
+  updatedAt     DateTime      @updatedAt
+}
+
+model BanquetEnquiry {
+  id              Int                  @id @default(autoincrement())
+  enquiryRef      String               @unique @db.VarChar(40)
+  customerId      Int?
+  customerName    String               @db.VarChar(150)
+  phone           String               @db.VarChar(30)
+  email           String?              @db.VarChar(150)
+  eventType       String               @db.VarChar(120)
+  eventDate       String               @db.VarChar(20)
+  guestCount      Int
+  hallPreference  String?              @db.VarChar(150)
+  selectedPackage String?              @db.VarChar(150)
+  requirements    String?              @db.Text
+  message         String?              @db.Text
+  internalNotes   String?              @db.Text
+  status          BanquetEnquiryStatus @default(NEW)
+  createdAt       DateTime             @default(now())
+  updatedAt       DateTime             @updatedAt
+
+  customer Customer? @relation(fields: [customerId], references: [id], onDelete: SetNull)
+
+  @@index([status, createdAt])
+}
+
+model ContactMessage {
+  id         Int                  @id @default(autoincrement())
+  name       String               @db.VarChar(150)
+  phone      String               @db.VarChar(30)
+  email      String?              @db.VarChar(150)
+  subject    String               @db.VarChar(200)
+  message    String               @db.Text
+  status     ContactMessageStatus @default(UNREAD)
+  isRead     Boolean              @default(false)
+  isArchived Boolean              @default(false)
+  replyNote  String?              @db.Text
+  repliedAt  DateTime?
+  createdAt  DateTime             @default(now())
+  updatedAt  DateTime             @updatedAt
+
+  @@index([status, isArchived, createdAt])
+}
+
+model CustomerReview {
+  id           Int      @id @default(autoincrement())
+  menuItemId   Int?
+  customerName String   @db.VarChar(150)
+  phone        String?  @db.VarChar(30)
+  rating       Int      @default(5)
+  comment      String   @db.Text
+  isVerified   Boolean  @default(false)
+  isApproved   Boolean  @default(false)
+  createdAt    DateTime @default(now())
+  updatedAt    DateTime @updatedAt
+
+  menuItem MenuItem? @relation(fields: [menuItemId], references: [id], onDelete: SetNull)
+}
+
+// ============================================================================
+// D. ADMIN MANAGEMENT, RBAC & AUDIT TRAIL
+// ============================================================================
+
+model AdminRole {
+  id          Int      @id @default(autoincrement())
+  slug        String   @unique @db.VarChar(60)
+  name        String   @db.VarChar(100)
+  description String?  @db.VarChar(255)
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+
+  users       AdminUser[]
+  permissions AdminRolePermission[]
+}
+
+model AdminPermission {
+  id          Int      @id @default(autoincrement())
+  key         String   @unique @db.VarChar(100)
+  name        String   @db.VarChar(120)
+  module      String   @db.VarChar(60)
+  description String?  @db.VarChar(255)
+
+  roles AdminRolePermission[]
+}
+
+model AdminRolePermission {
+  roleId       Int
+  permissionId Int
+
+  role       AdminRole       @relation(fields: [roleId], references: [id], onDelete: Cascade)
+  permission AdminPermission @relation(fields: [permissionId], references: [id], onDelete: Cascade)
+
+  @@id([roleId, permissionId])
+}
+
+model AdminUser {
+  id           Int       @id @default(autoincrement())
+  username     String    @unique @db.VarChar(80)
+  email        String?   @unique @db.VarChar(150)
+  passwordHash String    @db.VarChar(255)
+  fullName     String    @db.VarChar(150)
+  roleId       Int
+  isActive     Boolean   @default(true)
+  lastLoginAt  DateTime?
+  createdAt    DateTime  @default(now())
+  updatedAt    DateTime  @updatedAt
+
+  role           AdminRole            @relation(fields: [roleId], references: [id], onDelete: Restrict)
+  sessions       AdminSession[]
+  activityLogs   ActivityLog[]
+  uploadedAssets MediaAsset[]
+  statusChanges  OrderStatusHistory[]
+}
+
+model AdminSession {
+  id        Int      @id @default(autoincrement())
+  tokenHash String   @unique @db.VarChar(128)
+  userId    Int
+  ipAddress String?  @db.VarChar(64)
+  userAgent String?  @db.VarChar(300)
+  expiresAt DateTime
+  createdAt DateTime @default(now())
+
+  user AdminUser @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId, expiresAt])
+}
+
+model ActivityLog {
+  id                 Int      @id @default(autoincrement())
+  adminUserId        Int?
+  adminUsername      String   @db.VarChar(80)
+  action             String   @db.VarChar(100)
+  module             String   @db.VarChar(80)
+  recordId           String?  @db.VarChar(80)
+  previousValuesJson String?  @db.LongText
+  updatedValuesJson  String?  @db.LongText
+  ipAddress          String?  @db.VarChar(64)
+  createdAt          DateTime @default(now())
+
+  adminUser AdminUser? @relation(fields: [adminUserId], references: [id], onDelete: SetNull)
+
+  @@index([module, createdAt])
+  @@index([adminUserId, createdAt])
+}
+
+model NotificationRecord {
+  id        Int      @id @default(autoincrement())
+  type      String   @db.VarChar(60)
+  title     String   @db.VarChar(180)
+  message   String   @db.Text
+  linkHref  String?  @db.VarChar(250)
+  isRead    Boolean  @default(false)
+  createdAt DateTime @default(now())
+
+  @@index([isRead, createdAt])
+}
+
+model LoginAttempt {
+  id        Int      @id @default(autoincrement())
+  username  String   @db.VarChar(80)
+  ipAddress String   @db.VarChar(64)
+  success   Boolean  @default(false)
+  createdAt DateTime @default(now())
+
+  @@index([username, ipAddress, createdAt])
+}

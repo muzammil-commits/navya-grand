@@ -16,6 +16,12 @@ export default async function AdminPage() {
     redirect("/admin/login");
   }
 
-  return <AdminDashboardClient adminName={admin.fullName} />;
+  return (
+    <AdminDashboardClient
+      adminName={admin.fullName}
+      adminRole={admin.roleName}
+      adminPermissions={admin.permissions}
+    />
+  );
 }
 

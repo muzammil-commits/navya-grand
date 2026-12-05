@@ -1,6 +1,7 @@
 "use client";
 
-import React, { useCallback, useEffect, useState } from "react";
+import React, { useCallback, useEffect, useMemo, useState } from "react";
+import Link from "next/link";
 import { useRouter } from "next/navigation";
 import {
   LayoutDashboard,
@@ -15,105 +16,163 @@ import {
   Upload,
   CheckCircle2,
   Loader2,
-  Phone,
+  Mail,
+  Shield,
+  Menu as MenuIcon,
+  X,
+  RefreshCw,
+  ExternalLink,
 } from "lucide-react";
 import type {
   BanquetEnquiry,
   Category,
   Order,
-  OrderStatus,
-  PaymentStatus,
   Product,
-  SiteContent,
   TableReservation,
 } from "@/lib/types";
+import { AdminCmsPanel } from "./admin/AdminCmsPanel";
+import { AdminOperationsPanel } from "./admin/AdminOperationsPanel";
+import { AdminSecurityPanel } from "./admin/AdminSecurityPanel";
 
 interface DashboardStats {
   totalOrders: number;
+  todayOrders: number;
   pendingOrders: number;
   completedOrders: number;
-  todayOrders: number;
+  totalRevenue: number;
+  todayRevenue: number;
   paidRevenue: number;
-  totalProducts: number;
+  totalCustomers: number;
+  tableReservations: number;
   pendingReservations: number;
+  banquetEnquiries: number;
   newEnquiries: number;
+  totalMenuItems: number;
+  activeMenuItems: number;
+  contactMessages: number;
+  unreadContactMessages: number;
 }
 
-type TabKey = "dashboard" | "products" | "orders" | "bookings" | "content";
+interface ChartPoint {
+  date: string;
+  orders: number;
+  revenue: number;
+}
+
+type TabKey =
+  | "dashboard"
+  | "products"
+  | "orders"
+  | "bookings"
+  | "messages"
+  | "cms"
+  | "security";
 
 export function AdminDashboardClient({
   adminName,
+  adminRole = "Super Admin",
 }: {
   adminName: string;
+  adminRole?: string;
+  adminPermissions?: string[];
 }) {
   const router = useRouter();
   const [activeTab, setActiveTab] = useState<TabKey>("dashboard");
+  const [mobileNavOpen, setMobileNavOpen] = useState(false);
   const [loading, setLoading] = useState(true);
   const [notice, setNotice] = useState("");
 
+  // Analytics date filter
+  const [dateFrom, setDateFrom] = useState("");
+  const [dateTo, setDateTo] = useState("");
+
   const [stats, setStats] = useState<DashboardStats | null>(null);
+  const [chartSeries, setChartSeries] = useState<ChartPoint[]>([]);
   const [recentOrders, setRecentOrders] = useState<Order[]>([]);
+  const [recentReservations, setRecentReservations] = useState<any[]>([]);
+  const [recentEnquiries, setRecentEnquiries] = useState<any[]>([]);
+  const [recentActivities, setRecentActivities] = useState<any[]>([]);
+
   const [categories, setCategories] = useState<Category[]>([]);
   const [products, setProducts] = useState<Product[]>([]);
   const [orders, setOrders] = useState<Order[]>([]);
   const [reservations, setReservations] = useState<TableReservation[]>([]);
   const [enquiries, setEnquiries] = useState<BanquetEnquiry[]>([]);
-  const [siteContent, setSiteContent] = useState<SiteContent | null>(null);
+  const [messages, setMessages] = useState<any[]>([]);
 
-  // Product Form State
+  // Menu Management Filters & Form
+  const [menuSearch, setMenuSearch] = useState("");
+  const [menuCatFilter, setMenuCatFilter] = useState("all");
+  const [menuVegFilter, setMenuVegFilter] = useState<"all" | "veg" | "non-veg">("all");
+  const [menuSort, setMenuSort] = useState<"default" | "price_asc" | "price_desc" | "name">("default");
+  const [selectedIds, setSelectedIds] = useState<number[]>([]);
+
   const [editingId, setEditingId] = useState<number | null>(null);
   const [prodName, setProdName] = useState("");
+  const [prodTelugu, setProdTelugu] = useState("");
   const [prodPrice, setProdPrice] = useState("");
   const [prodCategory, setProdCategory] = useState("biryani");
   const [prodVegType, setProdVegType] = useState<"veg" | "non-veg">("non-veg");
+  const [prodSpice, setProdSpice] = useState<"mild" | "medium" | "spicy" | "">("medium");
   const [prodDesc, setProdDesc] = useState("");
   const [prodImage, setProdImage] = useState("/images/dishes/chicken-biryani.png");
   const [prodAvailable, setProdAvailable] = useState(true);
   const [prodSignature, setProdSignature] = useState(false);
   const [uploadingImg, setUploadingImg] = useState(false);
-
-  // Category creation
   const [newCategoryName, setNewCategoryName] = useState("");
+
+  const showNotice = useCallback((msg: string) => {
+    setNotice(msg);
+    setTimeout(() => setNotice(""), 4500);
+  }, []);
 
   const loadAllData = useCallback(async () => {
     setLoading(true);
     try {
-      const [dashRes, prodRes, ordRes, resRes, enqRes, contRes] =
-        await Promise.all([
-          fetch("/api/admin/dashboard"),
-          fetch("/api/admin/products"),
-          fetch("/api/admin/orders"),
-          fetch("/api/admin/reservations"),
-          fetch("/api/admin/banquet-enquiries"),
-          fetch("/api/admin/content"),
-        ]);
+      const qs = new URLSearchParams();
+      if (dateFrom) qs.set("from", dateFrom);
+      if (dateTo) qs.set("to", dateTo);
+
+      const [dashRes, prodRes, ordRes, resRes, enqRes, msgRes] = await Promise.all([
+        fetch(`/api/admin/dashboard?${qs.toString()}`),
+        fetch("/api/admin/products"),
+        fetch("/api/admin/orders"),
+        fetch("/api/admin/reservations"),
+        fetch("/api/admin/banquet-enquiries"),
+        fetch("/api/admin/contact-messages"),
+      ]);
 
       if (dashRes.status === 401) {
         router.push("/admin/login");
         return;
       }
 
-      const [dash, prod, ord, resv, enq, cont] = await Promise.all([
+      const [dash, prod, ord, resv, enq, msgs] = await Promise.all([
         dashRes.json(),
         prodRes.json(),
         ordRes.json(),
         resRes.json(),
         enqRes.json(),
-        contRes.json(),
+        msgRes.json(),
       ]);
 
-      setStats(dash.stats);
+      setStats(dash.stats || null);
+      setChartSeries(dash.chartSeries || []);
       setRecentOrders(dash.recentOrders || []);
+      setRecentReservations(dash.recentReservations || []);
+      setRecentEnquiries(dash.recentEnquiries || []);
+      setRecentActivities(dash.recentActivities || []);
+
       setCategories(prod.categories || []);
       setProducts(prod.products || []);
       setOrders(ord.orders || []);
       setReservations(resv.reservations || []);
       setEnquiries(enq.enquiries || []);
-      setSiteContent(cont);
+      setMessages(msgs.messages || []);
     } finally {
       setLoading(false);
     }
-  }, [router]);
+  }, [dateFrom, dateTo, router]);
 
   useEffect(() => {
     loadAllData();
@@ -128,21 +187,25 @@ export function AdminDashboardClient({
   const resetProductForm = () => {
     setEditingId(null);
     setProdName("");
+    setProdTelugu("");
     setProdPrice("");
     setProdCategory(categories[0]?.slug || "biryani");
     setProdVegType("non-veg");
+    setProdSpice("medium");
     setProdDesc("");
     setProdImage("/images/dishes/chicken-biryani.png");
     setProdAvailable(true);
     setProdSignature(false);
   };
 
-  const startEditProduct = (p: Product) => {
+  const startEditProduct = (p: Product & { teluguName?: string | null }) => {
     setEditingId(p.id);
     setProdName(p.name);
+    setProdTelugu(p.teluguName || "");
     setProdPrice(String(p.price));
     setProdCategory(p.categorySlug);
     setProdVegType(p.vegType);
+    setProdSpice(p.spiceLevel || "");
     setProdDesc(p.description);
     setProdImage(p.imageUrl);
     setProdAvailable(p.isAvailable);
@@ -157,16 +220,13 @@ export function AdminDashboardClient({
     try {
       const formData = new FormData();
       formData.append("file", file);
-      const res = await fetch("/api/admin/upload", {
-        method: "POST",
-        body: formData,
-      });
+      const res = await fetch("/api/admin/upload", { method: "POST", body: formData });
       const data = await res.json();
-      if (res.ok && data.url) {
-        setProdImage(data.url);
-        setNotice("Image uploaded successfully.");
+      if (res.ok && data.imageUrl) {
+        setProdImage(data.imageUrl);
+        showNotice("Dish image uploaded successfully.");
       } else {
-        setNotice(data.error || "Upload failed.");
+        showNotice(data.error || "Image upload failed.");
       }
     } finally {
       setUploadingImg(false);
@@ -177,9 +237,11 @@ export function AdminDashboardClient({
     e.preventDefault();
     const payload = {
       name: prodName,
+      teluguName: prodTelugu || null,
       price: Number(prodPrice),
       categorySlug: prodCategory,
       vegType: prodVegType,
+      spiceLevel: prodSpice || null,
       description: prodDesc,
       imageUrl: prodImage,
       isAvailable: prodAvailable,
@@ -198,34 +260,36 @@ export function AdminDashboardClient({
           body: JSON.stringify(payload),
         });
 
-    if (res.ok) {
-      setNotice(editingId ? "Dish updated!" : "New dish added to menu!");
-      resetProductForm();
-      loadAllData();
+    const data = await res.json();
+    if (!res.ok) {
+      showNotice(data.error || "Failed to save dish.");
     } else {
-      const data = await res.json();
-      setNotice(data.error || "Failed to save dish.");
+      showNotice(editingId ? "Dish updated & synced." : "New dish added to menu.");
+      resetProductForm();
+      await loadAllData();
     }
   };
 
-  const handleDeleteProduct = async (id: number) => {
-    const res = await fetch(`/api/admin/products/${id}`, {
-      method: "DELETE",
-    });
+  const handleDeleteProduct = async (id: number, name: string) => {
+    if (!confirm(`Permanently delete "${name}" from the menu?`)) return;
+    const res = await fetch(`/api/admin/products/${id}`, { method: "DELETE" });
     if (res.ok) {
-      setNotice("Dish deleted from catalog.");
-      loadAllData();
+      showNotice(`"${name}" removed from menu.`);
+      await loadAllData();
     }
   };
 
-  const handleToggleAvailability = async (p: Product) => {
-    const res = await fetch(`/api/admin/products/${p.id}`, {
+  const handleBulkAvailability = async (isAvailable: boolean) => {
+    if (selectedIds.length === 0) return;
+    const res = await fetch("/api/admin/products", {
       method: "PATCH",
       headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ isAvailable: !p.isAvailable }),
+      body: JSON.stringify({ ids: selectedIds, isAvailable }),
     });
     if (res.ok) {
-      loadAllData();
+      setSelectedIds([]);
+      showNotice(`Updated availability for ${selectedIds.length} dish(es).`);
+      await loadAllData();
     }
   };
 
@@ -235,836 +299,718 @@ export function AdminDashboardClient({
     const res = await fetch("/api/admin/categories", {
       method: "POST",
       headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ name: newCategoryName }),
+      body: JSON.stringify({ name: newCategoryName.trim() }),
     });
+    const data = await res.json();
     if (res.ok) {
       setNewCategoryName("");
-      setNotice("Category created.");
-      loadAllData();
+      showNotice(`Category "${data.category.name}" created.`);
+      await loadAllData();
+    } else {
+      showNotice(data.error || "Unable to create category.");
     }
   };
 
-  const handleUpdateOrder = async (
-    id: number,
-    updates: { orderStatus?: OrderStatus; paymentStatus?: PaymentStatus }
-  ) => {
-    const res = await fetch(`/api/admin/orders/${id}`, {
-      method: "PATCH",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify(updates),
+  const filteredProducts = useMemo(() => {
+    const list = products.filter((p) => {
+      if (menuCatFilter !== "all" && p.categorySlug !== menuCatFilter) return false;
+      if (menuVegFilter !== "all" && p.vegType !== menuVegFilter) return false;
+      if (
+        menuSearch &&
+        !p.name.toLowerCase().includes(menuSearch.toLowerCase()) &&
+        !p.description.toLowerCase().includes(menuSearch.toLowerCase())
+      ) {
+        return false;
+      }
+      return true;
     });
-    if (res.ok) {
-      setNotice("Order updated.");
-      loadAllData();
-    }
-  };
+    if (menuSort === "price_asc") return [...list].sort((a, b) => a.price - b.price);
+    if (menuSort === "price_desc") return [...list].sort((a, b) => b.price - a.price);
+    if (menuSort === "name") return [...list].sort((a, b) => a.name.localeCompare(b.name));
+    return list;
+  }, [products, menuCatFilter, menuVegFilter, menuSearch, menuSort]);
 
-  const handleUpdateReservation = async (id: number, status: string) => {
-    await fetch("/api/admin/reservations", {
-      method: "PATCH",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ id, status }),
-    });
-    loadAllData();
-  };
+  const maxChartRev = Math.max(1, ...chartSeries.map((c) => c.revenue));
 
-  const handleUpdateEnquiry = async (id: number, status: string) => {
-    await fetch("/api/admin/banquet-enquiries", {
-      method: "PATCH",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ id, status }),
-    });
-    loadAllData();
-  };
+  const NAV_ITEMS: Array<{ key: TabKey; label: string; icon: React.ReactNode }> = [
+    { key: "dashboard", label: "Dashboard", icon: <LayoutDashboard className="w-4 h-4" /> },
+    { key: "products", label: "Menu Management", icon: <UtensilsCrossed className="w-4 h-4" /> },
+    { key: "orders", label: "Orders", icon: <ShoppingBag className="w-4 h-4" /> },
+    { key: "bookings", label: "Reservations & Banquet", icon: <CalendarDays className="w-4 h-4" /> },
+    { key: "messages", label: "Contact Messages", icon: <Mail className="w-4 h-4" /> },
+    { key: "cms", label: "Website CMS", icon: <FileText className="w-4 h-4" /> },
+    { key: "security", label: "Customers, Logs & Users", icon: <Shield className="w-4 h-4" /> },
+  ];
 
-  const handleSaveSiteContent = async (
-    key: keyof SiteContent,
-    value: SiteContent[keyof SiteContent]
-  ) => {
-    const res = await fetch("/api/admin/content", {
-      method: "PATCH",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ key, value }),
-    });
-    if (res.ok) {
-      setNotice(`Saved ${key} updates to live site.`);
-      loadAllData();
-    }
-  };
+  const SidebarContent = (
+    <div className="flex flex-col h-full bg-[#3D050C] text-[#F8EEDB]">
+      <div className="p-5 border-b border-[#D4A143]/25">
+        <p className="text-[11px] uppercase tracking-[0.2em] text-[#ECC572] font-semibold">
+          Navya Grand CMS
+        </p>
+        <h2 className="font-display text-lg font-bold text-white mt-0.5 truncate">
+          {adminName}
+        </h2>
+        <span className="inline-block mt-1 px-2.5 py-0.5 rounded-full text-[10px] font-bold bg-[#5E0B15] text-[#ECC572] border border-[#D4A143]/40">
+          {adminRole}
+        </span>
+      </div>
 
-  return (
-    <div className="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8 py-6 sm:py-10 space-y-6">
-      {/* Top Bar */}
-      <div className="bg-[#4B0710] text-white rounded-3xl p-5 sm:p-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4 border border-[#D4A143]/50 shadow-md">
-        <div>
-          <p className="text-xs uppercase tracking-[0.2em] text-[#ECC572]">
-            Navya Grand Operations
-          </p>
-          <h1 className="font-display text-2xl sm:text-3xl font-bold">
-            Welcome, {adminName}
-          </h1>
-        </div>
+      <nav className="flex-1 p-3 space-y-1 overflow-y-auto">
+        {NAV_ITEMS.map((item) => (
+          <button
+            key={item.key}
+            type="button"
+            onClick={() => {
+              setActiveTab(item.key);
+              setMobileNavOpen(false);
+            }}
+            className={`w-full flex items-center gap-2.5 px-3.5 py-2.5 rounded-xl text-xs font-semibold transition-colors cursor-pointer ${
+              activeTab === item.key
+                ? "bg-[#ECC572] text-[#3D050C] shadow-sm"
+                : "text-[#F8EEDB]/90 hover:bg-[#5E0B15]"
+            }`}
+          >
+            {item.icon}
+            <span>{item.label}</span>
+          </button>
+        ))}
+      </nav>
+
+      <div className="p-3 border-t border-[#D4A143]/25 space-y-2">
+        <Link
+          href="/"
+          target="_blank"
+          className="w-full flex items-center justify-center gap-1.5 px-3 py-2 rounded-xl bg-[#5E0B15] hover:bg-[#7A1C1C] text-xs font-semibold text-[#ECC572]"
+        >
+          <ExternalLink className="w-3.5 h-3.5" />
+          <span>View Live Website</span>
+        </Link>
         <button
           type="button"
           onClick={handleLogout}
-          className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-white/10 hover:bg-white/20 text-sm font-semibold text-[#ECC572] self-start sm:self-auto cursor-pointer"
+          className="w-full flex items-center justify-center gap-1.5 px-3 py-2 rounded-xl bg-black/25 hover:bg-black/40 text-xs font-semibold text-white cursor-pointer"
         >
-          <LogOut className="w-4 h-4" />
+          <LogOut className="w-3.5 h-3.5" />
           <span>Sign Out</span>
         </button>
       </div>
+    </div>
+  );
 
-      {notice && (
-        <div className="p-3.5 rounded-2xl bg-emerald-50 border border-emerald-200 text-emerald-900 text-sm flex items-center justify-between gap-3">
-          <span className="inline-flex items-center gap-2">
-            <CheckCircle2 className="w-4 h-4 text-emerald-700" />
-            {notice}
-          </span>
-          <button
-            type="button"
-            onClick={() => setNotice("")}
-            className="text-xs font-bold underline cursor-pointer"
-          >
-            Dismiss
-          </button>
+  return (
+    <div className="min-h-screen bg-[#FDF7EC] flex flex-col lg:flex-row">
+      {/* Desktop Fixed Sidebar */}
+      <aside className="hidden lg:block w-64 shrink-0 border-r border-[#D4A143]/30">
+        <div className="sticky top-0 h-screen">{SidebarContent}</div>
+      </aside>
+
+      {/* Mobile Drawer */}
+      {mobileNavOpen && (
+        <div className="fixed inset-0 z-50 lg:hidden">
+          <div
+            className="fixed inset-0 bg-black/60"
+            onClick={() => setMobileNavOpen(false)}
+          />
+          <aside className="fixed top-0 left-0 bottom-0 w-72 z-10 shadow-2xl">
+            <button
+              type="button"
+              onClick={() => setMobileNavOpen(false)}
+              className="absolute top-3 right-3 w-8 h-8 rounded-full bg-white/15 text-white flex items-center justify-center"
+              aria-label="Close navigation"
+            >
+              <X className="w-4 h-4" />
+            </button>
+            {SidebarContent}
+          </aside>
         </div>
       )}
 
-      {/* Navigation Tabs */}
-      <div className="flex items-center gap-2 overflow-x-auto pb-1">
-        {(
-          [
-            { key: "dashboard", label: "Dashboard", icon: LayoutDashboard },
-            { key: "products", label: "Menu & Products", icon: UtensilsCrossed },
-            { key: "orders", label: "Orders", icon: ShoppingBag },
-            { key: "bookings", label: "Bookings & Banquet", icon: CalendarDays },
-            { key: "content", label: "Site Content", icon: FileText },
-          ] as const
-        ).map((tab) => {
-          const Icon = tab.icon;
-          return (
+      {/* Main Content */}
+      <div className="flex-1 min-w-0">
+        {/* Top Bar */}
+        <header className="sticky top-0 z-30 bg-white/95 backdrop-blur-sm border-b border-[#D4A143]/35 px-4 sm:px-6 py-3 flex flex-wrap items-center justify-between gap-3">
+          <div className="flex items-center gap-3">
             <button
-              key={tab.key}
               type="button"
-              onClick={() => setActiveTab(tab.key)}
-              className={`inline-flex items-center gap-2 px-4 py-2.5 rounded-full text-xs sm:text-sm font-semibold whitespace-nowrap border transition-colors cursor-pointer ${
-                activeTab === tab.key
-                  ? "bg-[#5E0B15] text-[#ECC572] border-[#5E0B15]"
-                  : "bg-white text-[#3D050C] border-[#D4A143]/40 hover:bg-[#F6EAD4]"
-              }`}
+              onClick={() => setMobileNavOpen(true)}
+              className="lg:hidden p-2 rounded-xl bg-[#FDF7EC] border border-[#D4A143]/40 text-[#5E0B15]"
+              aria-label="Open menu"
             >
-              <Icon className="w-4 h-4" />
-              <span>{tab.label}</span>
+              <MenuIcon className="w-5 h-5" />
             </button>
-          );
-        })}
-      </div>
+            <div>
+              <h1 className="font-display text-xl sm:text-2xl font-bold text-[#3D050C]">
+                {NAV_ITEMS.find((n) => n.key === activeTab)?.label}
+              </h1>
+              <p className="text-xs text-[#664941]">
+                MySQL + Prisma Live Restaurant Management
+              </p>
+            </div>
+          </div>
 
-      {loading ? (
-        <div className="bg-white/90 rounded-3xl p-12 text-center text-[#664941] flex items-center justify-center gap-2">
-          <Loader2 className="w-5 h-5 animate-spin" />
-          <span>Loading live restaurant data...</span>
-        </div>
-      ) : (
-        <>
-          {/* TAB 1: DASHBOARD */}
-          {activeTab === "dashboard" && stats && (
-            <div className="space-y-6">
-              <div className="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4">
-                {[
-                  { label: "Total Orders", value: stats.totalOrders },
-                  { label: "Pending / Active Orders", value: stats.pendingOrders },
-                  { label: "Completed Orders", value: stats.completedOrders },
-                  { label: "Today's Orders", value: stats.todayOrders },
-                  {
-                    label: "Verified Paid Revenue",
-                    value: `₹${stats.paidRevenue}`,
-                  },
-                  { label: "Menu Dishes", value: stats.totalProducts },
-                  {
-                    label: "Pending Table Requests",
-                    value: stats.pendingReservations,
-                  },
-                  { label: "New Banquet Enquiries", value: stats.newEnquiries },
-                ].map((kpi) => (
-                  <div
-                    key={kpi.label}
-                    className="bg-white/95 rounded-2xl border border-[#D4A143]/40 p-4 sm:p-5 shadow-xs"
-                  >
-                    <p className="text-xs font-semibold uppercase tracking-wider text-[#664941]">
-                      {kpi.label}
-                    </p>
-                    <p className="font-display text-2xl sm:text-3xl font-bold text-[#5E0B15] mt-1">
-                      {kpi.value}
-                    </p>
-                  </div>
-                ))}
+          <div className="flex flex-wrap items-center gap-2">
+            {activeTab === "dashboard" && (
+              <div className="flex items-center gap-1.5 text-xs">
+                <input
+                  type="date"
+                  value={dateFrom}
+                  onChange={(e) => setDateFrom(e.target.value)}
+                  className="px-2.5 py-1.5 rounded-lg bg-[#FDF7EC] border border-[#D4A143]/45"
+                  aria-label="From date"
+                />
+                <span className="text-[#664941]">to</span>
+                <input
+                  type="date"
+                  value={dateTo}
+                  onChange={(e) => setDateTo(e.target.value)}
+                  className="px-2.5 py-1.5 rounded-lg bg-[#FDF7EC] border border-[#D4A143]/45"
+                  aria-label="To date"
+                />
               </div>
+            )}
+            <button
+              type="button"
+              onClick={loadAllData}
+              className="px-3.5 py-1.5 rounded-full bg-[#FDF7EC] border border-[#D4A143]/50 text-xs font-semibold text-[#5E0B15] inline-flex items-center gap-1.5 hover:bg-[#F6EAD4] cursor-pointer"
+            >
+              <RefreshCw className={`w-3.5 h-3.5 ${loading ? "animate-spin" : ""}`} />
+              <span>Refresh</span>
+            </button>
+          </div>
+        </header>
 
-              <div className="bg-white/95 rounded-3xl border border-[#D4A143]/40 p-5 sm:p-6">
-                <h2 className="font-display text-xl font-bold text-[#3D050C] mb-4">
-                  Recent Orders
-                </h2>
-                {recentOrders.length === 0 ? (
-                  <p className="text-sm text-[#664941]">
-                    No orders placed yet.
-                  </p>
-                ) : (
-                  <div className="overflow-x-auto">
-                    <table className="w-full text-sm text-left">
-                      <thead>
-                        <tr className="border-b border-[#D4A143]/30 text-xs uppercase text-[#8B1524]">
-                          <th className="py-2 pr-3">Ref</th>
-                          <th className="py-2 pr-3">Customer</th>
-                          <th className="py-2 pr-3">Total</th>
-                          <th className="py-2 pr-3">Payment</th>
-                          <th className="py-2">Status</th>
-                        </tr>
-                      </thead>
-                      <tbody className="divide-y divide-[#D4A143]/15">
-                        {recentOrders.map((o) => (
-                          <tr key={o.id}>
-                            <td className="py-2.5 pr-3 font-mono font-bold text-[#5E0B15]">
-                              {o.orderRef}
-                            </td>
-                            <td className="py-2.5 pr-3">{o.customerName}</td>
-                            <td className="py-2.5 pr-3 font-semibold">
-                              ₹{o.totalAmount}
-                            </td>
-                            <td className="py-2.5 pr-3 capitalize">
-                              {o.paymentStatus.replace("_", " ")}
-                            </td>
-                            <td className="py-2.5 font-semibold">
-                              {o.orderStatus}
-                            </td>
-                          </tr>
-                        ))}
-                      </tbody>
-                    </table>
-                  </div>
-                )}
-              </div>
+        <div className="p-4 sm:p-6 lg:p-8 space-y-6">
+          {notice && (
+            <div className="p-3.5 rounded-2xl bg-emerald-50 border border-emerald-200 text-emerald-900 text-sm flex items-center gap-2 shadow-xs">
+              <CheckCircle2 className="w-4 h-4 text-emerald-700 shrink-0" />
+              <span>{notice}</span>
             </div>
           )}
 
-          {/* TAB 2: PRODUCT MANAGEMENT */}
-          {activeTab === "products" && (
-            <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
-              <div className="lg:col-span-5 space-y-5">
-                <form
-                  onSubmit={handleSaveProduct}
-                  className="bg-white/95 rounded-3xl border border-[#D4A143]/45 p-5 sm:p-6 space-y-4 shadow-xs"
-                >
-                  <div className="flex items-center justify-between">
-                    <h2 className="font-display text-xl font-bold text-[#3D050C]">
-                      {editingId ? "Edit Dish" : "Add New Dish"}
-                    </h2>
-                    {editingId && (
-                      <button
-                        type="button"
-                        onClick={resetProductForm}
-                        className="text-xs font-semibold text-[#8B1524] underline cursor-pointer"
+          {loading && !stats ? (
+            <div className="py-16 text-center text-[#664941] flex items-center justify-center gap-2">
+              <Loader2 className="w-5 h-5 animate-spin text-[#5E0B15]" />
+              <span>Loading database analytics...</span>
+            </div>
+          ) : (
+            <>
+              {/* DASHBOARD OVERVIEW */}
+              {activeTab === "dashboard" && stats && (
+                <div className="space-y-6">
+                  <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5 gap-3.5">
+                    {[
+                      { label: "Total Orders", value: stats.totalOrders },
+                      { label: "Today's Orders", value: stats.todayOrders },
+                      { label: "Pending Orders", value: stats.pendingOrders },
+                      { label: "Completed Orders", value: stats.completedOrders },
+                      { label: "Total Revenue", value: `₹${stats.totalRevenue}` },
+                      { label: "Today's Revenue", value: `₹${stats.todayRevenue}` },
+                      { label: "Total Customers", value: stats.totalCustomers },
+                      { label: "Table Reservations", value: stats.tableReservations },
+                      { label: "Pending Reservations", value: stats.pendingReservations },
+                      { label: "Banquet Enquiries", value: stats.banquetEnquiries },
+                      { label: "Total Menu Items", value: stats.totalMenuItems },
+                      { label: "Active Menu Items", value: stats.activeMenuItems },
+                      { label: "Contact Messages", value: stats.contactMessages },
+                    ].map((card) => (
+                      <div
+                        key={card.label}
+                        className="bg-white/95 rounded-2xl border border-[#D4A143]/40 p-4 shadow-xs"
                       >
-                        Cancel Edit
-                      </button>
+                        <p className="text-[11px] uppercase tracking-wider font-semibold text-[#8B1524]">
+                          {card.label}
+                        </p>
+                        <p className="font-display text-2xl font-bold text-[#3D050C] mt-1">
+                          {card.value}
+                        </p>
+                      </div>
+                    ))}
+                  </div>
+
+                  {/* 7-Day Revenue & Order Chart */}
+                  <div className="bg-white/95 rounded-2xl border border-[#D4A143]/45 p-5 space-y-4">
+                    <h2 className="font-display text-lg font-bold text-[#3D050C]">
+                      7-Day Orders &amp; Revenue Overview
+                    </h2>
+                    <div className="grid grid-cols-7 gap-2 items-end h-36 pt-4">
+                      {chartSeries.map((pt) => {
+                        const pct = Math.max(6, Math.round((pt.revenue / maxChartRev) * 100));
+                        return (
+                          <div key={pt.date} className="flex flex-col items-center gap-1 h-full justify-end">
+                            <span className="text-[10px] font-bold text-[#5E0B15]">
+                              ₹{pt.revenue}
+                            </span>
+                            <div
+                              className="w-full max-w-[36px] rounded-t-lg bg-gradient-to-t from-[#5E0B15] to-[#D4A143]"
+                              style={{ height: `${pct}%` }}
+                              title={`${pt.date}: ${pt.orders} orders, ₹${pt.revenue}`}
+                            />
+                            <span className="text-[10px] text-[#664941]">
+                              {pt.date.slice(5)} ({pt.orders})
+                            </span>
+                          </div>
+                        );
+                      })}
+                    </div>
+                  </div>
+
+                  {/* Recent Feeds */}
+                  <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
+                    <div className="bg-white/95 rounded-2xl border border-[#D4A143]/45 p-5 space-y-3">
+                      <h3 className="font-display text-lg font-bold text-[#3D050C]">
+                        Recent Orders
+                      </h3>
+                      {recentOrders.length === 0 ? (
+                        <p className="text-sm text-[#664941]">No orders placed yet.</p>
+                      ) : (
+                        <div className="divide-y divide-[#D4A143]/25">
+                          {recentOrders.map((o) => (
+                            <div key={o.id} className="py-2.5 flex justify-between text-sm">
+                              <div>
+                                <p className="font-semibold text-[#3D050C]">
+                                  {o.orderRef} • {o.customerName}
+                                </p>
+                                <p className="text-xs text-[#664941]">
+                                  {o.orderStatus} • ₹{o.totalAmount}
+                                </p>
+                              </div>
+                              <button
+                                type="button"
+                                onClick={() => setActiveTab("orders")}
+                                className="text-xs font-semibold text-[#5E0B15] underline cursor-pointer"
+                              >
+                                Manage
+                              </button>
+                            </div>
+                          ))}
+                        </div>
+                      )}
+                    </div>
+
+                    <div className="bg-white/95 rounded-2xl border border-[#D4A143]/45 p-5 space-y-3">
+                      <h3 className="font-display text-lg font-bold text-[#3D050C]">
+                        Recent Reservations &amp; Banquet Enquiries
+                      </h3>
+                      {recentReservations.length === 0 && recentEnquiries.length === 0 ? (
+                        <p className="text-sm text-[#664941]">No bookings or enquiries yet.</p>
+                      ) : (
+                        <div className="divide-y divide-[#D4A143]/25 text-sm">
+                          {recentReservations.map((r) => (
+                            <div key={`r-${r.id}`} className="py-2 flex justify-between">
+                              <span>
+                                <strong>{r.reservationRef}</strong> • {r.customerName} ({r.guestCount} guests)
+                              </span>
+                              <span className="text-xs font-semibold text-[#8B1524]">{r.status}</span>
+                            </div>
+                          ))}
+                          {recentEnquiries.map((e) => (
+                            <div key={`e-${e.id}`} className="py-2 flex justify-between">
+                              <span>
+                                <strong>{e.enquiryRef}</strong> • {e.customerName} ({e.eventType})
+                              </span>
+                              <span className="text-xs font-semibold text-[#8B1524]">{e.status}</span>
+                            </div>
+                          ))}
+                        </div>
+                      )}
+                    </div>
+                  </div>
+
+                  {/* Recent Admin Activity */}
+                  <div className="bg-white/95 rounded-2xl border border-[#D4A143]/45 p-5 space-y-3">
+                    <h3 className="font-display text-lg font-bold text-[#3D050C]">
+                      Recent Admin Activities
+                    </h3>
+                    {recentActivities.length === 0 ? (
+                      <p className="text-sm text-[#664941]">No admin actions logged yet.</p>
+                    ) : (
+                      <div className="divide-y divide-[#D4A143]/20 text-xs">
+                        {recentActivities.map((a) => (
+                          <div key={a.id} className="py-2 flex justify-between">
+                            <span>
+                              <strong>@{a.adminUsername}</strong> performed{" "}
+                              <strong>{a.action}</strong> on <strong>{a.module}</strong>
+                            </span>
+                            <span className="text-[#664941]">
+                              {new Date(a.createdAt).toLocaleString("en-IN")}
+                            </span>
+                          </div>
+                        ))}
+                      </div>
                     )}
                   </div>
+                </div>
+              )}
 
-                  <div>
-                    <label className="block text-xs font-semibold text-[#5E0B15] mb-1">
-                      Dish Name *
-                    </label>
-                    <input
-                      type="text"
-                      required
-                      value={prodName}
-                      onChange={(e) => setProdName(e.target.value)}
-                      className="w-full px-3 py-2 rounded-xl bg-[#FDF7EC] border border-[#D4A143]/45 text-sm"
-                    />
-                  </div>
+              {/* MENU MANAGEMENT */}
+              {activeTab === "products" && (
+                <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+                  <form
+                    onSubmit={handleSaveProduct}
+                    className="lg:col-span-5 bg-white/95 rounded-2xl border border-[#D4A143]/45 p-5 space-y-3.5"
+                  >
+                    <h2 className="font-display text-xl font-bold text-[#3D050C]">
+                      {editingId ? "Edit Menu Dish" : "Add New Dish"}
+                    </h2>
 
-                  <div className="grid grid-cols-2 gap-3">
-                    <div>
-                      <label className="block text-xs font-semibold text-[#5E0B15] mb-1">
-                        Price (₹) *
-                      </label>
+                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                      <input
+                        type="text"
+                        required
+                        placeholder="Dish Name *"
+                        value={prodName}
+                        onChange={(e) => setProdName(e.target.value)}
+                        className="px-3 py-2 rounded-xl bg-[#FDF7EC] border border-[#D4A143]/45 text-sm"
+                      />
+                      <input
+                        type="text"
+                        placeholder="Telugu Name (optional)"
+                        value={prodTelugu}
+                        onChange={(e) => setProdTelugu(e.target.value)}
+                        className="px-3 py-2 rounded-xl bg-[#FDF7EC] border border-[#D4A143]/45 text-sm"
+                      />
+                    </div>
+
+                    <div className="grid grid-cols-2 sm:grid-cols-3 gap-3">
                       <input
                         type="number"
                         required
-                        min={1}
+                        min="1"
+                        placeholder="Price (₹) *"
                         value={prodPrice}
                         onChange={(e) => setProdPrice(e.target.value)}
-                        className="w-full px-3 py-2 rounded-xl bg-[#FDF7EC] border border-[#D4A143]/45 text-sm"
+                        className="px-3 py-2 rounded-xl bg-[#FDF7EC] border border-[#D4A143]/45 text-sm"
                       />
-                    </div>
-                    <div>
-                      <label className="block text-xs font-semibold text-[#5E0B15] mb-1">
-                        Veg / Non-Veg
-                      </label>
                       <select
-                        value={prodVegType}
-                        onChange={(e) =>
-                          setProdVegType(e.target.value as "veg" | "non-veg")
-                        }
-                        className="w-full px-3 py-2 rounded-xl bg-[#FDF7EC] border border-[#D4A143]/45 text-sm"
+                        value={prodCategory}
+                        onChange={(e) => setProdCategory(e.target.value)}
+                        className="px-3 py-2 rounded-xl bg-[#FDF7EC] border border-[#D4A143]/45 text-sm"
                       >
-                        <option value="non-veg">Non-Veg</option>
-                        <option value="veg">Veg</option>
+                        {categories.map((c) => (
+                          <option key={c.id} value={c.slug}>
+                            {c.name}
+                          </option>
+                        ))}
+                      </select>
+                      <select
+                        value={prodSpice}
+                        onChange={(e) =>
+                          setProdSpice(e.target.value as "mild" | "medium" | "spicy" | "")
+                        }
+                        className="px-3 py-2 rounded-xl bg-[#FDF7EC] border border-[#D4A143]/45 text-sm"
+                      >
+                        <option value="">No Spice Tag</option>
+                        <option value="mild">Mild</option>
+                        <option value="medium">Medium</option>
+                        <option value="spicy">Spicy</option>
                       </select>
                     </div>
-                  </div>
 
-                  <div>
-                    <label className="block text-xs font-semibold text-[#5E0B15] mb-1">
-                      Category
-                    </label>
-                    <select
-                      value={prodCategory}
-                      onChange={(e) => setProdCategory(e.target.value)}
-                      className="w-full px-3 py-2 rounded-xl bg-[#FDF7EC] border border-[#D4A143]/45 text-sm"
-                    >
-                      {categories.map((c) => (
-                        <option key={c.slug} value={c.slug}>
-                          {c.name}
-                        </option>
-                      ))}
-                    </select>
-                  </div>
+                    <div className="flex gap-4 text-sm">
+                      <label className="inline-flex items-center gap-1.5">
+                        <input
+                          type="radio"
+                          checked={prodVegType === "non-veg"}
+                          onChange={() => setProdVegType("non-veg")}
+                        />
+                        <span>Non-Veg</span>
+                      </label>
+                      <label className="inline-flex items-center gap-1.5">
+                        <input
+                          type="radio"
+                          checked={prodVegType === "veg"}
+                          onChange={() => setProdVegType("veg")}
+                        />
+                        <span>Vegetarian</span>
+                      </label>
+                    </div>
 
-                  <div>
-                    <label className="block text-xs font-semibold text-[#5E0B15] mb-1">
-                      Description
-                    </label>
                     <textarea
-                      rows={2}
+                      rows={3}
+                      placeholder="Dish description..."
                       value={prodDesc}
                       onChange={(e) => setProdDesc(e.target.value)}
                       className="w-full px-3 py-2 rounded-xl bg-[#FDF7EC] border border-[#D4A143]/45 text-sm"
                     />
-                  </div>
 
-                  <div>
-                    <label className="block text-xs font-semibold text-[#5E0B15] mb-1">
-                      Dish Photograph
-                    </label>
-                    <div className="flex gap-2">
+                    <div className="space-y-2">
+                      <div className="flex items-center gap-3">
+                        <img
+                          src={prodImage}
+                          alt="Preview"
+                          className="w-14 h-14 rounded-xl object-cover border border-[#D4A143]/40 bg-[#F6EAD4]"
+                        />
+                        <label className="inline-flex items-center gap-2 px-3.5 py-2 rounded-xl bg-[#FDF7EC] border border-[#D4A143]/50 text-xs font-semibold text-[#5E0B15] cursor-pointer">
+                          {uploadingImg ? (
+                            <Loader2 className="w-3.5 h-3.5 animate-spin" />
+                          ) : (
+                            <Upload className="w-3.5 h-3.5" />
+                          )}
+                          <span>Upload Image</span>
+                          <input
+                            type="file"
+                            accept="image/*"
+                            onChange={handleImageUpload}
+                            className="hidden"
+                          />
+                        </label>
+                      </div>
                       <input
                         type="text"
+                        placeholder="Or paste image URL"
                         value={prodImage}
                         onChange={(e) => setProdImage(e.target.value)}
-                        className="flex-1 px-3 py-2 rounded-xl bg-[#FDF7EC] border border-[#D4A143]/45 text-xs"
+                        className="w-full px-3 py-1.5 rounded-xl bg-[#FDF7EC] border border-[#D4A143]/40 text-xs"
                       />
-                      <label className="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl bg-[#5E0B15] text-[#ECC572] text-xs font-semibold cursor-pointer">
-                        <Upload className="w-3.5 h-3.5" />
-                        <span>{uploadingImg ? "..." : "Upload"}</span>
+                    </div>
+
+                    <div className="flex flex-wrap gap-4 text-xs">
+                      <label className="inline-flex items-center gap-1.5">
                         <input
-                          type="file"
-                          accept="image/png,image/jpeg,image/webp"
-                          onChange={handleImageUpload}
-                          className="hidden"
+                          type="checkbox"
+                          checked={prodAvailable}
+                          onChange={(e) => setProdAvailable(e.target.checked)}
                         />
+                        <span>Available for Order</span>
+                      </label>
+                      <label className="inline-flex items-center gap-1.5">
+                        <input
+                          type="checkbox"
+                          checked={prodSignature}
+                          onChange={(e) => setProdSignature(e.target.checked)}
+                        />
+                        <span>Signature / Featured Dish</span>
                       </label>
                     </div>
-                  </div>
 
-                  <div className="flex items-center gap-5 text-sm">
-                    <label className="inline-flex items-center gap-2 cursor-pointer">
-                      <input
-                        type="checkbox"
-                        checked={prodAvailable}
-                        onChange={(e) => setProdAvailable(e.target.checked)}
-                        className="accent-[#5E0B15]"
-                      />
-                      <span>Available</span>
-                    </label>
-                    <label className="inline-flex items-center gap-2 cursor-pointer">
-                      <input
-                        type="checkbox"
-                        checked={prodSignature}
-                        onChange={(e) => setProdSignature(e.target.checked)}
-                        className="accent-[#5E0B15]"
-                      />
-                      <span>Signature Highlight</span>
-                    </label>
-                  </div>
+                    <div className="flex gap-2">
+                      <button
+                        type="submit"
+                        className="btn-maroon flex-1 py-2.5 rounded-full text-sm font-semibold inline-flex items-center justify-center gap-1.5 cursor-pointer"
+                      >
+                        <Plus className="w-4 h-4" />
+                        <span>{editingId ? "Update Dish" : "Add Dish"}</span>
+                      </button>
+                      {editingId && (
+                        <button
+                          type="button"
+                          onClick={resetProductForm}
+                          className="px-4 py-2.5 rounded-full border border-[#D4A143] text-xs font-semibold cursor-pointer"
+                        >
+                          Cancel
+                        </button>
+                      )}
+                    </div>
 
-                  <button
-                    type="submit"
-                    className="btn-maroon w-full py-2.5 rounded-full text-sm font-semibold inline-flex items-center justify-center gap-1.5 cursor-pointer"
-                  >
-                    <Plus className="w-4 h-4 text-[#ECC572]" />
-                    <span>{editingId ? "Save Changes" : "Add Dish to Menu"}</span>
-                  </button>
-                </form>
-
-                <form
-                  onSubmit={handleCreateCategory}
-                  className="bg-white/95 rounded-2xl border border-[#D4A143]/45 p-4 flex gap-2"
-                >
-                  <input
-                    type="text"
-                    value={newCategoryName}
-                    onChange={(e) => setNewCategoryName(e.target.value)}
-                    placeholder="New category name..."
-                    className="flex-1 px-3 py-2 rounded-xl bg-[#FDF7EC] border border-[#D4A143]/45 text-sm"
-                  />
-                  <button
-                    type="submit"
-                    className="btn-gold px-4 py-2 rounded-xl text-xs font-bold cursor-pointer"
-                  >
-                    Add Category
-                  </button>
-                </form>
-              </div>
-
-              <div className="lg:col-span-7 bg-white/95 rounded-3xl border border-[#D4A143]/45 p-5 space-y-3">
-                <h2 className="font-display text-xl font-bold text-[#3D050C]">
-                  Menu Catalog ({products.length} items)
-                </h2>
-                <div className="divide-y divide-[#D4A143]/20">
-                  {products.map((p) => (
-                    <div
-                      key={p.id}
-                      className="py-3 flex items-center justify-between gap-3"
-                    >
-                      <div className="flex items-center gap-3 min-w-0">
-                        <img
-                          src={p.imageUrl}
-                          alt={p.name}
-                          className="w-12 h-12 rounded-xl object-cover shrink-0"
+                    <div className="pt-4 border-t border-[#D4A143]/30 space-y-2">
+                      <p className="text-xs font-bold uppercase text-[#8B1524]">
+                        Add New Category
+                      </p>
+                      <div className="flex gap-2">
+                        <input
+                          type="text"
+                          placeholder="e.g. Mocktails"
+                          value={newCategoryName}
+                          onChange={(e) => setNewCategoryName(e.target.value)}
+                          className="flex-1 px-3 py-2 rounded-xl bg-[#FDF7EC] border border-[#D4A143]/45 text-sm"
                         />
-                        <div className="min-w-0">
-                          <p className="font-bold text-sm text-[#3D050C] truncate">
-                            {p.name}
-                          </p>
-                          <p className="text-xs text-[#664941]">
-                            ₹{p.price} • {p.categorySlug} • {p.vegType}
-                          </p>
-                        </div>
-                      </div>
-
-                      <div className="flex items-center gap-2 shrink-0">
                         <button
                           type="button"
-                          onClick={() => handleToggleAvailability(p)}
-                          className={`px-2.5 py-1 rounded-full text-[11px] font-bold cursor-pointer ${
-                            p.isAvailable
-                              ? "bg-emerald-100 text-emerald-800"
-                              : "bg-neutral-200 text-neutral-700"
-                          }`}
+                          onClick={handleCreateCategory}
+                          className="px-4 py-2 rounded-xl bg-[#5E0B15] text-white text-xs font-semibold cursor-pointer"
                         >
-                          {p.isAvailable ? "In Stock" : "Hidden"}
-                        </button>
-                        <button
-                          type="button"
-                          onClick={() => startEditProduct(p)}
-                          aria-label={`Edit ${p.name}`}
-                          className="p-2 rounded-lg hover:bg-[#F6EAD4] text-[#5E0B15] cursor-pointer"
-                        >
-                          <Edit3 className="w-4 h-4" />
-                        </button>
-                        <button
-                          type="button"
-                          onClick={() => handleDeleteProduct(p.id)}
-                          aria-label={`Delete ${p.name}`}
-                          className="p-2 rounded-lg hover:bg-red-50 text-red-700 cursor-pointer"
-                        >
-                          <Trash2 className="w-4 h-4" />
+                          Add
                         </button>
                       </div>
                     </div>
-                  ))}
-                </div>
-              </div>
-            </div>
-          )}
+                  </form>
 
-          {/* TAB 3: ORDER MANAGEMENT */}
-          {activeTab === "orders" && (
-            <div className="bg-white/95 rounded-3xl border border-[#D4A143]/45 p-5 sm:p-6 space-y-4">
-              <h2 className="font-display text-xl font-bold text-[#3D050C]">
-                Customer Orders ({orders.length})
-              </h2>
-              {orders.length === 0 ? (
-                <p className="text-sm text-[#664941]">No orders yet.</p>
-              ) : (
-                <div className="space-y-4">
-                  {orders.map((o) => (
-                    <div
-                      key={o.id}
-                      className="rounded-2xl border border-[#D4A143]/35 bg-[#FDF7EC]/60 p-4 space-y-3"
-                    >
-                      <div className="flex flex-wrap items-center justify-between gap-2">
-                        <div>
-                          <span className="font-mono font-bold text-[#5E0B15]">
-                            {o.orderRef}
+                  <div className="lg:col-span-7 space-y-4">
+                    <div className="bg-white/95 rounded-2xl border border-[#D4A143]/45 p-4 space-y-3">
+                      <div className="flex flex-wrap gap-2">
+                        <input
+                          type="search"
+                          placeholder="Search dishes..."
+                          value={menuSearch}
+                          onChange={(e) => setMenuSearch(e.target.value)}
+                          className="flex-1 min-w-[160px] px-3 py-2 rounded-xl bg-[#FDF7EC] border border-[#D4A143]/45 text-xs"
+                        />
+                        <select
+                          value={menuCatFilter}
+                          onChange={(e) => setMenuCatFilter(e.target.value)}
+                          className="px-3 py-2 rounded-xl bg-[#FDF7EC] border border-[#D4A143]/45 text-xs"
+                        >
+                          <option value="all">All Categories</option>
+                          {categories.map((c) => (
+                            <option key={c.id} value={c.slug}>
+                              {c.name}
+                            </option>
+                          ))}
+                        </select>
+                        <select
+                          value={menuVegFilter}
+                          onChange={(e) => setMenuVegFilter(e.target.value as any)}
+                          className="px-3 py-2 rounded-xl bg-[#FDF7EC] border border-[#D4A143]/45 text-xs"
+                        >
+                          <option value="all">Veg &amp; Non-Veg</option>
+                          <option value="veg">Veg Only</option>
+                          <option value="non-veg">Non-Veg Only</option>
+                        </select>
+                        <select
+                          value={menuSort}
+                          onChange={(e) => setMenuSort(e.target.value as any)}
+                          className="px-3 py-2 rounded-xl bg-[#FDF7EC] border border-[#D4A143]/45 text-xs"
+                        >
+                          <option value="default">Sort: Default</option>
+                          <option value="name">Sort: Name</option>
+                          <option value="price_asc">Price: Low to High</option>
+                          <option value="price_desc">Price: High to Low</option>
+                        </select>
+                      </div>
+
+                      {selectedIds.length > 0 && (
+                        <div className="flex items-center gap-2 pt-1 text-xs">
+                          <span className="font-semibold text-[#5E0B15]">
+                            {selectedIds.length} selected:
                           </span>
-                          <span className="text-xs text-[#664941] ml-2">
-                            {new Date(o.createdAt).toLocaleString()}
-                          </span>
+                          <button
+                            type="button"
+                            onClick={() => handleBulkAvailability(true)}
+                            className="px-3 py-1 rounded-full bg-emerald-100 text-emerald-800 font-semibold cursor-pointer"
+                          >
+                            Mark Available
+                          </button>
+                          <button
+                            type="button"
+                            onClick={() => handleBulkAvailability(false)}
+                            className="px-3 py-1 rounded-full bg-amber-100 text-amber-800 font-semibold cursor-pointer"
+                          >
+                            Mark Unavailable
+                          </button>
                         </div>
-                        <span className="font-bold text-[#5E0B15]">
-                          ₹{o.totalAmount} ({o.orderType})
-                        </span>
-                      </div>
+                      )}
+                    </div>
 
-                      <div className="text-sm text-[#3D050C]">
-                        <p>
-                          <strong>{o.customerName}</strong> • {o.phone}
-                        </p>
-                        <p className="text-xs text-[#664941]">
-                          {o.address}, {o.city} {o.pincode}
-                        </p>
-                        {o.paymentRef && (
-                          <p className="text-xs text-[#8B1524] font-mono mt-0.5">
-                            UPI Ref: {o.paymentRef}
-                          </p>
-                        )}
-                      </div>
+                    <div className="bg-white/95 rounded-2xl border border-[#D4A143]/45 p-4 space-y-2.5">
+                      <h2 className="font-display text-lg font-bold text-[#3D050C]">
+                        Menu Items ({filteredProducts.length})
+                      </h2>
+                      <div className="divide-y divide-[#D4A143]/25">
+                        {filteredProducts.map((p) => (
+                          <div
+                            key={p.id}
+                            className="py-3 flex items-center justify-between gap-3"
+                          >
+                            <div className="flex items-center gap-3 min-w-0">
+                              <input
+                                type="checkbox"
+                                checked={selectedIds.includes(p.id)}
+                                onChange={(e) =>
+                                  setSelectedIds((prev) =>
+                                    e.target.checked
+                                      ? [...prev, p.id]
+                                      : prev.filter((id) => id !== p.id)
+                                  )
+                                }
+                              />
+                              <img
+                                src={p.imageUrl}
+                                alt={p.name}
+                                className="w-12 h-12 rounded-xl object-cover shrink-0 bg-[#F6EAD4]"
+                              />
+                              <div className="min-w-0">
+                                <p className="font-semibold text-sm text-[#3D050C] truncate">
+                                  {p.name}
+                                </p>
+                                <p className="text-xs text-[#664941]">
+                                  ₹{p.price} • {p.categorySlug} •{" "}
+                                  <span
+                                    className={
+                                      p.isAvailable ? "text-emerald-700" : "text-red-700"
+                                    }
+                                  >
+                                    {p.isAvailable ? "Available" : "Unavailable"}
+                                  </span>
+                                  {p.isSignature ? " • ★ Signature" : ""}
+                                </p>
+                              </div>
+                            </div>
 
-                      <div className="text-xs text-[#4A2B24] space-y-1">
-                        {o.items.map((item, idx) => (
-                          <p key={idx}>
-                            {item.quantity} × {item.name} (₹{item.lineTotal})
-                          </p>
+                            <div className="flex items-center gap-2 shrink-0">
+                              <button
+                                type="button"
+                                onClick={() => startEditProduct(p)}
+                                className="p-2 rounded-lg bg-[#FDF7EC] border border-[#D4A143]/40 text-[#5E0B15] cursor-pointer"
+                                title="Edit dish"
+                              >
+                                <Edit3 className="w-4 h-4" />
+                              </button>
+                              <button
+                                type="button"
+                                onClick={() => handleDeleteProduct(p.id, p.name)}
+                                className="p-2 rounded-lg bg-red-50 text-red-700 hover:bg-red-100 cursor-pointer"
+                                title="Delete dish"
+                              >
+                                <Trash2 className="w-4 h-4" />
+                              </button>
+                            </div>
+                          </div>
                         ))}
                       </div>
-
-                      <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-2">
-                        <div>
-                          <label className="block text-[11px] font-bold uppercase text-[#5E0B15] mb-1">
-                            Order Status
-                          </label>
-                          <select
-                            value={o.orderStatus}
-                            onChange={(e) =>
-                              handleUpdateOrder(o.id, {
-                                orderStatus: e.target.value as OrderStatus,
-                              })
-                            }
-                            className="w-full px-3 py-2 rounded-xl bg-white border border-[#D4A143]/45 text-xs font-semibold"
-                          >
-                            {[
-                              "Order Placed",
-                              "Order Accepted",
-                              "Preparing",
-                              "Ready for Pickup",
-                              "Out for Delivery",
-                              "Delivered",
-                              "Cancelled",
-                            ].map((st) => (
-                              <option key={st} value={st}>
-                                {st}
-                              </option>
-                            ))}
-                          </select>
-                        </div>
-
-                        <div>
-                          <label className="block text-[11px] font-bold uppercase text-[#5E0B15] mb-1">
-                            Payment Verification ({o.paymentMethod.toUpperCase()})
-                          </label>
-                          <select
-                            value={o.paymentStatus}
-                            onChange={(e) =>
-                              handleUpdateOrder(o.id, {
-                                paymentStatus: e.target.value as PaymentStatus,
-                              })
-                            }
-                            className="w-full px-3 py-2 rounded-xl bg-white border border-[#D4A143]/45 text-xs font-semibold"
-                          >
-                            <option value="pending">Pending</option>
-                            <option value="awaiting_verification">
-                              Awaiting Verification
-                            </option>
-                            <option value="paid">Verified &amp; Paid</option>
-                            <option value="failed">Failed</option>
-                          </select>
-                        </div>
-                      </div>
                     </div>
-                  ))}
+                  </div>
                 </div>
               )}
-            </div>
+
+              {/* ORDERS */}
+              {activeTab === "orders" && (
+                <AdminOperationsPanel
+                  mode="orders"
+                  orders={orders}
+                  reservations={reservations}
+                  enquiries={enquiries}
+                  messages={messages}
+                  onRefresh={loadAllData}
+                  onNotify={showNotice}
+                />
+              )}
+
+              {/* RESERVATIONS & BANQUET ENQUIRIES */}
+              {activeTab === "bookings" && (
+                <AdminOperationsPanel
+                  mode="bookings"
+                  orders={orders}
+                  reservations={reservations}
+                  enquiries={enquiries}
+                  messages={messages}
+                  onRefresh={loadAllData}
+                  onNotify={showNotice}
+                />
+              )}
+
+              {/* CONTACT MESSAGES */}
+              {activeTab === "messages" && (
+                <AdminOperationsPanel
+                  mode="messages"
+                  orders={orders}
+                  reservations={reservations}
+                  enquiries={enquiries}
+                  messages={messages}
+                  onRefresh={loadAllData}
+                  onNotify={showNotice}
+                />
+              )}
+
+              {/* WEBSITE CMS */}
+              {activeTab === "cms" && <AdminCmsPanel onNotify={showNotice} />}
+
+              {/* CUSTOMERS, LOGS & USERS */}
+              {activeTab === "security" && <AdminSecurityPanel onNotify={showNotice} />}
+            </>
           )}
-
-          {/* TAB 4: BOOKINGS & BANQUET */}
-          {activeTab === "bookings" && (
-            <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
-              <div className="bg-white/95 rounded-3xl border border-[#D4A143]/45 p-5 space-y-4">
-                <h2 className="font-display text-xl font-bold text-[#3D050C]">
-                  Table Reservations ({reservations.length})
-                </h2>
-                {reservations.length === 0 ? (
-                  <p className="text-sm text-[#664941]">
-                    No table requests yet.
-                  </p>
-                ) : (
-                  <div className="space-y-3">
-                    {reservations.map((r) => (
-                      <div
-                        key={r.id}
-                        className="p-3.5 rounded-2xl border border-[#D4A143]/30 bg-[#FDF7EC]/60 space-y-2 text-sm"
-                      >
-                        <div className="flex justify-between font-bold text-[#5E0B15]">
-                          <span>{r.customerName}</span>
-                          <span className="font-mono text-xs">
-                            {r.reservationRef}
-                          </span>
-                        </div>
-                        <p className="text-xs text-[#4A2B24]">
-                          {r.reservationDate} at {r.reservationTime} •{" "}
-                          {r.guestCount} guests
-                        </p>
-                        <div className="flex items-center justify-between gap-2 pt-1">
-                          <a
-                            href={`tel:${r.phone}`}
-                            className="inline-flex items-center gap-1 text-xs font-semibold text-[#8B1524] underline"
-                          >
-                            <Phone className="w-3.5 h-3.5" />
-                            {r.phone}
-                          </a>
-                          <select
-                            value={r.status}
-                            onChange={(e) =>
-                              handleUpdateReservation(r.id, e.target.value)
-                            }
-                            className="px-2.5 py-1 rounded-lg bg-white border border-[#D4A143]/45 text-xs font-semibold"
-                          >
-                            {["Pending", "Confirmed", "Completed", "Cancelled"].map(
-                              (s) => (
-                                <option key={s} value={s}>
-                                  {s}
-                                </option>
-                              )
-                            )}
-                          </select>
-                        </div>
-                      </div>
-                    ))}
-                  </div>
-                )}
-              </div>
-
-              <div className="bg-white/95 rounded-3xl border border-[#D4A143]/45 p-5 space-y-4">
-                <h2 className="font-display text-xl font-bold text-[#3D050C]">
-                  Banquet Enquiries ({enquiries.length})
-                </h2>
-                {enquiries.length === 0 ? (
-                  <p className="text-sm text-[#664941]">
-                    No banquet enquiries yet.
-                  </p>
-                ) : (
-                  <div className="space-y-3">
-                    {enquiries.map((e) => (
-                      <div
-                        key={e.id}
-                        className="p-3.5 rounded-2xl border border-[#D4A143]/30 bg-[#FDF7EC]/60 space-y-2 text-sm"
-                      >
-                        <div className="flex justify-between font-bold text-[#5E0B15]">
-                          <span>
-                            {e.customerName} ({e.eventType})
-                          </span>
-                          <span className="font-mono text-xs">
-                            {e.enquiryRef}
-                          </span>
-                        </div>
-                        <p className="text-xs text-[#4A2B24]">
-                          Date: {e.eventDate} • {e.guestCount} guests
-                        </p>
-                        {e.message && (
-                          <p className="text-xs italic text-[#664941]">
-                            &ldquo;{e.message}&rdquo;
-                          </p>
-                        )}
-                        <div className="flex items-center justify-between gap-2 pt-1">
-                          <a
-                            href={`tel:${e.phone}`}
-                            className="inline-flex items-center gap-1 text-xs font-semibold text-[#8B1524] underline"
-                          >
-                            <Phone className="w-3.5 h-3.5" />
-                            {e.phone}
-                          </a>
-                          <select
-                            value={e.status}
-                            onChange={(ev) =>
-                              handleUpdateEnquiry(e.id, ev.target.value)
-                            }
-                            className="px-2.5 py-1 rounded-lg bg-white border border-[#D4A143]/45 text-xs font-semibold"
-                          >
-                            {[
-                              "New",
-                              "Contacted",
-                              "Site Visit Scheduled",
-                              "Booked",
-                              "Closed",
-                            ].map((s) => (
-                              <option key={s} value={s}>
-                                {s}
-                              </option>
-                            ))}
-                          </select>
-                        </div>
-                      </div>
-                    ))}
-                  </div>
-                )}
-              </div>
-            </div>
-          )}
-
-          {/* TAB 5: SITE CONTENT */}
-          {activeTab === "content" && siteContent && (
-            <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
-              <div className="bg-white/95 rounded-3xl border border-[#D4A143]/45 p-5 sm:p-6 space-y-4">
-                <h2 className="font-display text-xl font-bold text-[#3D050C]">
-                  Contact &amp; Delivery Settings
-                </h2>
-                <div className="space-y-3 text-sm">
-                  <div>
-                    <label className="block text-xs font-semibold text-[#5E0B15] mb-1">
-                      Primary Phone
-                    </label>
-                    <input
-                      type="text"
-                      value={siteContent.contact.primaryPhone}
-                      onChange={(e) =>
-                        setSiteContent({
-                          ...siteContent,
-                          contact: {
-                            ...siteContent.contact,
-                            primaryPhone: e.target.value,
-                          },
-                        })
-                      }
-                      className="w-full px-3 py-2 rounded-xl bg-[#FDF7EC] border border-[#D4A143]/45"
-                    />
-                  </div>
-                  <div>
-                    <label className="block text-xs font-semibold text-[#5E0B15] mb-1">
-                      Opening Hours
-                    </label>
-                    <input
-                      type="text"
-                      value={siteContent.contact.openingHours}
-                      onChange={(e) =>
-                        setSiteContent({
-                          ...siteContent,
-                          contact: {
-                            ...siteContent.contact,
-                            openingHours: e.target.value,
-                          },
-                        })
-                      }
-                      className="w-full px-3 py-2 rounded-xl bg-[#FDF7EC] border border-[#D4A143]/45"
-                    />
-                  </div>
-                  <button
-                    type="button"
-                    onClick={() =>
-                      handleSaveSiteContent("contact", siteContent.contact)
-                    }
-                    className="btn-maroon px-5 py-2 rounded-full text-xs font-semibold cursor-pointer"
-                  >
-                    Save Contact Info
-                  </button>
-
-                  <div className="pt-4 border-t border-[#D4A143]/25 space-y-3">
-                    <div>
-                      <label className="block text-xs font-semibold text-[#5E0B15] mb-1">
-                        Restaurant UPI ID
-                      </label>
-                      <input
-                        type="text"
-                        value={siteContent.deliveryConfig.upiId}
-                        onChange={(e) =>
-                          setSiteContent({
-                            ...siteContent,
-                            deliveryConfig: {
-                              ...siteContent.deliveryConfig,
-                              upiId: e.target.value,
-                            },
-                          })
-                        }
-                        className="w-full px-3 py-2 rounded-xl bg-[#FDF7EC] border border-[#D4A143]/45"
-                      />
-                    </div>
-                    <button
-                      type="button"
-                      onClick={() =>
-                        handleSaveSiteContent(
-                          "deliveryConfig",
-                          siteContent.deliveryConfig
-                        )
-                      }
-                      className="btn-gold px-5 py-2 rounded-full text-xs font-bold cursor-pointer"
-                    >
-                      Save Delivery &amp; UPI Config
-                    </button>
-                  </div>
-                </div>
-              </div>
-
-              <div className="bg-white/95 rounded-3xl border border-[#D4A143]/45 p-5 sm:p-6 space-y-4">
-                <h2 className="font-display text-xl font-bold text-[#3D050C]">
-                  About Section Copy
-                </h2>
-                <div className="space-y-3 text-sm">
-                  <div>
-                    <label className="block text-xs font-semibold text-[#5E0B15] mb-1">
-                      Summary
-                    </label>
-                    <textarea
-                      rows={3}
-                      value={siteContent.about.summary}
-                      onChange={(e) =>
-                        setSiteContent({
-                          ...siteContent,
-                          about: {
-                            ...siteContent.about,
-                            summary: e.target.value,
-                          },
-                        })
-                      }
-                      className="w-full px-3 py-2 rounded-xl bg-[#FDF7EC] border border-[#D4A143]/45"
-                    />
-                  </div>
-                  <div>
-                    <label className="block text-xs font-semibold text-[#5E0B15] mb-1">
-                      Extended Story
-                    </label>
-                    <textarea
-                      rows={3}
-                      value={siteContent.about.extendedStory}
-                      onChange={(e) =>
-                        setSiteContent({
-                          ...siteContent,
-                          about: {
-                            ...siteContent.about,
-                            extendedStory: e.target.value,
-                          },
-                        })
-                      }
-                      className="w-full px-3 py-2 rounded-xl bg-[#FDF7EC] border border-[#D4A143]/45"
-                    />
-                  </div>
-                  <button
-                    type="button"
-                    onClick={() =>
-                      handleSaveSiteContent("about", siteContent.about)
-                    }
-                    className="btn-maroon px-5 py-2 rounded-full text-xs font-semibold cursor-pointer"
-                  >
-                    Save About Section
-                  </button>
-                </div>
-              </div>
-            </div>
-          )}
-        </>
-      )}
+        </div>
+      </div>
     </div>
   );
 }
-

@@ -1,20 +1,33 @@
-import { NextResponse } from "next/server";
-import { cookies } from "next/headers";
-import { destroyAdminSession, SESSION_COOKIE_NAME } from "@/lib/auth";
+import { NextRequest, NextResponse } from "next/server";
+import {
+  destroyAdminSession,
+  getCurrentAdmin,
+  logAdminActivity,
+  SESSION_COOKIE_NAME,
+} from "@/lib/auth";
 
-export async function POST() {
-  try {
-    const cookieStore = await cookies();
-    const rawToken = cookieStore.get(SESSION_COOKIE_NAME)?.value;
-    if (rawToken) {
-      destroyAdminSession(rawToken);
-    }
-    const res = NextResponse.json({ success: true });
-    res.cookies.delete(SESSION_COOKIE_NAME);
-    return res;
-  } catch (error) {
-    console.error("POST /api/admin/logout error:", error);
-    return NextResponse.json({ error: "Logout failed." }, { status: 500 });
+export async function POST(req: NextRequest) {
+  const admin = await getCurrentAdmin();
+  const rawToken = req.cookies.get(SESSION_COOKIE_NAME)?.value;
+  if (rawToken) {
+    await destroyAdminSession(rawToken);
   }
-}
+  if (admin) {
+    await logAdminActivity({
+      admin,
+      action: "LOGOUT",
+      module: "auth",
+      recordId: admin.userId,
+    });
+  }
 
+  const res = NextResponse.json({ success: true });
+  res.cookies.set(SESSION_COOKIE_NAME, "", {
+    httpOnly: true,
+    sameSite: "lax",
+    secure: process.env.NODE_ENV === "production",
+    path: "/",
+    maxAge: 0,
+  });
+  return res;
+}
