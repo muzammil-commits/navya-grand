@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useCallback, useEffect, useState } from "react";
+import React, { useCallback, useEffect, useRef, useState } from "react";
 import {
   Plus,
   Trash2,
@@ -17,6 +17,7 @@ import {
   Phone,
   Search,
 } from "lucide-react";
+import { compressImageForUpload } from "@/lib/client-image";
 
 type CmsSection =
   | "hero-slides"
@@ -39,6 +40,8 @@ export function AdminCmsPanel({ onNotify }: Props) {
   const [loading, setLoading] = useState(false);
   const [saving, setSaving] = useState(false);
   const [uploading, setUploading] = useState(false);
+  const [uploadingItemId, setUploadingItemId] = useState<number | null>(null);
+  const cacheRef = useRef<Record<string, any>>({});
 
   // Module data states
   const [items, setItems] = useState<any[]>([]);
@@ -58,8 +61,25 @@ export function AdminCmsPanel({ onNotify }: Props) {
   const [newCategoryId, setNewCategoryId] = useState<number>(1);
   const [newStatus, setNewStatus] = useState<"PUBLISHED" | "DRAFT">("PUBLISHED");
 
-  const loadSection = useCallback(async (sec: CmsSection) => {
-    setLoading(true);
+  const loadSection = useCallback(async (sec: CmsSection, background = false) => {
+    const cached = cacheRef.current[sec];
+    if (cached) {
+      if (sec === "about") {
+        setAboutData(cached.about || null);
+        setPillars(cached.pillars || []);
+      } else if (sec === "contact") {
+        setContactData(cached.contact || null);
+        setDeliveryData(cached.delivery || null);
+        setFooterData(cached.footer || null);
+      } else {
+        setItems(cached.items || []);
+        if (cached.galleryCats) setGalleryCats(cached.galleryCats);
+      }
+      if (!background) return;
+    } else if (!background) {
+      setLoading(true);
+    }
+
     try {
       if (sec === "gallery-images") {
         const [imgRes, catRes] = await Promise.all([
@@ -67,12 +87,16 @@ export function AdminCmsPanel({ onNotify }: Props) {
           fetch("/api/admin/cms/gallery-categories"),
         ]);
         const [imgJson, catJson] = await Promise.all([imgRes.json(), catRes.json()]);
-        setItems(imgJson.items || []);
-        setGalleryCats(catJson.items || []);
-        if (catJson.items?.[0]?.id) setNewCategoryId(catJson.items[0].id);
+        const nextItems = imgJson.items || [];
+        const nextCats = catJson.items || [];
+        cacheRef.current[sec] = { items: nextItems, galleryCats: nextCats };
+        setItems(nextItems);
+        setGalleryCats(nextCats);
+        if (nextCats[0]?.id) setNewCategoryId(nextCats[0].id);
       } else if (sec === "about") {
         const res = await fetch("/api/admin/cms/about");
         const json = await res.json();
+        cacheRef.current[sec] = { about: json.about || null, pillars: json.pillars || [] };
         setAboutData(json.about || null);
         setPillars(json.pillars || []);
       } else if (sec === "contact") {
@@ -86,13 +110,20 @@ export function AdminCmsPanel({ onNotify }: Props) {
           dRes.json(),
           fRes.json(),
         ]);
+        cacheRef.current[sec] = {
+          contact: cJson.contact || null,
+          delivery: dJson.delivery || null,
+          footer: fJson.footer || null,
+        };
         setContactData(cJson.contact || null);
         setDeliveryData(dJson.delivery || null);
         setFooterData(fJson.footer || null);
       } else {
         const res = await fetch(`/api/admin/cms/${sec}`);
         const json = await res.json();
-        setItems(json.items || []);
+        const nextItems = json.items || [];
+        cacheRef.current[sec] = { items: nextItems };
+        setItems(nextItems);
       }
     } finally {
       setLoading(false);
@@ -105,24 +136,31 @@ export function AdminCmsPanel({ onNotify }: Props) {
 
   const handleUpload = async (
     e: React.ChangeEvent<HTMLInputElement>,
-    onUrl: (url: string) => void
+    onUrl: (url: string) => void | Promise<void>,
+    itemId?: number
   ) => {
-    const file = e.target.files?.[0];
-    if (!file) return;
-    setUploading(true);
+    const rawFile = e.target.files?.[0];
+    e.target.value = "";
+    if (!rawFile) return;
+    if (itemId !== undefined) setUploadingItemId(itemId);
+    else setUploading(true);
     try {
+      const file = await compressImageForUpload(rawFile);
       const fd = new FormData();
       fd.append("file", file);
       const res = await fetch("/api/admin/upload", { method: "POST", body: fd });
       const data = await res.json();
       if (res.ok && data.imageUrl) {
-        onUrl(data.imageUrl);
-        onNotify("Image uploaded to storage.");
+        await onUrl(data.imageUrl);
+        onNotify("Image uploaded & saved!");
       } else {
         onNotify(data.error || "Image upload failed.");
       }
+    } catch {
+      onNotify("Network error during image upload.");
     } finally {
       setUploading(false);
+      setUploadingItemId(null);
     }
   };
 
@@ -177,7 +215,8 @@ export function AdminCmsPanel({ onNotify }: Props) {
         setNewDesc("");
         setNewExtra("");
         onNotify("Content added and synchronized.");
-        await loadSection(section);
+        delete cacheRef.current[section];
+        await loadSection(section, true);
       } else {
         const d = await res.json();
         onNotify(d.error || "Failed to add content.");
@@ -197,7 +236,13 @@ export function AdminCmsPanel({ onNotify }: Props) {
       });
       if (res.ok) {
         onNotify("Changes saved & published to live website.");
-        await loadSection(section);
+        if (payload.id) {
+          setItems((prev) =>
+            prev.map((x) => (x.id === payload.id ? { ...x, ...payload } : x))
+          );
+        }
+        delete cacheRef.current[section];
+        loadSection(section, true);
       } else {
         const d = await res.json();
         onNotify(d.error || "Failed to update.");
@@ -214,7 +259,8 @@ export function AdminCmsPanel({ onNotify }: Props) {
     });
     if (res.ok) {
       onNotify("Item deleted.");
-      await loadSection(section);
+      setItems((prev) => prev.filter((x) => x.id !== id));
+      delete cacheRef.current[section];
     } else {
       const d = await res.json();
       onNotify(d.error || "Failed to delete item.");
@@ -785,15 +831,37 @@ export function AdminCmsPanel({ onNotify }: Props) {
                     <div className="flex items-center justify-between gap-2">
                       {item.imageUrl !== undefined && (
                         <label className="px-3 py-1 rounded-full bg-[#F6EAD4] border border-[#D4A143]/50 text-[#5E0B15] font-semibold cursor-pointer inline-flex items-center gap-1">
-                          <Upload className="w-3 h-3" />
-                          <span>Replace Image</span>
+                          {uploadingItemId === item.id ? (
+                            <Loader2 className="w-3 h-3 animate-spin" />
+                          ) : (
+                            <Upload className="w-3 h-3" />
+                          )}
+                          <span>
+                            {uploadingItemId === item.id ? "Uploading..." : "Replace Image"}
+                          </span>
                           <input
                             type="file"
                             accept="image/*"
                             className="hidden"
                             onChange={(e) =>
-                              handleUpload(e, (url) =>
-                                handleUpdateRecord(section, { ...item, imageUrl: url })
+                              handleUpload(
+                                e,
+                                async (url) => {
+                                  const patchPayload: Record<string, any> = {
+                                    ...item,
+                                    imageUrl: url,
+                                  };
+                                  if (section === "hero-slides") {
+                                    patchPayload.mobileImageUrl = url;
+                                  }
+                                  setItems((prev) =>
+                                    prev.map((x) =>
+                                      x.id === item.id ? { ...x, ...patchPayload } : x
+                                    )
+                                  );
+                                  await handleUpdateRecord(section, patchPayload);
+                                },
+                                item.id
                               )
                             }
                           />

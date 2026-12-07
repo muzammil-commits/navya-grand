@@ -407,6 +407,7 @@ model MediaAsset {
   provider     String   @default("local") @db.VarChar(50)
   storageKey   String?  @db.VarChar(500)
   altText      String?  @db.VarChar(255)
+  dataBytes    Bytes?
   uploadedById Int?
   createdAt    DateTime @default(now())
   updatedAt    DateTime @updatedAt

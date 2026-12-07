@@ -30,6 +30,7 @@ import type {
   Product,
   TableReservation,
 } from "@/lib/types";
+import { compressImageForUpload } from "@/lib/client-image";
 import { AdminCmsPanel } from "./admin/AdminCmsPanel";
 import { AdminOperationsPanel } from "./admin/AdminOperationsPanel";
 import { AdminSecurityPanel } from "./admin/AdminSecurityPanel";
@@ -133,35 +134,35 @@ export function AdminDashboardClient({
       if (dateFrom) qs.set("from", dateFrom);
       if (dateTo) qs.set("to", dateTo);
 
-      const [dashRes, prodRes, ordRes, resRes, enqRes, msgRes] = await Promise.all([
-        fetch(`/api/admin/dashboard?${qs.toString()}`),
-        fetch("/api/admin/products"),
-        fetch("/api/admin/orders"),
-        fetch("/api/admin/reservations"),
-        fetch("/api/admin/banquet-enquiries"),
-        fetch("/api/admin/contact-messages"),
-      ]);
-
+      // Load dashboard first so overview renders immediately, then secondary tabs in background
+      const dashRes = await fetch(`/api/admin/dashboard?${qs.toString()}`);
       if (dashRes.status === 401) {
         router.push("/admin/login");
         return;
       }
-
-      const [dash, prod, ord, resv, enq, msgs] = await Promise.all([
-        dashRes.json(),
-        prodRes.json(),
-        ordRes.json(),
-        resRes.json(),
-        enqRes.json(),
-        msgRes.json(),
-      ]);
-
+      const dash = await dashRes.json();
       setStats(dash.stats || null);
       setChartSeries(dash.chartSeries || []);
       setRecentOrders(dash.recentOrders || []);
       setRecentReservations(dash.recentReservations || []);
       setRecentEnquiries(dash.recentEnquiries || []);
       setRecentActivities(dash.recentActivities || []);
+      setLoading(false);
+
+      const [prodRes, ordRes, resRes, enqRes, msgRes] = await Promise.all([
+        fetch("/api/admin/products"),
+        fetch("/api/admin/orders"),
+        fetch("/api/admin/reservations"),
+        fetch("/api/admin/banquet-enquiries"),
+        fetch("/api/admin/contact-messages"),
+      ]);
+      const [prod, ord, resv, enq, msgs] = await Promise.all([
+        prodRes.json(),
+        ordRes.json(),
+        resRes.json(),
+        enqRes.json(),
+        msgRes.json(),
+      ]);
 
       setCategories(prod.categories || []);
       setProducts(prod.products || []);
@@ -214,10 +215,12 @@ export function AdminDashboardClient({
   };
 
   const handleImageUpload = async (e: React.ChangeEvent<HTMLInputElement>) => {
-    const file = e.target.files?.[0];
-    if (!file) return;
+    const rawFile = e.target.files?.[0];
+    e.target.value = "";
+    if (!rawFile) return;
     setUploadingImg(true);
     try {
+      const file = await compressImageForUpload(rawFile);
       const formData = new FormData();
       formData.append("file", file);
       const res = await fetch("/api/admin/upload", { method: "POST", body: formData });
@@ -228,6 +231,8 @@ export function AdminDashboardClient({
       } else {
         showNotice(data.error || "Image upload failed.");
       }
+    } catch {
+      showNotice("Network error during dish image upload.");
     } finally {
       setUploadingImg(false);
     }
@@ -482,10 +487,16 @@ export function AdminDashboardClient({
 
         <div className="p-4 sm:p-6 lg:p-8 space-y-6">
           {notice && (
-            <div className="p-3.5 rounded-2xl bg-emerald-50 border border-emerald-200 text-emerald-900 text-sm flex items-center gap-2 shadow-xs">
-              <CheckCircle2 className="w-4 h-4 text-emerald-700 shrink-0" />
-              <span>{notice}</span>
-            </div>
+            <>
+              <div className="p-3.5 rounded-2xl bg-emerald-50 border border-emerald-200 text-emerald-900 text-sm flex items-center gap-2 shadow-xs">
+                <CheckCircle2 className="w-4 h-4 text-emerald-700 shrink-0" />
+                <span>{notice}</span>
+              </div>
+              <div className="fixed bottom-5 right-5 z-50 max-w-sm px-4 py-3 rounded-2xl bg-[#3D050C] text-[#F8EEDB] border border-[#D4A143] shadow-2xl text-sm flex items-center gap-2.5">
+                <CheckCircle2 className="w-4 h-4 text-[#ECC572] shrink-0" />
+                <span>{notice}</span>
+              </div>
+            </>
           )}
 
           {loading && !stats ? (

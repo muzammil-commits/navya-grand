@@ -41,6 +41,7 @@ export async function GET(req: NextRequest) {
 
     const [
       orders,
+      recentOrderRows,
       todayOrdersList,
       totalCustomers,
       totalReservations,
@@ -58,11 +59,24 @@ export async function GET(req: NextRequest) {
     ] = await Promise.all([
       prisma.order.findMany({
         where: orderWhere,
-        include: { items: true },
+        select: {
+          id: true,
+          orderStatus: true,
+          paymentStatus: true,
+          totalAmount: true,
+          createdAt: true,
+        },
         orderBy: { createdAt: "desc" },
       }),
       prisma.order.findMany({
+        where: orderWhere,
+        include: { items: true },
+        orderBy: { createdAt: "desc" },
+        take: 8,
+      }),
+      prisma.order.findMany({
         where: { createdAt: { gte: todayStart } },
+        select: { orderStatus: true, totalAmount: true },
       }),
       prisma.customer.count(),
       prisma.tableReservation.count(),
@@ -150,7 +164,7 @@ export async function GET(req: NextRequest) {
         unreadContactMessages,
       },
       chartSeries: Array.from(chartMap.values()),
-      recentOrders: orders.slice(0, 8).map((o) => ({
+      recentOrders: recentOrderRows.map((o) => ({
         id: o.id,
         orderRef: o.orderRef,
         customerName: o.customerName,
