@@ -241,7 +241,7 @@ export function AdminDashboardClient({
       } catch {
         // Ignore transient poll errors
       }
-    }, 8000);
+    }, 20000);
     return () => clearInterval(timer);
   }, [soundEnabled, loadDashboardAndCore]);
 

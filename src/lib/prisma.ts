@@ -13,7 +13,7 @@ function getPooledDatabaseUrl(): string | undefined {
   if (!raw) return undefined;
   if (raw.includes("connection_limit=")) return raw;
   const separator = raw.includes("?") ? "&" : "?";
-  return `${raw}${separator}connection_limit=3&pool_timeout=15`;
+  return `${raw}${separator}connection_limit=1&pool_timeout=20`;
 }
 
 const pooledUrl = getPooledDatabaseUrl();
