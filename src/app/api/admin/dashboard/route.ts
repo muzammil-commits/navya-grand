@@ -1,246 +1,178 @@
-import { NextRequest, NextResponse } from "next/server";
+import { NextResponse } from "next/server";
 import { requireAdmin } from "@/lib/auth";
-import {
-  mapBanquetStatusToClient,
-  mapOrderStatusToLabel,
-  mapPaymentStatusToClient,
-  mapReservationStatusToClient,
-} from "@/lib/cms";
 import { prisma } from "@/lib/prisma";
-import type { PaymentMethod } from "@/lib/types";
 
 export const dynamic = "force-dynamic";
 
-export async function GET(req: NextRequest) {
+interface OrderBucket {
+  totalOrders: number;
+  pendingOrders: number;
+  cancelledOrders: number;
+  completedOrders: number;
+  codCount: number;
+  codAmount: number;
+  onlineCount: number;
+  onlineAmount: number;
+  totalAmount: number;
+}
+
+function emptyBucket(): OrderBucket {
+  return {
+    totalOrders: 0,
+    pendingOrders: 0,
+    cancelledOrders: 0,
+    completedOrders: 0,
+    codCount: 0,
+    codAmount: 0,
+    onlineCount: 0,
+    onlineAmount: 0,
+    totalAmount: 0,
+  };
+}
+
+function accumulateOrder(
+  b: OrderBucket,
+  o: { orderStatus: string; paymentMethod: string; totalAmount: number }
+) {
+  b.totalOrders += 1;
+  if (o.orderStatus === "CANCELLED") {
+    b.cancelledOrders += 1;
+  } else if (o.orderStatus === "DELIVERED") {
+    b.completedOrders += 1;
+  } else {
+    b.pendingOrders += 1;
+  }
+
+  if (o.orderStatus !== "CANCELLED") {
+    b.totalAmount = Math.round((b.totalAmount + o.totalAmount) * 100) / 100;
+    if (o.paymentMethod === "COD" || o.paymentMethod === "PICKUP") {
+      b.codCount += 1;
+      b.codAmount = Math.round((b.codAmount + o.totalAmount) * 100) / 100;
+    } else {
+      b.onlineCount += 1;
+      b.onlineAmount = Math.round((b.onlineAmount + o.totalAmount) * 100) / 100;
+    }
+  }
+}
+
+const MONTH_LABELS = [
+  "Jan", "Feb", "Mar", "Apr", "May", "Jun",
+  "Jul", "Aug", "Sep", "Oct", "Nov", "Dec",
+];
+
+export async function GET() {
   const auth = await requireAdmin("dashboard.view");
   if (auth.errorResponse) return auth.errorResponse;
 
   try {
-    const { searchParams } = new URL(req.url);
-    const fromParam = searchParams.get("from");
-    const toParam = searchParams.get("to");
+    const now = new Date();
+    const todayStart = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+    const monthStart = new Date(now.getFullYear(), now.getMonth(), 1);
+    const yearStart = new Date(now.getFullYear(), 0, 1);
 
-    const dateFilter: { gte?: Date; lte?: Date } = {};
-    if (fromParam) {
-      const d = new Date(fromParam);
-      if (!Number.isNaN(d.getTime())) dateFilter.gte = d;
-    }
-    if (toParam) {
-      const d = new Date(toParam);
-      if (!Number.isNaN(d.getTime())) {
-        d.setHours(23, 59, 59, 999);
-        dateFilter.lte = d;
-      }
-    }
+    const [orders, customers, unreadMessages, pendingReservations, newEnquiries] =
+      await Promise.all([
+        prisma.order.findMany({
+          select: {
+            id: true,
+            orderStatus: true,
+            paymentMethod: true,
+            totalAmount: true,
+            createdAt: true,
+          },
+        }),
+        prisma.customer.findMany({
+          select: { id: true, isActive: true, createdAt: true },
+        }),
+        prisma.contactMessage.count({ where: { isRead: false } }),
+        prisma.tableReservation.count({ where: { status: "PENDING" } }),
+        prisma.banquetEnquiry.count({ where: { status: "NEW" } }),
+      ]);
 
-    const hasDateFilter = Boolean(dateFilter.gte || dateFilter.lte);
-    const orderWhere = hasDateFilter ? { createdAt: dateFilter } : {};
+    const todayBucket = emptyBucket();
+    const monthBucket = emptyBucket();
+    const yearBucket = emptyBucket();
+    const allBucket = emptyBucket();
 
-    const todayStart = new Date();
-    todayStart.setHours(0, 0, 0, 0);
+    const monthlyOrders = MONTH_LABELS.map((m) => ({
+      month: m,
+      total: 0,
+      completed: 0,
+    }));
 
-    const [
-      orders,
-      recentOrderRows,
-      todayOrdersList,
-      totalCustomers,
-      totalReservations,
-      pendingReservations,
-      totalBanquetEnquiries,
-      newEnquiries,
-      totalMenuItems,
-      activeMenuItems,
-      totalContactMessages,
-      unreadContactMessages,
-      recentReservations,
-      recentEnquiries,
-      recentMessages,
-      recentActivities,
-    ] = await Promise.all([
-      prisma.order.findMany({
-        where: orderWhere,
-        select: {
-          id: true,
-          orderStatus: true,
-          paymentStatus: true,
-          totalAmount: true,
-          createdAt: true,
-        },
-        orderBy: { createdAt: "desc" },
-      }),
-      prisma.order.findMany({
-        where: orderWhere,
-        include: { items: true },
-        orderBy: { createdAt: "desc" },
-        take: 8,
-      }),
-      prisma.order.findMany({
-        where: { createdAt: { gte: todayStart } },
-        select: { orderStatus: true, totalAmount: true },
-      }),
-      prisma.customer.count(),
-      prisma.tableReservation.count(),
-      prisma.tableReservation.count({ where: { status: "PENDING" } }),
-      prisma.banquetEnquiry.count(),
-      prisma.banquetEnquiry.count({ where: { status: "NEW" } }),
-      prisma.menuItem.count(),
-      prisma.menuItem.count({ where: { isAvailable: true, isPublished: true } }),
-      prisma.contactMessage.count(),
-      prisma.contactMessage.count({ where: { isRead: false } }),
-      prisma.tableReservation.findMany({
-        orderBy: { createdAt: "desc" },
-        take: 5,
-      }),
-      prisma.banquetEnquiry.findMany({
-        orderBy: { createdAt: "desc" },
-        take: 5,
-      }),
-      prisma.contactMessage.findMany({
-        orderBy: { createdAt: "desc" },
-        take: 5,
-      }),
-      prisma.activityLog.findMany({
-        orderBy: { createdAt: "desc" },
-        take: 10,
-      }),
-    ]);
-
-    const pendingOrders = orders.filter(
-      (o) => o.orderStatus !== "DELIVERED" && o.orderStatus !== "CANCELLED"
-    ).length;
-    const completedOrders = orders.filter(
-      (o) => o.orderStatus === "DELIVERED"
-    ).length;
-
-    const totalRevenue = orders
-      .filter((o) => o.orderStatus !== "CANCELLED")
-      .reduce((sum, o) => sum + o.totalAmount, 0);
-
-    const todayRevenue = todayOrdersList
-      .filter((o) => o.orderStatus !== "CANCELLED")
-      .reduce((sum, o) => sum + o.totalAmount, 0);
-
-    // Build 7-day chart data from real orders
-    const chartMap = new Map<string, { date: string; orders: number; revenue: number }>();
-    for (let i = 6; i >= 0; i--) {
-      const d = new Date();
-      d.setDate(d.getDate() - i);
-      const key = d.toISOString().slice(0, 10);
-      chartMap.set(key, { date: key, orders: 0, revenue: 0 });
-    }
     for (const o of orders) {
-      const key = o.createdAt.toISOString().slice(0, 10);
-      const entry = chartMap.get(key);
-      if (entry) {
-        entry.orders += 1;
-        if (o.orderStatus !== "CANCELLED") {
-          entry.revenue = Math.round((entry.revenue + o.totalAmount) * 100) / 100;
+      accumulateOrder(allBucket, o);
+      if (o.createdAt >= yearStart) accumulateOrder(yearBucket, o);
+      if (o.createdAt >= monthStart) accumulateOrder(monthBucket, o);
+      if (o.createdAt >= todayStart) accumulateOrder(todayBucket, o);
+
+      if (o.createdAt.getFullYear() === now.getFullYear()) {
+        const idx = o.createdAt.getMonth();
+        monthlyOrders[idx].total += 1;
+        if (o.orderStatus === "DELIVERED") {
+          monthlyOrders[idx].completed += 1;
         }
       }
     }
 
+    let todayCustomers = 0;
+    let monthCustomers = 0;
+    let yearCustomers = 0;
+    const monthlyUsers = MONTH_LABELS.map((m) => ({
+      month: m,
+      joined: 0,
+    }));
+
+    for (const c of customers) {
+      if (c.createdAt >= yearStart) yearCustomers += 1;
+      if (c.createdAt >= monthStart) monthCustomers += 1;
+      if (c.createdAt >= todayStart) todayCustomers += 1;
+      if (c.createdAt.getFullYear() === now.getFullYear()) {
+        monthlyUsers[c.createdAt.getMonth()].joined += 1;
+      }
+    }
+
+    const newOrdersCount = orders.filter((o) => o.orderStatus === "PENDING").length;
+    const processingOrdersCount = orders.filter(
+      (o) =>
+        o.orderStatus === "CONFIRMED" ||
+        o.orderStatus === "PREPARING" ||
+        o.orderStatus === "READY_FOR_PICKUP"
+    ).length;
+    const outForDeliveryCount = orders.filter(
+      (o) => o.orderStatus === "OUT_FOR_DELIVERY"
+    ).length;
+
     return NextResponse.json({
-      stats: {
-        totalOrders: orders.length,
-        todayOrders: todayOrdersList.length,
-        pendingOrders,
-        completedOrders,
-        totalRevenue: Math.round(totalRevenue * 100) / 100,
-        todayRevenue: Math.round(todayRevenue * 100) / 100,
-        paidRevenue: Math.round(
-          orders
-            .filter((o) => o.paymentStatus === "PAID")
-            .reduce((s, o) => s + o.totalAmount, 0) * 100
-        ) / 100,
-        totalCustomers,
-        tableReservations: totalReservations,
-        pendingReservations,
-        banquetEnquiries: totalBanquetEnquiries,
-        newEnquiries,
-        totalProducts: totalMenuItems,
-        totalMenuItems,
-        activeMenuItems,
-        contactMessages: totalContactMessages,
-        unreadContactMessages,
+      orderDetails: {
+        today: todayBucket,
+        month: monthBucket,
+        year: yearBucket,
+        allYears: allBucket,
       },
-      chartSeries: Array.from(chartMap.values()),
-      recentOrders: recentOrderRows.map((o) => ({
-        id: o.id,
-        orderRef: o.orderRef,
-        customerName: o.customerName,
-        phone: o.phone,
-        email: o.email || "",
-        orderType: o.orderType === "TAKEAWAY" ? "takeaway" : "delivery",
-        address: o.address,
-        landmark: o.landmark || "",
-        city: o.city,
-        pincode: o.pincode,
-        instructions: o.instructions || "",
-        items: o.items.map((i) => ({
-          productId: i.menuItemId || 0,
-          name: i.name,
-          variantLabel: i.variantLabel,
-          unitPrice: i.unitPrice,
-          quantity: i.quantity,
-          lineTotal: i.lineTotal,
-        })),
-        subtotal: o.subtotal,
-        deliveryCharge: o.deliveryCharge,
-        taxAmount: o.taxAmount,
-        discountAmount: o.discountAmount,
-        totalAmount: o.totalAmount,
-        paymentMethod: o.paymentMethod.toLowerCase() as PaymentMethod,
-        paymentStatus: mapPaymentStatusToClient(o.paymentStatus),
-        paymentRef: o.paymentRef || "",
-        orderStatus: mapOrderStatusToLabel(o.orderStatus),
-        estimatedTime: o.estimatedTime,
-        createdAt: o.createdAt.toISOString(),
-        updatedAt: o.updatedAt.toISOString(),
-      })),
-      recentReservations: recentReservations.map((r) => ({
-        id: r.id,
-        reservationRef: r.reservationRef,
-        customerName: r.customerName,
-        phone: r.phone,
-        reservationDate: r.reservationDate,
-        reservationTime: r.reservationTime,
-        guestCount: r.guestCount,
-        status: mapReservationStatusToClient(r.status),
-        createdAt: r.createdAt.toISOString(),
-      })),
-      recentEnquiries: recentEnquiries.map((e) => ({
-        id: e.id,
-        enquiryRef: e.enquiryRef,
-        customerName: e.customerName,
-        phone: e.phone,
-        eventType: e.eventType,
-        eventDate: e.eventDate,
-        guestCount: e.guestCount,
-        status: mapBanquetStatusToClient(e.status),
-        createdAt: e.createdAt.toISOString(),
-      })),
-      recentMessages: recentMessages.map((m) => ({
-        id: m.id,
-        name: m.name,
-        phone: m.phone,
-        subject: m.subject,
-        status: m.status,
-        isRead: m.isRead,
-        createdAt: m.createdAt.toISOString(),
-      })),
-      recentActivities: recentActivities.map((a) => ({
-        id: a.id,
-        adminUsername: a.adminUsername,
-        action: a.action,
-        module: a.module,
-        recordId: a.recordId,
-        createdAt: a.createdAt.toISOString(),
-      })),
+      customerDetails: {
+        today: todayCustomers,
+        month: monthCustomers,
+        year: yearCustomers,
+        total: customers.length,
+        active: customers.filter((c) => c.isActive).length,
+        pending: customers.filter((c) => !c.isActive).length,
+      },
+      badges: {
+        newOrders: newOrdersCount,
+        processingOrders: processingOrdersCount,
+        outForDelivery: outForDeliveryCount,
+        unreadMessages,
+        pendingReservations,
+        newEnquiries,
+      },
+      monthlyOrders,
+      monthlyUsers,
     });
   } catch (error) {
     console.error("GET /api/admin/dashboard error:", error);
     return NextResponse.json(
-      { error: "Failed to load dashboard analytics." },
+      { error: "Failed to load dashboard." },
       { status: 500 }
     );
   }

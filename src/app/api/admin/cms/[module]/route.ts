@@ -163,14 +163,62 @@ export async function GET(
         return NextResponse.json({
           items: await prisma.activityLog.findMany({ orderBy: { createdAt: "desc" }, take: 150 }),
         });
-      case "customers":
-        return NextResponse.json({
-          items: await prisma.customer.findMany({
-            include: { _count: { select: { orders: true, reservations: true, enquiries: true } } },
-            orderBy: { createdAt: "desc" },
-            take: 150,
-          }),
+      case "customers": {
+        const list = await prisma.customer.findMany({
+          include: {
+            orders: { select: { totalAmount: true, orderStatus: true } },
+            _count: { select: { orders: true, reservations: true, enquiries: true } },
+          },
+          orderBy: { createdAt: "desc" },
+          take: 300,
         });
+        return NextResponse.json({
+          items: list.map((c) => ({
+            id: c.id,
+            name: c.name,
+            phone: c.phone,
+            email: c.email || "",
+            isActive: c.isActive,
+            defaultAddress: c.defaultAddress || "",
+            defaultCity: c.defaultCity || "Guntur",
+            ordersCount: c._count.orders,
+            totalSpent: Math.round(
+              c.orders
+                .filter((o) => o.orderStatus !== "CANCELLED")
+                .reduce((s, o) => s + o.totalAmount, 0) * 100
+            ) / 100,
+            createdAt: c.createdAt.toISOString(),
+          })),
+        });
+      }
+      case "coupons":
+        return NextResponse.json({
+          items: await prisma.coupon.findMany({ orderBy: { id: "desc" } }),
+        });
+      case "service-areas":
+        return NextResponse.json({
+          items: await prisma.serviceArea.findMany({ orderBy: { id: "asc" } }),
+        });
+      case "item-reports": {
+        const items = await prisma.menuItem.findMany({
+          include: {
+            category: { select: { name: true } },
+            _count: { select: { orderItems: true } },
+          },
+          orderBy: { id: "asc" },
+        });
+        return NextResponse.json({
+          items: items
+            .map((i) => ({
+              id: i.id,
+              categoryName: i.category.name,
+              itemName: i.name,
+              itemCost: i.discountedPrice ?? i.price,
+              timesOrdered: i._count.orderItems,
+            }))
+            .sort((a, b) => b.timesOrdered - a.timesOrdered),
+        });
+      }
       case "users":
         return NextResponse.json({
           items: await prisma.adminUser.findMany({
@@ -364,6 +412,58 @@ export async function POST(
             sortOrder: Number(body.sortOrder || 20),
             isActive: body.isActive !== false,
             status,
+          },
+        });
+        break;
+      case "customers": {
+        const name = String(body.name || "").trim();
+        const phone = String(body.phone || "").trim();
+        if (name.length < 2 || phone.length < 10) {
+          return NextResponse.json(
+            { error: "Customer name and 10-digit phone are required." },
+            { status: 400 }
+          );
+        }
+        created = await prisma.customer.upsert({
+          where: { phone },
+          update: {
+            name,
+            email: body.email ? String(body.email).trim() : null,
+            isActive: body.isActive !== false,
+            defaultAddress: body.defaultAddress ? String(body.defaultAddress).trim() : null,
+          },
+          create: {
+            name,
+            phone,
+            email: body.email ? String(body.email).trim() : null,
+            isActive: body.isActive !== false,
+            defaultAddress: body.defaultAddress ? String(body.defaultAddress).trim() : null,
+            defaultCity: "Guntur",
+            defaultPincode: "522007",
+          },
+        });
+        break;
+      }
+      case "coupons":
+        created = await prisma.coupon.create({
+          data: {
+            code: String(body.code || "").trim().toUpperCase(),
+            discountText: String(body.discountText || "10%").trim(),
+            category: String(body.category || "All").trim(),
+            minOrder: Number(body.minOrder || 100),
+            usageLimit: Number(body.usageLimit || 1000),
+            validRange: String(body.validRange || "2026-01-01 - 2026-12-31").trim(),
+            isActive: body.isActive !== false,
+          },
+        });
+        break;
+      case "service-areas":
+        created = await prisma.serviceArea.create({
+          data: {
+            branchName: String(body.branchName || "Vidyanagar").trim(),
+            areaName: String(body.areaName || "").trim(),
+            minOrder: Number(body.minOrder || 300),
+            isActive: true,
           },
         });
         break;
@@ -690,6 +790,38 @@ export async function PATCH(
           },
         });
         break;
+      case "customers":
+        updated = await prisma.customer.update({
+          where: { id },
+          data: {
+            ...(body.name !== undefined ? { name: String(body.name).trim() } : {}),
+            ...(body.phone !== undefined ? { phone: String(body.phone).trim() } : {}),
+            ...(body.email !== undefined ? { email: body.email ? String(body.email).trim() : null } : {}),
+            ...(body.isActive !== undefined ? { isActive: Boolean(body.isActive) } : {}),
+          },
+        });
+        break;
+      case "coupons":
+        updated = await prisma.coupon.update({
+          where: { id },
+          data: {
+            ...(body.isActive !== undefined ? { isActive: Boolean(body.isActive) } : {}),
+            ...(body.code !== undefined ? { code: String(body.code).trim().toUpperCase() } : {}),
+            ...(body.discountText !== undefined ? { discountText: String(body.discountText).trim() } : {}),
+            ...(body.minOrder !== undefined ? { minOrder: Number(body.minOrder) } : {}),
+          },
+        });
+        break;
+      case "service-areas":
+        updated = await prisma.serviceArea.update({
+          where: { id },
+          data: {
+            ...(body.branchName !== undefined ? { branchName: String(body.branchName).trim() } : {}),
+            ...(body.areaName !== undefined ? { areaName: String(body.areaName).trim() } : {}),
+            ...(body.minOrder !== undefined ? { minOrder: Number(body.minOrder) } : {}),
+          },
+        });
+        break;
       case "users":
         updated = await prisma.adminUser.update({
           where: { id },
@@ -774,6 +906,15 @@ export async function DELETE(
         break;
       case "navigation":
         await prisma.navigationItem.delete({ where: { id } });
+        break;
+      case "customers":
+        await prisma.customer.delete({ where: { id } });
+        break;
+      case "coupons":
+        await prisma.coupon.delete({ where: { id } });
+        break;
+      case "service-areas":
+        await prisma.serviceArea.delete({ where: { id } });
         break;
       case "media":
         await deleteMediaAssetSafely(id);

@@ -2,9 +2,7 @@ import type { Metadata } from "next";
 import "./globals.css";
 import { CartProvider } from "@/context/CartContext";
 import { UIProvider } from "@/context/UIContext";
-import { SiteHeader } from "@/components/SiteHeader";
-import { SiteFooter } from "@/components/SiteFooter";
-import { GlobalPopups } from "@/components/GlobalPopups";
+import { AppShell } from "@/components/AppShell";
 import { getPublishedSiteContent } from "@/lib/cms";
 
 export const metadata: Metadata = {
@@ -50,10 +48,7 @@ export default async function RootLayout({
       <body className="font-sans antialiased flex flex-col min-h-dvh">
         <CartProvider>
           <UIProvider>
-            <SiteHeader contact={siteContent.contact} />
-            <main className="flex-1 w-full">{children}</main>
-            <SiteFooter contact={siteContent.contact} />
-            <GlobalPopups contact={siteContent.contact} />
+            <AppShell contact={siteContent.contact}>{children}</AppShell>
           </UIProvider>
         </CartProvider>
       </body>

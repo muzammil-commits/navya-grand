@@ -555,6 +555,7 @@ model Customer {
   name            String   @db.VarChar(150)
   phone           String   @unique @db.VarChar(30)
   email           String?  @db.VarChar(150)
+  isActive        Boolean  @default(true)
   defaultAddress  String?  @db.Text
   defaultLandmark String?  @db.VarChar(200)
   defaultCity     String?  @db.VarChar(100)
@@ -887,4 +888,27 @@ model LoginAttempt {
   createdAt DateTime @default(now())
 
   @@index([username, ipAddress, createdAt])
+}
+
+model Coupon {
+  id           Int      @id @default(autoincrement())
+  code         String   @unique @db.VarChar(60)
+  discountText String   @db.VarChar(40)
+  category     String   @default("All") @db.VarChar(100)
+  minOrder     Float    @default(100)
+  usageLimit   Int      @default(1000)
+  validRange   String   @db.VarChar(100)
+  isActive     Boolean  @default(true)
+  createdAt    DateTime @default(now())
+  updatedAt    DateTime @updatedAt
+}
+
+model ServiceArea {
+  id         Int      @id @default(autoincrement())
+  branchName String   @default("Vidyanagar") @db.VarChar(120)
+  areaName   String   @db.VarChar(150)
+  minOrder   Float    @default(300)
+  isActive   Boolean  @default(true)
+  createdAt  DateTime @default(now())
+  updatedAt  DateTime @updatedAt
 }
