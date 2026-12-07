@@ -8,12 +8,21 @@ export function isDatabaseConfigured(): boolean {
   return Boolean(process.env.DATABASE_URL && process.env.DATABASE_URL.trim().length > 0);
 }
 
+function getPooledDatabaseUrl(): string | undefined {
+  const raw = process.env.DATABASE_URL?.trim();
+  if (!raw) return undefined;
+  if (raw.includes("connection_limit=")) return raw;
+  const separator = raw.includes("?") ? "&" : "?";
+  return `${raw}${separator}connection_limit=3&pool_timeout=15`;
+}
+
+const pooledUrl = getPooledDatabaseUrl();
+
 export const prisma =
   globalForPrisma.prisma ??
   new PrismaClient({
+    ...(pooledUrl ? { datasources: { db: { url: pooledUrl } } } : {}),
     log: process.env.NODE_ENV === "development" ? ["error", "warn"] : ["error"],
   });
 
-if (process.env.NODE_ENV !== "production") {
-  globalForPrisma.prisma = prisma;
-}
+globalForPrisma.prisma = prisma;
