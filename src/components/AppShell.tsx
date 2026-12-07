@@ -15,7 +15,7 @@ export function AppShell({
   children: React.ReactNode;
 }) {
   const pathname = usePathname();
-  const isAdminPanel = pathname === "/admin";
+  const isAdminPanel = Boolean(pathname?.startsWith("/admin"));
 
   if (isAdminPanel) {
     return <main className="min-h-dvh w-full">{children}</main>;
